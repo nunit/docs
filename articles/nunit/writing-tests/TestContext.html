@@ -102,6 +102,12 @@ may not display information about fixtures at all!</p>
 execution. See below for properties of the current context.</p>
 <h3 id="out">Out</h3>
 <p>Gets a TextWriter used for sending output to the current test result.</p>
+<div class="TIP">
+<h5>Tip</h5>
+<p>To attach diagnostic context to a failing test, you do not always need to write output. When a test fails with an
+exception, NUnit includes the contents of <code>Exception.Data</code> and, starting with NUnit 4.6.0, the exception's public
+properties, for the exception and its inner exceptions, in the failure message. See <a class="xref" href="assertions/assertions.html#what-appears-in-a-failure-message">What appears in a failure message</a>.</p>
+</div>
 <h3 id="error">Error</h3>
 <p>Gets a TextWriter used for sending error output intended for immediate display.</p>
 <h3 id="progress">Progress</h3>

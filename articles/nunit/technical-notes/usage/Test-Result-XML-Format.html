@@ -379,7 +379,8 @@ and/or a stack trace.</p>
 </li>
 </ul>
 <h2 id="message"><code>&lt;message&gt;</code></h2>
-<p>Optional element with a CDATA section containing a message relating to the test's result.</p>
+<p>Optional element with a CDATA section containing a message relating to the test's result. When a test fails because of
+an exception, the message contains the type and message of the exception, the entries of its <code>Exception.Data</code> dictionary, any public properties declared on custom exception types (starting with NUnit 4.6.0), and the same information for each inner exception. See <a class="xref" href="../../writing-tests/assertions/assertions.html#what-appears-in-a-failure-message">What appears in a failure message</a>.</p>
 <ul>
 <li><strong>Containing Elements:</strong> <a href="#failure"><code>&lt;failure&gt;</code></a>, <a href="#reason"><code>&lt;reason&gt;</code></a>, <a href="#assertion"><code>&lt;assertion&gt;</code></a></li>
 <li><strong>Contained Elements:</strong> None</li>

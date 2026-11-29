@@ -133,6 +133,60 @@ classes, and rename all classic asserts from <code>Assert</code> to <code>Classi
 Assert expression.  This also works for the ClassicAsserts, but what you will see there is the equivalent constraint
 expression.</p>
 <p><img src="../../../../images/nunit-classic-asserts-fails.png" alt="Classic-Assert-Fails"></p>
+<h2 id="what-appears-in-a-failure-message">What appears in a failure message</h2>
+<p>A failed assertion reports the constraint's message and the stack trace of the assertion.</p>
+<p>If a test fails with an unexpected exception, NUnit reports the exception's type and message, the entries in its
+<code>Exception.Data</code>, its public properties, and the same for every inner exception. This is a handy way to attach context,
+such as the row being processed, without writing any logging code:</p>
+<pre><code class="lang-csharp" name="ExceptionDataOuterAndInner">[Test, Explicit(&quot;Fails on purpose to show the failure message&quot;)]
+public void TestWithOuterAndInnerExceptionData()
+{
+    var inner = new FormatException(&quot;Invalid number&quot;);
+    inner.Data[&quot;Column&quot;] = &quot;Amount&quot;;
+
+    var outer = new InvalidOperationException(&quot;Import failed&quot;, inner);
+    outer.Data[&quot;Row&quot;] = 42;
+    throw outer;
+}
+</code></pre>
+<pre><code class="lang-text">System.InvalidOperationException : Import failed
+Data:
+  Row: 42
+  ----&gt; System.FormatException : Invalid number
+Data:
+  Column: Amount
+</code></pre>
+<p>Starting with NUnit 4.6.0, the public properties of an exception are shown as well, except those inherited from
+<code>System.Exception</code>, such as <code>Message</code> and <code>StackTrace</code>. A custom exception type can carry its details as ordinary
+properties:</p>
+<pre><code class="lang-csharp" name="ExceptionDataCustomException">public class ImportException : Exception
+{
+    public ImportException(string message, int row, string column)
+        : base(message)
+    {
+        Row = row;
+        Column = column;
+    }
+
+    public int Row { get; }
+
+    public string Column { get; }
+}
+
+[Test, Explicit(&quot;Fails on purpose to show the failure message&quot;)]
+public void TestWithCustomExceptionProperties()
+{
+    throw new ImportException(&quot;Import failed&quot;, row: 42, column: &quot;Amount&quot;);
+}
+</code></pre>
+<pre><code class="lang-text">Snippets.NUnit.ExceptionDataExamples+ImportException : Import failed
+  Row: 42
+  Column: Amount
+</code></pre>
+<p>If a property getter throws, NUnit shows <code>&lt;getter threw ExceptionType(message)&gt;</code> for that property instead of failing
+to report the original exception. In versions before 4.6.0, only <code>Exception.Data</code> is shown, so a custom exception has to
+put its details in <code>Data</code> to have them reported.</p>
+<p>The message ends up in the <code>&lt;message&gt;</code> element of the <a class="xref" href="../../technical-notes/usage/Test-Result-XML-Format.html">test result XML</a>.</p>
 
 </article>
           </div>
