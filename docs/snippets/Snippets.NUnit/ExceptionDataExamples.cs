@@ -1,4 +1,3 @@
-using System.Collections;
 using NUnit.Framework;
 
 namespace Snippets.NUnit;
@@ -23,22 +22,20 @@ public class ExceptionDataExamples
     #region ExceptionDataCustomException
     public class ImportException : Exception
     {
-        private readonly Dictionary<string, object?> _details = new();
-
         public ImportException(string message, int row, string column)
             : base(message)
         {
-            _details["Row"] = row;
-            _details["Column"] = column;
+            Row = row;
+            Column = column;
         }
 
-        // NUnit reads Data, so a custom exception can expose its own
-        // properties through it instead of callers filling the dictionary.
-        public override IDictionary Data => _details;
+        public int Row { get; }
+
+        public string Column { get; }
     }
 
     [Test, Explicit("Fails on purpose to show the failure message")]
-    public void TestWithCustomExceptionData()
+    public void TestWithCustomExceptionProperties()
     {
         throw new ImportException("Import failed", row: 42, column: "Amount");
     }
