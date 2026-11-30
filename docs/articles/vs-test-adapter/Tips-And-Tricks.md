@@ -458,11 +458,15 @@ dotnet test -- NUnit.AgentMode=On
 These settings control where the test output goes. `ShowStdout` is for standard output, including
 `TestContext.Progress`, and `ShowStderr` is for error output. The options are:
 
-* `All`: output goes to the console as the tests write it. This is the default, and the same as `ConsoleOut=1`.
+* `All`: output is sent to the console. This is the default, and the same as `ConsoleOut=1`. `TestContext.Progress`
+  and error output are sent as the test writes them. Standard output, such as `Console.WriteLine` and
+  `TestContext.Out`, is captured and sent when the test finishes. Standard output and `TestContext.Progress` are sent
+  as information messages, so `dotnet test` shows them only with a detailed logger, see [ConsoleOut](#consoleout).
 * `Failed`: output is kept only in the test result. The VSTest console logger prints it for failed tests only, so the
   output of passing tests does not appear in the console. `TestContext.Progress` output also goes to the test result
-  instead of the console. Output written in a failing `OneTimeSetUp` or `OneTimeTearDown` is sent with the failure
-  message. This is the default in [agent mode](#agentmode).
+  instead of the console. When a `OneTimeSetUp` or `OneTimeTearDown` fails, its `TestContext.Progress` and error
+  output is sent to the console after the failure message. Its standard output is not sent. This is the default in
+  [agent mode](#agentmode).
 * `None`: output is not sent to the console, and not added to the test result. The output that NUnit itself stores in
   the test result stays there, the same as with `ConsoleOut=0`.
 
