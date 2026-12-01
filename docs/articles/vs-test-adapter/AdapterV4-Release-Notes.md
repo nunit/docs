@@ -54,9 +54,7 @@ internal frames. This saves the agent time and context. Every setting can still 
 
 ### The following issues are marked as breaking changes
 
-* Microsoft.NET.Test.Sdk 18.10 or newer is required. The adapter now uses Microsoft.Testing.Extensions.VSTestBridge 2.5.3,
-  which depends on Microsoft.TestPlatform.ObjectModel 18.10.1. With Microsoft.NET.Test.Sdk 18.9.0 the test host fails with a
-  `TypeLoadException`.
+None
 
 ### Acknowledgements
 
