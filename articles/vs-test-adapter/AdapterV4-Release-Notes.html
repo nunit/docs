@@ -88,7 +88,7 @@
 <!-- markdownlint-disable-file MD013 -->
 <!-- markdownlint-disable-file MD033 -->
 
-<h2 id="nunit3-test-adapter-for-visual-studio-and-dotnet---version-640---december-3-2026">NUnit3 Test Adapter for Visual Studio and Dotnet - Version 6.4.0 - December 3, 2026</h2>
+<h2 id="nunit3-test-adapter-for-visual-studio-and-dotnet---version-640---december-2-2026">NUnit3 Test Adapter for Visual Studio and Dotnet - Version 6.4.0 - December 2, 2026</h2>
 <p>There are 24 issues fixed in this release.</p>
 <p>This is mainly a bug fix release. Most of the fixes make it possible to select and filter tests whose names contain
 spaces, parentheses, escaped characters or other special characters, both in Visual Studio Test Explorer and with
@@ -96,6 +96,9 @@ spaces, parentheses, escaped characters or other special characters, both in Vis
 <p>The main new feature makes the adapter work better with AI coding agents. When the adapter detects that an agent runs the tests,
 it keeps the output short and to the point: output is shown only for failing tests, and stack traces leave out NUnit's
 internal frames. This saves the agent time and context. Every setting can still be set explicitly, with or without an agent.</p>
+<p>This release depends on <code>Microsoft.Testing.Platform</code> 2.5.3 through <code>Microsoft.Testing.Extensions.VSTestBridge</code> 2.5.3.
+If restore reports <code>NU1605</code> (package downgrade), update older direct references to the packages named in the diagnostic
+(such as <code>Microsoft.Testing.Platform</code> or <code>Microsoft.Testing.Platform.MSBuild</code>) to 2.5.3 or newer.</p>
 <h3 id="enhancements">Enhancements</h3>
 <ul>
 <li><a href="https://github.com/nunit/nunit3-vs-adapter/issues/1515">1515</a> Output settings for AI agents, aligned with Microsoft.Testing.Platform. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit3-vs-adapter/pull/1554">PR 1554</a></li>
