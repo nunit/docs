@@ -226,6 +226,12 @@
 <td>false</td>
 </tr>
 <tr>
+<td><a href="#usehierarchyproperty">UseHierarchyProperty</a></td>
+<td>bool</td>
+<td>Test Explorer tree follows NUnit's structure (from 6.4)</td>
+<td>false</td>
+</tr>
+<tr>
 <td><a href="#consoleout">ConsoleOut</a></td>
 <td>int</td>
 <td>Sends standard console output to the output window</td>
@@ -472,6 +478,26 @@ equal to a FullyQualifiedName.  The fullname is also set into the Testcase Fully
 cases give more stable results, and are more correct.</p>
 <p>However, it has been seen to also have adverse effects, so use with caution.</p>
 <p>(From version 3.16.1)</p>
+<h4 id="usehierarchyproperty">UseHierarchyProperty</h4>
+<p>From version 6.4. When set to <code>true</code>, the adapter tells Test Explorer how to group each test: assembly, namespace,
+NUnit fixture and method. The fixture name is NUnit's own, so a parameterized fixture is one node with its arguments,
+for example <code>Fixture(1, &quot;a.b&quot;)</code>, and a nested class is shown as <code>Outer+Inner</code>.</p>
+<p>The adapter also tells Visual Studio which method in the source each test belongs to. Visual Studio uses this to
+merge the test it finds in the source with the test the adapter reports. Without it, a test such as
+<code>TupleTests([(System.Object, System.Object)])</code> can show as two nodes: one from the source, never run, and one with the
+result but no source link (<a href="https://github.com/nunit/nunit3-vs-adapter/issues/782">#782</a>).</p>
+<p>MSTest does both by default.</p>
+<p>Without it, Test Explorer builds the tree by splitting the fully qualified name at each dot, also at dots inside the
+arguments. A test such as <code>[TestCase(&quot;I am a good test case (the best, even).&quot;)]</code> then shows as a node named
+<code>I am a good test case (the best, even)</code> with a child named <code>&quot;)</code>
+(<a href="https://github.com/nunit/nunit3-vs-adapter/issues/1097">#1097</a>).</p>
+<p>The default is <code>false</code> in 6.4, because it changes the tree for all tests.</p>
+<pre><code class="lang-xml">&lt;RunSettings&gt;
+    &lt;NUnit&gt;
+        &lt;UseHierarchyProperty&gt;true&lt;/UseHierarchyProperty&gt;
+    &lt;/NUnit&gt;
+&lt;/RunSettings&gt;
+</code></pre>
 <h4 id="consoleout">ConsoleOut</h4>
 <p>When set to 1 or 2 (1 is default), will send Console standard output to the Visual Studio Output/Test window, and also
 with dotnet test, it will appear in the output.</p>
