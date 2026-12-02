@@ -7,7 +7,7 @@ uid: adapterreleasenotes
 
 # Adapter Release Notes
 
-## NUnit3 Test Adapter for Visual Studio and Dotnet - Version 6.4.0 - December 3, 2026
+## NUnit3 Test Adapter for Visual Studio and Dotnet - Version 6.4.0 - December 2, 2026
 
 There are 24 issues fixed in this release.
 
@@ -18,6 +18,9 @@ spaces, parentheses, escaped characters or other special characters, both in Vis
 The main new feature makes the adapter work better with AI coding agents. When the adapter detects that an agent runs the tests,
 it keeps the output short and to the point: output is shown only for failing tests, and stack traces leave out NUnit's
 internal frames. This saves the agent time and context. Every setting can still be set explicitly, with or without an agent.
+
+If your project references `Microsoft.Testing.Platform` or other `Microsoft.Testing.*` packages directly, update them to
+2.5.3 or newer. This release depends on version 2.5.3, and an older direct reference fails the restore with `NU1605`.
 
 ### Enhancements
 
