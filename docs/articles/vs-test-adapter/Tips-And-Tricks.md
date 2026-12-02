@@ -50,6 +50,10 @@ Certain NUnit Test Adapter settings are configurable using a .runsettings file. 
 | [AllowParallelWithDebugger](#allowparallelwithdebugger)               | bool   | Allow parallel execution when debugger is attached                                             | false                         |
 | [ThrowOnEachFailureUnderDebugger](#throwoneachfailureunderdebugger)   | bool   | Throw on each failure when debugger is attached                                                | false                         |
 | [UseDefaultAssemblyLoadContext](#usedefaultassemblyloadcontext)       | bool   | Force the engine to use Default Loading Context, otherwise engine decide                       | true                          |
+| [AgentMode](#agentmode)                                               | enum   | Output defaults for AI coding agents, options are `Off`, `Auto` or `On`                        | Auto                          |
+| [ShowStdout](#showstdout-and-showstderr)                              | enum   | Where standard output goes, options are `All`, `Failed` or `None`                              | All (Failed in agent mode)    |
+| [ShowStderr](#showstdout-and-showstderr)                              | enum   | Where error output goes, options are `All`, `Failed` or `None`                                 | All (Failed in agent mode)    |
+| [StackTrace](#stacktrace)                                             | enum   | How stack traces are shown, options are `Full`, `Filtered` or `None`                           | Full (Filtered in agent mode) |
 
 ### Visual Studio templates for runsettings
 
@@ -138,6 +142,8 @@ information from the lower numbers. It has the following actual levels:
 4: Outputs the values from the  runsettings it has discovered.
 
 5: Outputs all debug statements in the adapter
+
+From version 6.4.0, the default is `-1` in [agent mode](#agentmode).
 
 #### UseVsKeepEngineRunning
 
@@ -259,6 +265,10 @@ dotnet test -- NUnit.ConsoleOut=0
 (Note the space after `--`. )
 
 (From version 3.17.0, Modified in 4.2.0)
+
+From version 6.4.0, [ShowStdout and ShowStderr](#showstdout-and-showstderr) replace `ConsoleOut` for choosing where the
+output goes. `ConsoleOut` still works: `0` means `None`, and `1` or `2` mean `All`. With `2`, the output is still sent as
+Warning.
 
 #### UseTestNameInConsoleOutput
 
@@ -415,6 +425,70 @@ Sets the default maximum time in milliseconds for all tests. If a test exceeds t
 A value of 0 means no limit is applied. This corresponds to the NUnit [MaxTime attribute](xref:attribute-maxtime) being applied globally to all tests.
 
 (From version 6.3)
+
+#### AgentMode
+
+Agent mode reduces the console output for AI coding agents, such as Claude Code, Copilot CLI, Codex or Cursor, so
+they use fewer tokens on passing tests. It only changes defaults:
+
+* [ShowStdout and ShowStderr](#showstdout-and-showstderr) become `Failed`
+* [StackTrace](#stacktrace) becomes `Filtered`
+* [Verbosity](#verbosity) becomes `-1`
+
+A setting you set explicitly, including [ConsoleOut](#consoleout), always wins over these defaults.
+
+The options are:
+
+* `Auto`, the default: agent mode is on when the adapter finds an environment variable set by a known AI coding agent.
+  The list of variables is the same as the one Microsoft.Testing.Platform uses. A variable set to `0` or `false` does
+  not count.
+* `On`: always agent mode.
+* `Off`: always the traditional output.
+
+You can set it on the command line without a runsettings file:
+
+```console
+dotnet test -- NUnit.AgentMode=On
+```
+
+(From version 6.4.0)
+
+#### ShowStdout and ShowStderr
+
+These settings control where the test output goes. `ShowStdout` is for standard output, including
+`TestContext.Progress`, and `ShowStderr` is for error output. The options are:
+
+* `All`: output is sent to the console. This is the default, and the same as `ConsoleOut=1`. `TestContext.Progress`
+  and error output are sent as the test writes them. Standard output, such as `Console.WriteLine` and
+  `TestContext.Out`, is captured and sent when the test finishes. Standard output and `TestContext.Progress` are sent
+  as information messages, so `dotnet test` shows them only with a detailed logger, see [ConsoleOut](#consoleout).
+* `Failed`: output is kept only in the test result. The VSTest console logger prints it for failed tests only, so the
+  output of passing tests does not appear in the console. `TestContext.Progress` output also goes to the test result
+  instead of the console. When a `OneTimeSetUp` or `OneTimeTearDown` fails, its `TestContext.Progress` and error
+  output is sent to the console after the failure message. Its standard output is not sent. This is the default in
+  [agent mode](#agentmode).
+* `None`: output is not sent to the console, and not added to the test result. The output that NUnit itself stores in
+  the test result stays there, the same as with `ConsoleOut=0`.
+
+```console
+dotnet test -- NUnit.ShowStdout=Failed NUnit.ShowStderr=Failed
+```
+
+(From version 6.4.0)
+
+#### StackTrace
+
+This setting controls how stack traces of failures are shown. The options are:
+
+* `Full`: the complete stack trace. This is the default.
+* `Filtered`: frames from `System.Runtime` and from NUnit internals are removed, so the frames from your own code
+  remain. This is the default in [agent mode](#agentmode).
+* `None`: no stack traces.
+
+[IncludeStackTrace](#includestacktrace) and [IncludeStackTraceForSuites](#includestacktraceforsuites) still turn stack
+traces off for test cases and suites. If both are false, the default for `StackTrace` is `None`.
+
+(From version 6.4.0)
 
 ---
 
