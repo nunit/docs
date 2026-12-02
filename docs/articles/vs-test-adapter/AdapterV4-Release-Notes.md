@@ -19,8 +19,9 @@ The main new feature makes the adapter work better with AI coding agents. When t
 it keeps the output short and to the point: output is shown only for failing tests, and stack traces leave out NUnit's
 internal frames. This saves the agent time and context. Every setting can still be set explicitly, with or without an agent.
 
-If your project references `Microsoft.Testing.Platform` or other `Microsoft.Testing.*` packages directly, update them to
-2.5.3 or newer. This release depends on version 2.5.3, and an older direct reference fails the restore with `NU1605`.
+This release depends on `Microsoft.Testing.Platform` 2.5.3 through `Microsoft.Testing.Extensions.VSTestBridge` 2.5.3.
+If restore reports `NU1605` (package downgrade), update older direct references to the packages named in the diagnostic
+(such as `Microsoft.Testing.Platform` or `Microsoft.Testing.Platform.MSBuild`) to 2.5.3 or newer.
 
 ### Enhancements
 
