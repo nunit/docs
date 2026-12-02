@@ -196,6 +196,12 @@
 <td>false</td>
 </tr>
 <tr>
+<td><a href="#dumpnumberedfiles">DumpNumberedFiles</a></td>
+<td>bool</td>
+<td>Keep the execution dump of every run, in numbered files (from 6.4)</td>
+<td>false</td>
+</tr>
+<tr>
 <td><a href="#prefilter">PreFilter</a></td>
 <td>bool</td>
 <td>Enable pre-filtering to increase performance for Visual Studio testing</td>
@@ -426,6 +432,18 @@ is the same as using the Visual Studio  Test/Test Settings/Keep Test Execution E
 adapter is done, to disk.  It is part of the diagnostics tools for the adapter. You can find the files under your
 current output folder, in a sub-folder named Dump. (Note: This is not the same as the TestResults folder, this data is
 not test results, but diagnostics dumps)</p>
+<h4 id="dumpnumberedfiles">DumpNumberedFiles</h4>
+<p>From version 6.4. By default each run overwrites the execution dump of the previous run. Set <code>DumpNumberedFiles</code> to
+<code>true</code> together with <code>DumpXmlTestResults</code> to keep the dump of every run: the first run writes <code>E_x.dll.dump</code>, the next
+<code>E_x.dll(1).dump</code>, then <code>E_x.dll(2).dump</code>, and so on. This is useful when you run tests one by one from Test Explorer
+and want to compare the dumps.</p>
+<pre><code class="lang-xml">&lt;RunSettings&gt;
+    &lt;NUnit&gt;
+        &lt;DumpXmlTestResults&gt;true&lt;/DumpXmlTestResults&gt;
+        &lt;DumpNumberedFiles&gt;true&lt;/DumpNumberedFiles&gt;
+    &lt;/NUnit&gt;
+&lt;/RunSettings&gt;
+</code></pre>
 <h4 id="prefilter">PreFilter</h4>
 <p>A pre-filter will improve performance when testing a selection of tests from the Test Explorer.  It is default off,
 because there are issues in certain cases, see below. If you <strong>don't</strong> have any of the cases below, you can turn
@@ -670,6 +688,24 @@ remain. This is the default in <a href="#agentmode">agent mode</a>.</li>
 traces off for test cases and suites. If both are false, the default for <code>StackTrace</code> is <code>None</code>.</p>
 <p>(From version 6.4.0)</p>
 <hr>
+<h3 id="filtering-with-dotnet-test---filter">Filtering with <code>dotnet test --filter</code></h3>
+<p>The adapter converts a VSTest filter, such as <code>dotnet test --filter &quot;FullyQualifiedName=...&quot;</code>, into an NUnit filter.
+From version 6.4 it follows the VSTest escaping rules:</p>
+<ul>
+<li>The characters <code>\ ( ) &amp; | = ! ~</code> in a value are escaped with a backslash, for example
+<code>FullyQualifiedName=My.Tests.Check\(&quot;a\|b&quot;\)</code>. A backslash that escapes nothing, such as <code>\P</code>, is a filter
+error, as in VSTest.</li>
+<li>A value runs to the next unescaped operator, spaces included, so <code>FullyQualifiedName=My.Tests.Method (Case 1)</code>
+selects a test whose name has a space before the argument list.</li>
+<li>Unescaped parentheses directly after a name are still read as its argument list, so <code>Name=Foo(1)</code> works without
+escaping.</li>
+<li>Under Microsoft Testing Platform, a filter the adapter cannot read is reported as <code>Invalid test filter, no tests are run: ...</code>, and no tests run. Earlier versions crashed the test host.</li>
+</ul>
+<p>NUnit writes some characters in a test name as the text <code>\uXXXX</code>: control characters, U+0080 to U+009F except U+0085,
+unpaired surrogates, U+FFFE and U+FFFF. Such a test is listed with that text in its name, for example
+<code>My.Tests.Check(&quot;a\u001bb&quot;)</code>. From version 6.4 a filter with that name selects the test, also from Test Explorer.
+In the filter the name is escaped like any other value, the backslash included:
+<code>FullyQualifiedName=My.Tests.Check\(&quot;a\\u001bb&quot;\)</code>.</p>
 <h3 id="some-further-information-on-directories">Some further information on directories</h3>
 <p>(From <a href="https://github.com/nunit/nunit3-vs-adapter/issues/575#issuecomment-445786421">comment on issue 575</a> by
 <a href="https://github.com/CharliePoole">Charlie</a> )</p>
