@@ -98,20 +98,20 @@ None
 
 These are the people who fixed the issues in this release, with the number of issues and pull requests for each.
 
-| Contributor            | Issues | PRs |
-|------------------------|--------|-----|
-| Manfred Brands         | 17     | 16  |
-| Steven Weerdenburg     | 14     | 11  |
-| Terje Sandstrom        | 10     | 8   |
-| Tomek                  | 4      | 4   |
-| Neil Colvin            | 2      | 2   |
-| Evan Li                | 1      | 1   |
-| Maneet Arvind Mehta    | 1      | 1   |
-| Nurullah Türkoğlu      | 1      | 1   |
-| Rimaz Saththar         | 1      | 1   |
-| Sergiu-Daniel Petrache | 1      | 1   |
-| Siddhesh Bhojane       | 1      | 1   |
-| **Total**              | **53** | **48** |
+| Contributor                                                | Issues | PRs    |
+|------------------------------------------------------------|--------|--------|
+| [Manfred Brands](https://github.com/manfred-brands)        | 17     | 16     |
+| [Steven Weerdenburg](https://github.com/stevenaw)          | 14     | 11     |
+| [Terje Sandstrom](https://github.com/OsirisTerje)          | 10     | 8      |
+| [Tomek](https://github.com/tomekpaszek)                    | 4      | 4      |
+| [Neil Colvin](https://github.com/oznetmaster)              | 2      | 2      |
+| [Evan Li](https://github.com/Nacl-HCl)                     | 1      | 1      |
+| [Maneet Arvind Mehta](https://github.com/Maneet7805)       | 1      | 1      |
+| [Nurullah Türkoğlu](https://github.com/nurullahturkoglu)   | 1      | 1      |
+| [Rimaz Saththar](https://github.com/Rimaz17)               | 1      | 1      |
+| [Sergiu-Daniel Petrache](https://github.com/Serpentina747) | 1      | 1      |
+| [Siddhesh Bhojane](https://github.com/siddheshbhojane13)   | 1      | 1      |
+| **Total**                                                  | **53** | **47** |
 
 ### Acknowledgements
 
