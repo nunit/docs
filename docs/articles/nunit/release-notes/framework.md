@@ -7,7 +7,7 @@ uid: frameworkreleasenotes
 
 # Framework Release
 
-## NUnit 5.1.0-beta.1 - December 10, 2026
+## NUnit 5.1.0-beta.1 - December 6, 2026
 
 There are 53 issues fixed in this release.
 
@@ -39,7 +39,7 @@ runs, `DependsOnFixture` ordering, async tests under NativeAOT and a crash in `C
 * [5394](https://github.com/nunit/nunit/issues/5394) Update DisplayNames to show min/max value and NaN literals for new numeric types. Thanks to NUnit Team member [Steven Weerdenburg](https://github.com/stevenaw) for [PR 5437](https://github.com/nunit/nunit/pull/5437)
 * [5165](https://github.com/nunit/nunit/issues/5165) Partitioning Tests by Fixture. Thanks to NUnit Team member [Steven Weerdenburg](https://github.com/stevenaw) for [PR 5442](https://github.com/nunit/nunit/pull/5442)
 * [5043](https://github.com/nunit/nunit/issues/5043) Improve StackTrace filter. Thanks to NUnit Team member [Manfred Brands](https://github.com/manfred-brands) for [PR 5560](https://github.com/nunit/nunit/pull/5560)
-* [3862](https://github.com/nunit/nunit/issues/3862) Setting category for each tests from TestFixtureSource. Thanks to [Siddhesh Bhojane (Sr. Software Engineer | Full-Stack Developer | React, Angular, .Net, Vue)](https://github.com/siddheshbhojane13) for [PR 5512](https://github.com/nunit/nunit/pull/5512)
+* [3862](https://github.com/nunit/nunit/issues/3862) Setting category for each tests from TestFixtureSource. Thanks to [Siddhesh Bhojane](https://github.com/siddheshbhojane13) for [PR 5512](https://github.com/nunit/nunit/pull/5512)
 * [3513](https://github.com/nunit/nunit/issues/3513) Support for CancelAfter in OneTimeSetUp and OneTimeTearDown. Thanks to NUnit Team member [Manfred Brands](https://github.com/manfred-brands) for [PR 5610](https://github.com/nunit/nunit/pull/5610)
 * [1821](https://github.com/nunit/nunit/issues/1821) Responding to cooperative cancellation within test fixture. Thanks to NUnit Team member [Manfred Brands](https://github.com/manfred-brands) for [PR 5463](https://github.com/nunit/nunit/pull/5463)
 
@@ -164,7 +164,7 @@ and to the commenters who engaged in discussions and offered further insights:
 <td><a href="https://github.com/ricardorodab">Ricardo Abreu</a></td>
 <td><a href="https://github.com/Rimaz17">Rimaz Saththar</a></td>
 <td><a href="https://github.com/Serpentina747">Sergiu-Daniel Petrache</a></td>
-<td><a href="https://github.com/siddheshbhojane13">Siddhesh Bhojane (Sr. Software Engineer | Full-Stack Developer | React, Angular, .Net, Vue)</a></td>
+<td><a href="https://github.com/siddheshbhojane13">Siddhesh Bhojane</a></td>
 </tr>
 <tr>
 <td><a href="https://github.com/stefantinger">stefantinger</a></td>
