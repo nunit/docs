@@ -310,8 +310,8 @@ NUnit:
 ### Servers on their own threads or in another process
 
 `PreserveExecutionContext` only helps with the in-memory `TestServer`. When the application listens on a real Kestrel
-endpoint, for example for browser tests with Playwright or Selenium, or runs as a separate process, NUnit has no way
-to connect the server's threads to the test. You then have two options.
+endpoint in the test process, for example for browser tests with Playwright or Selenium, NUnit has no way to connect
+the server's threads to the test. You then have two options.
 
 The first is to give the application a writer instead of relying on NUnit to find the test. A `TextWriter` obtained
 from `TestContext.Out` while the test is running stays bound to that test, no matter which thread later writes to it.
@@ -331,12 +331,19 @@ test that created the factory. It is mentioned here as an example rather than an
 as the captured writer: it works when the factory is created in the test body or in `[SetUp]`, but not when a shared
 factory is created in `[OneTimeSetUp]`.
 
+Neither option works when the application runs as a separate process, because that process cannot use the test's
+writer or restore its test context. Its output has to be carried back to the test instead. For example, start the
+process with its standard output and standard error redirected, and forward each line to a writer captured from
+`TestContext.Out` in the test.
+
 ### In-Depth Technical Explanation
 
 NUnit decides which test a piece of output belongs to by looking at the current `TestExecutionContext`, which .NET
-carries in an `AsyncLocal` as part of the `ExecutionContext`. `Console.Out`, `TestContext.Out`, `TestContext.Progress`
-and `TestContext.Error` all consult that context when they are written to. The `ExecutionContext` flows automatically
-across `await`, `Task.Run`, thread pool work items and threads started from the test, which is why output written in
+carries in an `AsyncLocal` as part of the `ExecutionContext`. `Console.Out`, `TestContext.Progress` and
+`TestContext.Error` consult that context each time they are written to. `TestContext.Out` consults it once, when the
+property is read, and returns the writer of the test that is current at that moment. The `ExecutionContext` flows
+automatically across `await`, `Task.Run`, thread pool work items and threads started from the test, which is why
+output written in
 any of those places is captured as usual.
 
 The context cannot reach code that runs where the test's `ExecutionContext` was never flowed to: a thread or hosting
