@@ -126,6 +126,13 @@ in VS2019.</p>
 Visual Studio cache. Close Visual Studio and delete
 <code>C:\Users\username\AppData\Local\Temp\VisualStudioTestExplorerExtensions\NUnit3TestAdapter.{{version}}</code></p>
 </li>
+<li><p>Output written inside an ASP.NET Core application under test, such as <code>Console.WriteLine</code> or <code>ILogger</code> calls in a
+request handler hosted by <code>WebApplicationFactory</code>, is missing from the test output or appears under the wrong test.
+This is framework behavior rather than an adapter problem: the request pipeline runs outside the test's execution
+context. See <a href="../nunit/writing-tests/TestContext.html#capturing-output-from-other-threads-and-hosted-applications">Capturing output from other threads and hosted
+applications</a>
+for the cause and the <code>PreserveExecutionContext</code> fix.</p>
+</li>
 </ol>
 <h2 id="issues-with-other-tools">Issues with other tools</h2>
 <ul>

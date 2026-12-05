@@ -102,6 +102,9 @@ may not display information about fixtures at all!</p>
 execution. See below for properties of the current context.</p>
 <h3 id="out">Out</h3>
 <p>Gets a TextWriter used for sending output to the current test result.</p>
+<p>If output written by your code never shows up, or shows up under a different test, see
+<a href="#capturing-output-from-other-threads-and-hosted-applications">Capturing output from other threads and hosted applications</a>
+below.</p>
 <div class="TIP">
 <h5>Tip</h5>
 <p>To attach diagnostic context to a failing test, you do not always need to write output. When a test fails with an
@@ -348,6 +351,201 @@ on reruns of the tests so long as (a) the test assembly is not changed and (b) t
 seed used in any test run may be found in the XML result file and may be provided to a subsequent run on the command
 line.</p>
 <p>See <a href="Randomizer-Methods.html">Randomizer Methods</a> for details about each available random data type.</p>
+<h2 id="capturing-output-from-other-threads-and-hosted-applications">Capturing output from other threads and hosted applications</h2>
+<p>Anything your test writes with <code>Console.WriteLine</code>, <code>TestContext.Out</code> or an <code>ILogger</code> normally ends up in the output
+of the test that is running. That is still true after an <code>await</code>, inside <code>Task.Run</code>, and on threads the test starts
+itself. It stops being true when the code that writes runs somewhere NUnit cannot connect back to the test:</p>
+<ul>
+<li>inside an application hosted by <code>WebApplicationFactory</code>, the usual set-up for ASP.NET Core integration tests</li>
+<li>on a server that listens on a real port and handles requests on its own threads</li>
+<li>in a separate process</li>
+</ul>
+<p>Output from those places is silently lost or, when a shared host is used by several tests, shows up under the wrong
+test. The sections below show how to fix each case. The reason it happens is explained in
+<a href="#in-depth-technical-explanation">In-Depth Technical Explanation</a> at the end of this page.</p>
+<h3 id="aspnet-core-integration-tests-with-webapplicationfactory">ASP.NET Core integration tests with WebApplicationFactory</h3>
+<p>This is the most common way to hit the problem: <code>Console.WriteLine</code>, <code>TestContext.Out.WriteLine</code> and <code>ILogger</code> calls
+made inside a request handler or middleware never appear in the test output, or the application's console logging
+appears under whichever test happened to start the host first.</p>
+<p>The in-memory <code>TestServer</code> behind <code>WebApplicationFactory</code> has a setting for exactly this situation,
+<code>PreserveExecutionContext</code>. Turn it on in your factory and every request is attributed to the test that sent it:</p>
+<pre><code class="lang-csharp" name="PreserveExecutionContextFactory">public sealed class TestWebApplicationFactory : WebApplicationFactory&lt;Program&gt;
+{
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        // Flow the calling test's ExecutionContext, and with it NUnit's test context,
+        // into the in-memory server so that output written while handling a request
+        // is attributed to the test that sent the request.
+        builder.ConfigureServices(services =&gt;
+            services.Configure&lt;TestServerOptions&gt;(options =&gt; options.PreserveExecutionContext = true));
+    }
+}
+</code></pre>
+<p>It does not matter whether the factory is created in the test body, in <code>[SetUp]</code> or in <code>[OneTimeSetUp]</code>. A single
+factory and client shared by the whole fixture still gives each test its own output:</p>
+<pre><code class="lang-csharp" name="PreserveExecutionContextOneTimeSetUp">public class SharedFactoryTests
+{
+    private TestWebApplicationFactory _factory = null!;
+    private HttpClient _client = null!;
+
+    [OneTimeSetUp]
+    public void CreateFactory()
+    {
+        _factory = new TestWebApplicationFactory();
+        _client = _factory.CreateClient();
+    }
+
+    [OneTimeTearDown]
+    public void DisposeFactory()
+    {
+        _client.Dispose();
+        _factory.Dispose();
+    }
+
+    [Test]
+    public async Task HandlerOutputAppearsUnderThisTest()
+    {
+        var body = await _client.GetStringAsync(&quot;/&quot;);
+
+        // The Console.WriteLine and ILogger output written by the request handler
+        // is part of this test's output, even though the factory is shared.
+        Assert.That(body, Is.EqualTo(&quot;Hello from the application&quot;));
+    }
+
+    [Test]
+    public async Task HandlerOutputAppearsUnderThisOtherTest()
+    {
+        var body = await _client.GetStringAsync(&quot;/&quot;);
+
+        Assert.That(body, Is.EqualTo(&quot;Hello from the application&quot;));
+    }
+}
+</code></pre>
+<p>If you cannot derive from the factory, set the property on the server before creating a client:</p>
+<pre><code class="lang-csharp" name="PreserveExecutionContextProperty">[Test]
+public async Task SetThePropertyOnTheServerBeforeCreatingAClient()
+{
+    await using var factory = new WebApplicationFactory&lt;Program&gt;();
+    factory.Server.PreserveExecutionContext = true;
+
+    using var client = factory.CreateClient();
+    var body = await client.GetStringAsync(&quot;/&quot;);
+
+    Assert.That(body, Is.EqualTo(&quot;Hello from the application&quot;));
+}
+</code></pre>
+<p>With the setting on, <code>Console.WriteLine</code>, <code>TestContext.Out</code> and <code>TestContext.Progress</code> inside the application behave
+exactly as they do in the test method, and the application's <code>ILogger</code> output, including the default console logger,
+lands in the right test too. The application used by these examples is an ordinary minimal API with no reference to
+NUnit:</p>
+<pre><code class="lang-csharp" name="WebAppProgram">var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+app.MapGet(&quot;/&quot;, (ILogger&lt;Program&gt; logger) =&gt;
+{
+    Console.WriteLine(&quot;Console.WriteLine from inside the request handler&quot;);
+    logger.LogInformation(&quot;ILogger output from inside the request handler&quot;);
+    return &quot;Hello from the application&quot;;
+});
+
+app.Run();
+
+// Makes the implicit Program class visible to WebApplicationFactory&lt;Program&gt; in the test project.
+public partial class Program;
+</code></pre><h3 id="servers-on-their-own-threads-or-in-another-process">Servers on their own threads or in another process</h3>
+<p><code>PreserveExecutionContext</code> only helps with the in-memory <code>TestServer</code>. When the application listens on a real Kestrel
+endpoint in the test process, for example for browser tests with Playwright or Selenium, NUnit has no way to connect
+the server's threads to the test. You then have two options.</p>
+<p>The first is to give the application a writer instead of relying on NUnit to find the test. A <code>TextWriter</code> obtained
+from <code>TestContext.Out</code> while the test is running stays bound to that test, no matter which thread later writes to it.
+An <code>ILoggerProvider</code> that writes to such a writer gets the application's logging into the test output:</p>
+<pre><code class="lang-csharp" name="TextWriterLoggerProvider">/// &lt;summary&gt;
+/// Forwards ILogger output to a TextWriter chosen by the test, such as TestContext.Out.
+/// &lt;/summary&gt;
+public sealed class TextWriterLoggerProvider(TextWriter writer) : ILoggerProvider
+{
+    public ILogger CreateLogger(string categoryName) =&gt; new TextWriterLogger(categoryName, writer);
+
+    public void Dispose()
+    {
+    }
+
+    private sealed class TextWriterLogger(string category, TextWriter writer) : ILogger
+    {
+        public IDisposable? BeginScope&lt;TState&gt;(TState state)
+            where TState : notnull =&gt; null;
+
+        public bool IsEnabled(LogLevel logLevel) =&gt; logLevel &gt;= LogLevel.Information;
+
+        public void Log&lt;TState&gt;(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
+            Func&lt;TState, Exception?, string&gt; formatter)
+        {
+            writer.WriteLine($&quot;{logLevel} {category}: {formatter(state, exception)}&quot;);
+        }
+    }
+}
+</code></pre><pre><code class="lang-csharp" name="KestrelCapturedWriter">[Test]
+public async Task OutputFromARealServerGoesToTheWriterCapturedByTheTest()
+{
+    var builder = WebApplication.CreateBuilder();
+    builder.WebHost.UseUrls(&quot;http://127.0.0.1:0&quot;); // Kestrel on a free loopback port
+
+    // Capture the writer here, while this test's context is current. The writer
+    // stays bound to this test no matter which thread later writes to it.
+    builder.Logging.ClearProviders();
+    builder.Logging.AddProvider(new TextWriterLoggerProvider(TestContext.Out));
+
+    await using var app = builder.Build();
+    app.MapGet(&quot;/&quot;, (ILogger&lt;RealServerTests&gt; logger) =&gt;
+    {
+        logger.LogInformation(&quot;Handled a request on a Kestrel thread&quot;);
+        return &quot;Hello from Kestrel&quot;;
+    });
+    await app.StartAsync();
+
+    using var client = new HttpClient();
+    var body = await client.GetStringAsync(app.Urls.First());
+
+    Assert.That(body, Is.EqualTo(&quot;Hello from Kestrel&quot;));
+}
+</code></pre>
+<p>Capture the writer per test, in the test body or in <code>[SetUp]</code>. A writer captured in <code>[OneTimeSetUp]</code> belongs to the
+fixture rather than to any test case, and most runners do not display fixture-level output, so the messages disappear
+again.</p>
+<p>The second option is to restore NUnit's test context inside the application. The community package
+<a href="https://github.com/agoda-com/NUnit.KestrelLogging">Agoda.NUnit.KestrelLogging</a> adds middleware that does this for the
+test that created the factory. It is mentioned here as an example rather than an endorsement. It has the same limitation
+as the captured writer: it works when the factory is created in the test body or in <code>[SetUp]</code>, but not when a shared
+factory is created in <code>[OneTimeSetUp]</code>.</p>
+<p>Neither option works when the application runs as a separate process, because that process cannot use the test's
+writer or restore its test context. Its output has to be carried back to the test instead. For example, start the
+process with its standard output and standard error redirected, and forward each line to a writer captured from
+<code>TestContext.Out</code> in the test.</p>
+<h3 id="in-depth-technical-explanation">In-Depth Technical Explanation</h3>
+<p>NUnit decides which test a piece of output belongs to by looking at the current <code>TestExecutionContext</code>, which .NET
+carries in an <code>AsyncLocal</code> as part of the <code>ExecutionContext</code>. <code>Console.Out</code>, <code>TestContext.Progress</code> and
+<code>TestContext.Error</code> consult that context each time they are written to. <code>TestContext.Out</code> consults it once, when the
+property is read, and returns the writer of the test that is current at that moment. The <code>ExecutionContext</code> flows
+automatically across <code>await</code>, <code>Task.Run</code>, thread pool work items and threads started from the test, which is why
+output written in any of those places is captured as usual.</p>
+<p>The context cannot reach code that runs where the test's <code>ExecutionContext</code> was never flowed to: a thread or hosting
+pipeline that was started outside the test, or anything on the far side of a socket. When NUnit finds no test context
+it uses an ad hoc placeholder context instead. <code>Console.WriteLine</code> then goes to the original console, <code>TestContext.Out</code>
+writes to a result that no runner reports, and <code>Progress</code> and <code>Error</code> are discarded. If a long-lived background thread
+inherited the context of an earlier test, its output is attributed to that earlier test.</p>
+<p><code>WebApplicationFactory&lt;TEntryPoint&gt;</code> hosts the application on an in-memory <code>TestServer</code>, and by default <code>TestServer</code>
+deliberately does not flow the caller's <code>ExecutionContext</code> into the request pipeline. Request handlers, middleware and
+the application's <code>ILogger</code> calls therefore run in NUnit's placeholder context. <code>PreserveExecutionContext</code> tells
+<code>TestServer</code> to flow the caller's <code>ExecutionContext</code> into each request, which carries NUnit's test context with it.
+Because the context is captured per request rather than when the host is built, a factory created in <code>[OneTimeSetUp]</code>
+still attributes each request to the test that sent it.</p>
+<p>A <code>TextWriter</code> returned by <code>TestContext.Out</code> is bound to the test result that was current when it was obtained, so it
+keeps working from threads that have no test context. The Agoda.NUnit.KestrelLogging middleware instead re-attaches
+the <code>TestExecutionContext</code> that was current when the factory was created, which relies on NUnit internals. Both
+approaches fail for a shared factory created in <code>[OneTimeSetUp]</code> because every test case gets its own output writer,
+and the one captured during <code>[OneTimeSetUp]</code> belongs to the fixture.</p>
+<p>The original investigation and a repro are in
+<a href="https://github.com/nunit/nunit/discussions/5067">nunit/nunit#5067</a>.</p>
 
 </article>
           </div>

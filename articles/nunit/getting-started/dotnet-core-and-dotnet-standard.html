@@ -175,6 +175,11 @@ By declaring the partial part, it is changed to public.
 See
 <a href="https://learn.microsoft.com/en-us/aspnet/core/migration/50-to-60-samples?view=aspnetcore-8.0#project-file-csproj">Microsoft docs</a>
 for more info, and some alternatives.</p>
+<ul>
+<li>Is <code>Console.WriteLine</code> or <code>ILogger</code> output from inside your application missing from the test output when you use
+<code>WebApplicationFactory</code>? See <a href="../writing-tests/TestContext.html#capturing-output-from-other-threads-and-hosted-applications">Capturing output from other threads and hosted
+applications</a>.</li>
+</ul>
 <h4 id="my-tests-multi-target-net-core-and-net-framework-why-cant-i-run-both-in-visual-studio">My tests multi-target .NET Core and .NET Framework, why can't I run both in Visual Studio</h4>
 <p>This was a limitation in earlier versions of  Visual Studio, but is fixed in Visual Studio 2022.</p>
 <p><em>If</em> you must run an earlier version and have this issue, you can run specific tests using the <code>--framework</code> command
