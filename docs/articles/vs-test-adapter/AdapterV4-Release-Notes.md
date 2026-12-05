@@ -23,6 +23,9 @@ This release depends on `Microsoft.Testing.Platform` 2.5.3 through `Microsoft.Te
 If restore reports `NU1605` (package downgrade), update older direct references to the packages named in the diagnostic
 (such as `Microsoft.Testing.Platform` or `Microsoft.Testing.Platform.MSBuild`) to 2.5.3 or newer.
 
+This release does not work with `Microsoft.NET.Test.Sdk` 18.9.0: the test host crashes when the tests start. Use any other
+version, for example 18.10 or newer. Earlier and later versions of `Microsoft.NET.Test.Sdk` work.
+
 ### Enhancements
 
 * [1515](https://github.com/nunit/nunit3-vs-adapter/issues/1515) Output settings for AI agents, aligned with Microsoft.Testing.Platform. Thanks to NUnit Team member [Terje Sandstrom](https://github.com/OsirisTerje) for [PR 1554](https://github.com/nunit/nunit3-vs-adapter/pull/1554)
