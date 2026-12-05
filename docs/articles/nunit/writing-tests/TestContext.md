@@ -343,8 +343,7 @@ carries in an `AsyncLocal` as part of the `ExecutionContext`. `Console.Out`, `Te
 `TestContext.Error` consult that context each time they are written to. `TestContext.Out` consults it once, when the
 property is read, and returns the writer of the test that is current at that moment. The `ExecutionContext` flows
 automatically across `await`, `Task.Run`, thread pool work items and threads started from the test, which is why
-output written in
-any of those places is captured as usual.
+output written in any of those places is captured as usual.
 
 The context cannot reach code that runs where the test's `ExecutionContext` was never flowed to: a thread or hosting
 pipeline that was started outside the test, or anything on the far side of a socket. When NUnit finds no test context
