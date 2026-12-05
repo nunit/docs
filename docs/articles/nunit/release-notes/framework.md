@@ -94,6 +94,25 @@ runs, `DependsOnFixture` ordering, async tests under NativeAOT and a crash in `C
 
 None
 
+### Fixes by contributor
+
+These are the people who fixed the issues in this release, with the number of issues and pull requests for each.
+
+| Contributor            | Issues | PRs |
+|------------------------|--------|-----|
+| Manfred Brands         | 17     | 16  |
+| Steven Weerdenburg     | 14     | 11  |
+| Terje Sandstrom        | 10     | 8   |
+| Tomek                  | 4      | 4   |
+| Neil Colvin            | 2      | 2   |
+| Evan Li                | 1      | 1   |
+| Maneet Arvind Mehta    | 1      | 1   |
+| Nurullah Türkoğlu      | 1      | 1   |
+| Rimaz Saththar         | 1      | 1   |
+| Sergiu-Daniel Petrache | 1      | 1   |
+| Siddhesh Bhojane       | 1      | 1   |
+| **Total**              | **53** | **48** |
+
 ### Acknowledgements
 
 We want to express our heartfelt gratitude to everyone who has contributed to this release
