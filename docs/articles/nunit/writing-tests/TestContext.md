@@ -29,6 +29,11 @@ If output written by your code never shows up, or shows up under a different tes
 [Capturing output from other threads and hosted applications](#capturing-output-from-other-threads-and-hosted-applications)
 below.
 
+> [!TIP]
+> To attach diagnostic context to a failing test, you do not always need to write output. When a test fails with an
+> exception, NUnit includes the contents of `Exception.Data` and, starting with NUnit 4.6.0, the exception's public
+> properties, for the exception and its inner exceptions, in the failure message. See [What appears in a failure message](xref:assertions#what-appears-in-a-failure-message).
+
 ### Error
 
 Gets a TextWriter used for sending error output intended for immediate display.
