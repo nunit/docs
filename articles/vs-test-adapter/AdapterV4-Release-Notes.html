@@ -99,6 +99,8 @@ internal frames. This saves the agent time and context. Every setting can still 
 <p>This release depends on <code>Microsoft.Testing.Platform</code> 2.5.3 through <code>Microsoft.Testing.Extensions.VSTestBridge</code> 2.5.3.
 If restore reports <code>NU1605</code> (package downgrade), update older direct references to the packages named in the diagnostic
 (such as <code>Microsoft.Testing.Platform</code> or <code>Microsoft.Testing.Platform.MSBuild</code>) to 2.5.3 or newer.</p>
+<p>This release does not work with <code>Microsoft.NET.Test.Sdk</code> 18.9.0: the test host crashes when the tests start. Use any other
+version, for example 18.10 or newer. Earlier and later versions of <code>Microsoft.NET.Test.Sdk</code> work.</p>
 <h3 id="enhancements">Enhancements</h3>
 <ul>
 <li><a href="https://github.com/nunit/nunit3-vs-adapter/issues/1515">1515</a> Output settings for AI agents, aligned with Microsoft.Testing.Platform. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit3-vs-adapter/pull/1554">PR 1554</a></li>
