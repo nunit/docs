@@ -44,9 +44,23 @@ Gets a TextWriter used for  sending normal (non-error) output intended for immed
 
 ### TestParameters
 
-Test parameters may be supplied to a run in various ways, depending on the runner used. For example, the console runner
-provides a command-line argument and v3.4 of the NUnit 3 VS Adapter will supports specifying them in a .runsettings
-file. The static TestParameters property returns an object representing those passed-in parameters.
+Use `TestContext.Parameters` to read parameters supplied for the test run. This static field is a `TestParameters` object.
+The NUnit console runner accepts parameters on the command line. When using the NUnit Visual Studio Test Adapter with
+VSTest, you can supply them in the `TestRunParameters` section of a `.runsettings` file:
+
+```xml
+<RunSettings>
+  <TestRunParameters>
+    <Parameter name="SampleSize" value="5" />
+  </TestRunParameters>
+</RunSettings>
+```
+
+Read the parameter in your test. The second argument provides a default when the parameter isn't supplied:
+
+```csharp
+int sampleSize = TestContext.Parameters.Get("SampleSize", 10);
+```
 
 The TestParameters object supports the following properties:
 
