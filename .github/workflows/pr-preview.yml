@@ -150,7 +150,7 @@ jobs:
 
       - name: Post or update the preview link on the PR
         if: steps.pr.outputs.deploy == 'true'
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4.0.0
         with:
           number: ${{ steps.pr.outputs.number }}
           header: pr-preview
@@ -202,7 +202,7 @@ jobs:
           echo "Removed ${#ids[@]} preview deployment(s) for $PREVIEW_BRANCH"
 
       - name: Update the preview comment
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4.0.0
         with:
           number: ${{ github.event.pull_request.number }}
           header: pr-preview
