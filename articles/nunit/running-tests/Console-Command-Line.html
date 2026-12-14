@@ -226,7 +226,7 @@ beginning with 2.0. Without the V2 driver, only version 3.0 and higher tests may
 </tr>
 <tr>
 <td><code>--trace=LEVEL</code></td>
-<td>Set internal trace LEVEL. Values: Off, Error, Warning, Info, Verbose (Debug)</td>
+<td>Set internal trace LEVEL. Values: Off, Error, Warning, Info, Verbose (Debug). Output goes to log files in the work directory, not to the console. See <a href="#internal-trace-output">Internal Trace Output</a> below.</td>
 </tr>
 <tr>
 <td><code>--labels=VALUE</code></td>
@@ -298,6 +298,19 @@ the following forms:</p>
 <p>If --explore is used without any specification following, a list of test cases is output to the console.</p>
 <p>If neither --result nor --explore is used, NUnit saves the results to TestResult.xml in nunit3 format.</p>
 <p>Any transforms provided must handle input in the native nunit3 format.</p>
+<h3 id="internal-trace-output">Internal Trace Output</h3>
+<p>The <code>--trace</code> option turns on NUnit's <strong>internal trace</strong>, which records what the console runner, the engine and the
+agents are doing. It is intended for diagnosing problems in NUnit itself and is off by default.</p>
+<p>The trace is <strong>not written to the console</strong>. Each process writes its own log file to the work directory, which is the
+current directory unless <code>--work</code> is given:</p>
+<ul>
+<li>The console runner and engine write <code>InternalTrace.&lt;pid&gt;.log</code>, where <code>&lt;pid&gt;</code> is the process id of the console
+process.</li>
+<li>Each agent process that runs tests writes its own file, named for the agent and its process id, for example
+<code>nunit-agent_&lt;pid&gt;.log</code>.</li>
+</ul>
+<p>If you set <code>--trace</code> and see nothing on screen, look in the work directory for these files. They are only created when
+the level is anything other than <code>Off</code>.</p>
 
 </article>
           </div>
