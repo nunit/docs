@@ -123,24 +123,26 @@ public class CalculatorTests
 </div>
 <div class="nh-card">
 <div class="nh-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div>
-<h2><a href="articles/nunit/technical-notes/usage/Usage-Notes.md">NUnit Tech</a></h2>
+<h2><a href="articles/nunit-tech.md">NUnit Tech</a></h2>
 <p>How NUnit and its tools work under the hood.</p>
 <ul>
+<li><a href="articles/nunit/technical-notes/nunit-internals/NUnit-Internals.md">NUnit internals</a></li>
+<li><a href="articles/nunit/technical-notes/nunit-internals/specs/Specifications.md">Specifications</a></li>
 <li><a href="articles/nunit-analyzers/NUnit-Analyzers.md">NUnit Analyzers</a></li>
 <li><a href="articles/nunit-engine/Index.md">The NUnit Engine</a></li>
 <li><a href="articles/vs-test-adapter/Supported-Frameworks.md">Supported .NET versions</a></li>
 <li><a href="articles/vs-test-adapter/Adapter-Engine-Compatibility.md">Adapter and engine compatibility</a></li>
 <li><a href="articles/nunit/technical-notes/usage/Framework-Parallel-Test-Execution.md">Parallel test execution</a></li>
-<li><a href="articles/nunit/technical-notes/usage/Usage-Notes.md">Usage notes</a></li>
 <li><a href="articles/nunit/technical-notes/usage/Test-Result-XML-Format.md">Test result file format</a></li>
 <li><a href="api/NUnit.Framework.yml">API reference</a></li>
 </ul>
 </div>
 <div class="nh-card">
 <div class="nh-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-<h2><a href="articles/vs-test-adapter/Resources.md">Articles</a></h2>
+<h2><a href="articles/articles-overview.md">Articles</a></h2>
 <p>Practical guides and deeper reading.</p>
 <ul>
+<li><a href="articles/nunit/technical-notes/usage/Usage-Notes.md">Usage notes</a></li>
 <li><a href="articles/vs-test-adapter/Known-Problems.md">Known problems and workarounds</a></li>
 <li><a href="articles/nunit/technical-notes/usage/Trace-and-Debug-Output.md">Trace and debug output</a></li>
 <li><a href="articles/vs-test-adapter/Debugging.md">Troubleshooting the test adapter</a></li>
@@ -158,8 +160,6 @@ public class CalculatorTests
 <li><a href="articles/developer-info/Best-practices-for-XML-documentation.md">XML documentation</a></li>
 <li><a href="articles/developer-info/Contributions.md">Contributions</a></li>
 <li><a href="articles/developer-info/Issue-Tracking.md">Issue tracking</a></li>
-<li><a href="articles/nunit/technical-notes/nunit-internals/specs/Specifications.md">Specifications</a></li>
-<li><a href="articles/nunit/technical-notes/nunit-internals/NUnit-Internals.md">NUnit internals</a></li>
 <li><a href="articles/developer-info/Packaging.md">Packaging</a></li>
 </ul>
 </div>
