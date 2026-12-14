@@ -84,4 +84,4 @@ The `CancelAfterAttribute` supports cooperative cancellation in several test sty
 
 * [Timeout Attribute](xref:attribute-timeout)
 * [MaxTime Attribute](xref:attribute-maxtime)
-* [Timing-Dependent Tests](xref:timing-dependent-tests)
+* [Time-Sensitive Tests](xref:time-sensitive-tests)
