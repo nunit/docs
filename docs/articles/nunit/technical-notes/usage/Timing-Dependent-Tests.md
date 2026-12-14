@@ -39,10 +39,18 @@ on a small or busy CI agent it fails now and then, with no bug in the code.
 ## Clean Up Running Work In TearDown
 
 When a test starts work that keeps running on its own, such as a test run, a timer, a thread, a `Task` or an event
-subscription, the test must stop that work and wait for it in [`TearDown`](xref:attribute-teardown). `TearDown` also runs
-when a test fails, after [`CancelAfter`](xref:attribute-cancelafter) cancels it, and on .NET Framework after
-[`Timeout`](xref:attribute-timeout) aborts the test thread. It doesn't run when the process is killed. Stopping a run
-never aborts threads; see [Stopping A Test Run](#stopping-a-test-run).
+subscription, the test must stop that work and wait for it in [`TearDown`](xref:attribute-teardown). `TearDown` runs
+when the test method ends, also when the test fails. That includes a test that
+[`CancelAfter`](xref:attribute-cancelafter) or a stop of the run cancels, once the test observes the token. Stopping a
+run never aborts threads; see [Stopping A Test Run](#stopping-a-test-run).
+
+`TearDown` is not guaranteed to run:
+
+* A test that ignores the token, or hangs, doesn't end, so its `TearDown` doesn't run.
+* On .NET Framework, [`Timeout`](xref:attribute-timeout) aborts the test thread, and `TearDown` normally runs after
+  that. But the time limit also covers `SetUp` and `TearDown`, so the abort can cut `TearDown` itself short. And the
+  runtime can't abort a thread while it runs native code, so a test that hangs there doesn't end.
+* A killed process runs no `TearDown`.
 
 When `CancelAfter` or a stop of the run has cancelled the test, `TearDown` gets the same token, already cancelled. This
 holds also when `TearDown` has its own `CancelAfter`. So don't pass that token to the code that stops the work and
