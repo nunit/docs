@@ -37,8 +37,10 @@ NUnit treats `SetUp`, the test method and `TearDown` as one test, and a time lim
   `SetUp` or `TearDown` uses up the test's limit, so the margin must cover them too.
 * On a fixture or an assembly, the attribute sets the default limit for each test. Each test gets its own limit; there
   is no limit for the fixture as a whole.
-* From NUnit 5.1, `CancelAfter` on a fixture also limits its `OneTimeSetUp` methods together, and its `OneTimeTearDown`
-  methods together. `OneTimeTearDown` gets a new token, so it can still clean up after `OneTimeSetUp` was cancelled.
+* From NUnit 5.1, `CancelAfter` on a fixture also applies to its one-time phases. Each phase gets the full limit on its
+  own: all `OneTimeSetUp` methods share one limit, each test gets one, and all `OneTimeTearDown` methods share one. So
+  `[CancelAfter(200)]` on a fixture with three tests allows up to 5 × 200 ms in total. `OneTimeTearDown` gets a new
+  token, so it can still clean up after `OneTimeSetUp` or a test was cancelled.
 * From NUnit 5.1, `CancelAfter` on a `SetUp`, `TearDown`, `OneTimeSetUp` or `OneTimeTearDown` method limits only that
   method. Its token is linked to the enclosing one, so the shorter limit wins.
 
