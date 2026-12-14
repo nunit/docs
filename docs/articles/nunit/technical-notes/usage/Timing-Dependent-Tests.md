@@ -30,7 +30,11 @@ on a small or busy CI agent it fails now and then, with no bug in the code.
 3. The same applies to [`CancelAfter`](xref:attribute-cancelafter), [`Timeout`](xref:attribute-timeout),
    [`MaxTime`](xref:attribute-maxtime) and [`After`](xref:constraint-delayed): set the limit well above the time the code
    normally needs.
-4. Measure performance in a benchmark, not in a unit test that runs on shared CI agents.
+4. A time limit can still guard against an algorithmic regression. NUnit's `LargeStringCollection` tests use
+   [`MaxTime`](xref:attribute-maxtime) to catch a return of the slow `CollectionAssert.AreEquivalent` from
+   [issue 2799](https://github.com/nunit/nunit/issues/2799). They run in 2 to 8 ms, warn at 50 ms and fail at
+   1000 ms. The limit catches a change in complexity, not normal variation. Measure smaller performance changes in a
+   benchmark, not in a unit test that runs on shared CI agents.
 
 ## Clean Up Running Work In TearDown
 
@@ -74,8 +78,9 @@ The same pattern applies to any fixture that keeps state which background work c
 `ITestAssemblyRunner.StopRun` asks the run to stop; it does not wait for it. Tests that observe the cancellation token
 end quickly, and tests that don't, run to their end. Either way, on a busy machine it can take seconds before the run
 completes. Code that stops a run, such as a runner or a test that drives `ITestAssemblyRunner`, should wait for
-completion with a generous timeout. Since version 6.4, the NUnit 3 Test Adapter waits 5 seconds after a cooperative stop
-before it forces the stop.
+completion with a generous timeout. NUnit can't force a stop: a test that doesn't observe the cancellation token runs
+until it ends or the process is killed. Since version 6.4, the NUnit 3 Test Adapter waits up to 5 seconds for the run to
+end after a stop.
 
 ## Running Target Frameworks In CI
 
