@@ -36,6 +36,23 @@ on a small or busy CI agent it fails now and then, with no bug in the code.
    1000 ms. The limit catches a change in complexity, not normal variation. Measure smaller performance changes in a
    benchmark, not in a unit test that runs on shared CI agents.
 
+The examples below use a `BackgroundCounter`, a small class that counts in a background `Task` until it is stopped.
+
+### Poll For The Outcome
+
+Don't sleep for a fixed time and then check. Poll with [`After`](xref:constraint-delayed) instead: the test goes on as
+soon as the condition holds, so a generous limit costs nothing when the machine is fast.
+
+[!code-csharp[PollForOutcome](~/snippets/Snippets.NUnit/TimeSensitiveTestsExamples.cs#PollForOutcome)]
+
+### Give CancelAfter A Generous Limit
+
+[!code-csharp[GenerousCancelAfter](~/snippets/Snippets.NUnit/TimeSensitiveTestsExamples.cs#GenerousCancelAfter)]
+
+### Guard Against A Regression
+
+[!code-csharp[RegressionGuard](~/snippets/Snippets.NUnit/TimeSensitiveTestsExamples.cs#RegressionGuard)]
+
 ## Clean Up Running Work In TearDown
 
 When a test starts work that keeps running on its own, such as a test run, a timer, a thread, a `Task` or an event
@@ -54,9 +71,11 @@ run never aborts threads; see [Stopping A Test Run](#stopping-a-test-run).
 
 When `CancelAfter` or a stop of the run has cancelled the test, `TearDown` gets the same token, already cancelled. This
 holds also when `TearDown` has its own `CancelAfter`. So don't pass that token to the code that stops the work and
-waits for it: the wait ends at once. Give the wait its own timeout instead, as in the example below.
+waits for it: the wait ends at once. Give the wait its own timeout instead:
 
-Without it, a single slow or failing test turns into two failures. In NUnit's test, the fixture itself is the listener
+[!code-csharp[CleanUpInTearDown](~/snippets/Snippets.NUnit/TimeSensitiveTestsExamples.cs#CleanUpInTearDown)]
+
+Without such a `TearDown`, a single slow or failing test turns into two failures. In NUnit's test, the fixture itself is the listener
 for the run's events, and `SetUp` resets the event counters before each test. When a run stalled, the test failed on its
 time limit and ended, but the run went on. Its late events arrived while the next test case was running and were counted
 there, so that test case failed too, with a misleading message:
