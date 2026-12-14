@@ -72,7 +72,7 @@ The same pattern applies to any fixture that keeps state which background work c
 ## Stopping A Test Run
 
 `ITestAssemblyRunner.StopRun` asks the run to stop; it does not wait for it. Tests that observe the cancellation token
-end quickly, and tests that don't run to their end. Either way, on a busy machine it can take seconds before the run
+end quickly, and tests that don't, run to their end. Either way, on a busy machine it can take seconds before the run
 completes. Code that stops a run, such as a runner or a test that drives `ITestAssemblyRunner`, should wait for
 completion with a generous timeout. Since version 6.4, the NUnit 3 Test Adapter waits 5 seconds after a cooperative stop
 before it forces the stop.
