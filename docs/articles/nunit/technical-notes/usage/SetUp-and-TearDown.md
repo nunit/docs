@@ -68,4 +68,4 @@ rather than
 * DerivedTearDown
 * BaseTearDown
 
-See also: [SetUp and TearDown Changes](xref:setupteardownchanges)
+See also: [SetUp and TearDown Changes](xref:setupteardownchanges) and [Timing-Dependent Tests](xref:timing-dependent-tests), which shows why a test that starts work that keeps running must stop it in `TearDown`.

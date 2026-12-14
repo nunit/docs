@@ -1,0 +1,96 @@
+---
+uid: timing-dependent-tests
+---
+
+# Timing-Dependent Tests
+
+A test that depends on how long something takes can fail on a busy machine even when the code under test works. This
+page describes what NUnit's own CI showed, how to write such tests so they hold up, and why cleaning up in `TearDown`
+matters when a test starts work that keeps running.
+
+## What A Busy Machine Does To Timing
+
+NUnit's own test `StopRun_WhenTestIsRunning_StopsTest` starts a run, stops it, and waited 1.5 or 2 seconds for the run to
+complete. Normally the run completes about 2 ms after the stop for tests that observe the cancellation token, and about
+490 ms after the stop for tests that don't. On the GitHub Windows CI runners (4 virtual CPUs, five test processes in
+parallel), the run now and then took more than 1.5 seconds, also for work that normally takes 2 ms. This happened on every
+target framework, from .NET Framework 4.6.2 to .NET 11. On a 28-core developer machine, about 1,000 runs under full CPU
+load never failed. See [issue 5648](https://github.com/nunit/nunit/issues/5648) for the details.
+
+So a short, fixed time limit in a test is a guess about the machine it runs on. On a developer machine the guess holds;
+on a small or busy CI agent it fails now and then, with no bug in the code.
+
+## Writing Timing-Dependent Tests
+
+1. Give time limits generous margins: seconds, not hundreds of milliseconds. A limit only has to catch a hang, not
+   measure speed.
+2. Assert on the outcome, not on the duration. NUnit's test now waits up to 30 seconds for the stop to complete
+   ([PR 5649](https://github.com/nunit/nunit/pull/5649)), and
+   shows that the stop worked by what ran: only the first test ran, a test that observes the cancellation token was
+   cancelled, and fewer tests passed than exist.
+3. The same applies to [`CancelAfter`](xref:attribute-cancelafter), [`Timeout`](xref:attribute-timeout),
+   [`MaxTime`](xref:attribute-maxtime) and [`After`](xref:constraint-delayed): set the limit well above the time the code
+   normally needs.
+4. Measure performance in a benchmark, not in a unit test that runs on shared CI agents.
+
+## Clean Up Running Work In TearDown
+
+When a test starts work that keeps running on its own, such as a test run, a timer, a thread, a `Task` or an event
+subscription, the test must stop that work and wait for it in [`TearDown`](xref:attribute-teardown). `TearDown` runs
+also when the test fails, so this is the one place where the cleanup always happens.
+
+Without it, a single slow or failing test turns into two failures. In NUnit's test, the fixture itself is the listener
+for the run's events, and `SetUp` resets the event counters before each test. When a run stalled, the test failed on its
+time limit and ended, but the run went on. Its late events arrived while the next test case was running and were counted
+there, so that test case failed too, with a misleading message:
+
+```text
+Not all suites terminated after cooperative stop
+  Expected: 4
+  But was:  6
+```
+
+The second failure has nothing to do with the second test case, so it sends the reader in the wrong direction. The fix
+is a `TearDown` that stops a run that is still going and waits for it to complete:
+
+```csharp
+[TearDown]
+public void StopUnfinishedRun()
+{
+    // A run that is still going sends its events to this fixture,
+    // which would count them in the next test.
+    if (_runner.IsTestRunning)
+    {
+        _runner.StopRun();
+        _runner.WaitForCompletion(StopRunCompletionTimeout);
+    }
+}
+```
+
+The same pattern applies to any fixture that keeps state which background work can still change after the test ends.
+
+## Stopping A Test Run
+
+`ITestAssemblyRunner.StopRun` asks the run to stop; it does not wait for it. Tests that observe the cancellation token
+end quickly, and tests that don't run to their end. Either way, on a busy machine it can take seconds before the run
+completes. Code that stops a run, such as a runner or a test that drives `ITestAssemblyRunner`, should wait for
+completion with a generous timeout. Since version 6.4, the NUnit 3 Test Adapter waits 5 seconds after a cooperative stop
+before it forces the stop.
+
+## Running Target Frameworks In CI
+
+`dotnet test` runs the target frameworks of a multi-targeted test project in parallel. On a small CI agent this adds to
+the load. To run them one after another:
+
+```shell
+dotnet test -p:TestTfmsInParallel=false
+```
+
+## See Also
+
+* [TearDown Attribute](xref:attribute-teardown)
+* [SetUp and TearDown](SetUp-and-TearDown.md)
+* [CancelAfter Attribute](xref:attribute-cancelafter)
+* [Timeout Attribute](xref:attribute-timeout)
+* [MaxTime Attribute](xref:attribute-maxtime)
+* [Delayed Constraint](xref:constraint-delayed)

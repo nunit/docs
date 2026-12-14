@@ -72,6 +72,9 @@ methods after those in the derived classes.
 1. **`TestContext`** — still **per-test** scope, but executed **after** the test method returns or throws.
 2. Multiple `TearDown` methods on the **same** class are unordered relative to one another.
 3. **Derived** `TearDown` runs **before** base-class `TearDown` when both apply (see **Inheritance**).
+4. **Running work** — if the test starts work that keeps running, such as a test run, a timer or a thread, stop it and
+   wait for it here. Otherwise it can change fixture state while the next test runs; see
+   [Timing-Dependent Tests](xref:timing-dependent-tests).
 
 ## See Also
 
@@ -80,3 +83,4 @@ methods after those in the derived classes.
 * [OneTimeTearDown Attribute](xref:attribute-onetimeteardown)
 * [FixtureLifeCycle Attribute](xref:attribute-fixturelifecycle)
 * [TestFixture Attribute](xref:attribute-testfixture)
+* [Timing-Dependent Tests](xref:timing-dependent-tests) - Stopping work that is still running when a test ends
