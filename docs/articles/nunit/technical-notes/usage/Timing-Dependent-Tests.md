@@ -40,7 +40,9 @@ on a small or busy CI agent it fails now and then, with no bug in the code.
 
 When a test starts work that keeps running on its own, such as a test run, a timer, a thread, a `Task` or an event
 subscription, the test must stop that work and wait for it in [`TearDown`](xref:attribute-teardown). `TearDown` also runs
-when a test fails normally, but it is not guaranteed to run after a forced abort or process termination.
+when a test fails normally, but it is not guaranteed to run when the test thread is aborted, which
+[`Timeout`](xref:attribute-timeout) does on .NET Framework, or when the process is killed. Stopping a run never aborts
+threads; see [Stopping A Test Run](#stopping-a-test-run).
 
 Without it, a single slow or failing test turns into two failures. In NUnit's test, the fixture itself is the listener
 for the run's events, and `SetUp` resets the event counters before each test. When a run stalled, the test failed on its
