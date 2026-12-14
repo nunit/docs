@@ -41,8 +41,9 @@ NUnit treats `SetUp`, the test method and `TearDown` as one test, and a time lim
   own: all `OneTimeSetUp` methods share one limit, each test gets one, and all `OneTimeTearDown` methods share one. So
   `[CancelAfter(200)]` on a fixture with three tests allows up to 5 × 200 ms in total. `OneTimeTearDown` gets a new
   token, so it can still clean up after `OneTimeSetUp` or a test was cancelled.
-* From NUnit 5.1, `CancelAfter` on a `SetUp`, `TearDown`, `OneTimeSetUp` or `OneTimeTearDown` method limits only that
-  method. Its token is linked to the enclosing one, so the shorter limit wins.
+* From NUnit 5.1, `CancelAfter` can also be placed on a single `SetUp`, `TearDown`, `OneTimeSetUp` or
+  `OneTimeTearDown` method. That limit applies to that method only. When the test or fixture has a limit too, the method
+  is cancelled at whichever comes first: the end of its own limit, or the end of the test's or fixture's limit.
 
 ## Writing Time-Sensitive Tests
 
