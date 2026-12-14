@@ -1,8 +1,8 @@
 ---
-uid: timing-dependent-tests
+uid: time-sensitive-tests
 ---
 
-# Timing-Dependent Tests
+# Time-Sensitive Tests
 
 A test that depends on how long something takes can fail on a busy machine even when the code under test works. This
 page describes what NUnit's own CI showed, how to write such tests so they hold up, and why cleaning up in `TearDown`
@@ -20,7 +20,7 @@ load never failed. See [issue 5648](https://github.com/nunit/nunit/issues/5648) 
 So a short, fixed time limit in a test is a guess about the machine it runs on. On a developer machine the guess holds;
 on a small or busy CI agent it fails now and then, with no bug in the code.
 
-## Writing Timing-Dependent Tests
+## Writing Time-Sensitive Tests
 
 1. Give time limits generous margins: seconds, not hundreds of milliseconds. A limit only has to catch a hang, not
    measure speed.
