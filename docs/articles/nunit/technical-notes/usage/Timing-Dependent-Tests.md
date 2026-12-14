@@ -25,9 +25,8 @@ on a small or busy CI agent it fails now and then, with no bug in the code.
 1. Give time limits generous margins: seconds, not hundreds of milliseconds. A limit only has to catch a hang, not
    measure speed.
 2. Assert on the outcome, not on the duration. NUnit's test now waits up to 30 seconds for the stop to complete
-   ([PR 5649](https://github.com/nunit/nunit/pull/5649)), and
-   shows that the stop worked by what ran: only the first test ran, a test that observes the cancellation token was
-   cancelled, and fewer tests passed than exist.
+   ([PR 5649](https://github.com/nunit/nunit/pull/5649)), and shows that the stop worked by what ran: not all selected
+   tests started or passed, and a test that observes the cancellation token was cancelled.
 3. The same applies to [`CancelAfter`](xref:attribute-cancelafter), [`Timeout`](xref:attribute-timeout),
    [`MaxTime`](xref:attribute-maxtime) and [`After`](xref:constraint-delayed): set the limit well above the time the code
    normally needs.
@@ -51,7 +50,8 @@ Not all suites terminated after cooperative stop
 ```
 
 The second failure has nothing to do with the second test case, so it sends the reader in the wrong direction. The fix
-is a `TearDown` that stops a run that is still going and waits for it to complete:
+is a `TearDown` that stops a run that is still going and waits for it to complete. It also waits when the run's
+top-level item is already complete, because the run can still be sending its last events at that point:
 
 ```csharp
 [TearDown]
@@ -59,7 +59,7 @@ public void StopUnfinishedRun()
 {
     // A run that is still going sends its events to this fixture,
     // which would count them in the next test.
-    if (_runner.IsTestRunning)
+    if (_runner.IsTestRunning || _runner.IsTestComplete)
     {
         _runner.StopRun();
         _runner.WaitForCompletion(StopRunCompletionTimeout);
