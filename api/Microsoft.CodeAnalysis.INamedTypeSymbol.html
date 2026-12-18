@@ -96,6 +96,9 @@
       <a class="xref" href="Microsoft.CodeAnalysis.ITypeSymbol.html#Microsoft_CodeAnalysis_ITypeSymbol_FindImplementationForInterfaceMember_Microsoft_CodeAnalysis_ISymbol_">ITypeSymbol.FindImplementationForInterfaceMember(ISymbol)</a>
     </div>
     <div>
+      <a class="xref" href="Microsoft.CodeAnalysis.ITypeSymbol.html#Microsoft_CodeAnalysis_ITypeSymbol_GetClosedDerivedTypeInfo_System_Threading_CancellationToken_">ITypeSymbol.GetClosedDerivedTypeInfo(CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="Microsoft.CodeAnalysis.ITypeSymbol.html#Microsoft_CodeAnalysis_ITypeSymbol_ToDisplayString_Microsoft_CodeAnalysis_NullableFlowState_Microsoft_CodeAnalysis_SymbolDisplayFormat_">ITypeSymbol.ToDisplayString(NullableFlowState, SymbolDisplayFormat)</a>
     </div>
     <div>
@@ -151,6 +154,12 @@
     </div>
     <div>
       <a class="xref" href="Microsoft.CodeAnalysis.ITypeSymbol.html#Microsoft_CodeAnalysis_ITypeSymbol_IsRecord">ITypeSymbol.IsRecord</a>
+    </div>
+    <div>
+      <a class="xref" href="Microsoft.CodeAnalysis.ITypeSymbol.html#Microsoft_CodeAnalysis_ITypeSymbol_IsUnion">ITypeSymbol.IsUnion</a>
+    </div>
+    <div>
+      <a class="xref" href="Microsoft.CodeAnalysis.ITypeSymbol.html#Microsoft_CodeAnalysis_ITypeSymbol_IsClosed">ITypeSymbol.IsClosed</a>
     </div>
     <div>
       <a class="xref" href="Microsoft.CodeAnalysis.ITypeSymbol.html#Microsoft_CodeAnalysis_ITypeSymbol_NullableAnnotation">ITypeSymbol.NullableAnnotation</a>
@@ -442,6 +451,81 @@
   </table>
 
 
+  <a id="Microsoft_CodeAnalysis_INamedTypeSymbol_ExtensionGroupingName_" data-uid="Microsoft.CodeAnalysis.INamedTypeSymbol.ExtensionGroupingName*"></a>
+  <h4 id="Microsoft_CodeAnalysis_INamedTypeSymbol_ExtensionGroupingName" data-uid="Microsoft.CodeAnalysis.INamedTypeSymbol.ExtensionGroupingName">ExtensionGroupingName</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">string? ExtensionGroupingName { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="Microsoft_CodeAnalysis_INamedTypeSymbol_ExtensionMarkerName_" data-uid="Microsoft.CodeAnalysis.INamedTypeSymbol.ExtensionMarkerName*"></a>
+  <h4 id="Microsoft_CodeAnalysis_INamedTypeSymbol_ExtensionMarkerName" data-uid="Microsoft.CodeAnalysis.INamedTypeSymbol.ExtensionMarkerName">ExtensionMarkerName</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">string? ExtensionMarkerName { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="Microsoft_CodeAnalysis_INamedTypeSymbol_ExtensionParameter_" data-uid="Microsoft.CodeAnalysis.INamedTypeSymbol.ExtensionParameter*"></a>
+  <h4 id="Microsoft_CodeAnalysis_INamedTypeSymbol_ExtensionParameter" data-uid="Microsoft.CodeAnalysis.INamedTypeSymbol.ExtensionParameter">ExtensionParameter</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">IParameterSymbol? ExtensionParameter { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Microsoft.CodeAnalysis.IParameterSymbol.html">IParameterSymbol</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
   <a id="Microsoft_CodeAnalysis_INamedTypeSymbol_InstanceConstructors_" data-uid="Microsoft.CodeAnalysis.INamedTypeSymbol.InstanceConstructors*"></a>
   <h4 id="Microsoft_CodeAnalysis_INamedTypeSymbol_InstanceConstructors" data-uid="Microsoft.CodeAnalysis.INamedTypeSymbol.InstanceConstructors">InstanceConstructors</h4>
   <div class="markdown level1 summary"></div>
@@ -474,6 +558,31 @@
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">bool IsComImport { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="Microsoft_CodeAnalysis_INamedTypeSymbol_IsExtension_" data-uid="Microsoft.CodeAnalysis.INamedTypeSymbol.IsExtension*"></a>
+  <h4 id="Microsoft_CodeAnalysis_INamedTypeSymbol_IsExtension" data-uid="Microsoft.CodeAnalysis.INamedTypeSymbol.IsExtension">IsExtension</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">bool IsExtension { get; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">

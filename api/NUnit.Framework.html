@@ -125,6 +125,9 @@ When applied to a method, the test's cancellation token is cancelled if the time
       <h4><a class="xref" href="NUnit.Framework.ClassicAssertExtensions.html">ClassicAssertExtensions</a></h4>
       <section><p>C#14 static extension methods for comparison assertions (Greater, Less, etc.)</p>
 </section>
+      <h4><a class="xref" href="NUnit.Framework.CollectionAssert.html">CollectionAssert</a></h4>
+      <section><p>A set of Assert methods operating on one or more collections</p>
+</section>
       <h4><a class="xref" href="NUnit.Framework.CombinatorialAttribute.html">CombinatorialAttribute</a></h4>
       <section><p>Marks a test to use a combinatorial join of any argument data provided.
 Since this is the default, the attribute is optional.</p>
@@ -160,8 +163,17 @@ or an <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collec
       <section><p>Sets the tolerance used by default when checking the equality of floating point values
 within the test assembly, fixture or method.</p>
 </section>
+      <h4><a class="xref" href="NUnit.Framework.DependsOnFixtureAttribute.html">DependsOnFixtureAttribute</a></h4>
+      <section><p>Specifies that a test fixture must run after another fixture.</p>
+</section>
+      <h4><a class="xref" href="NUnit.Framework.DependsOnTestAttribute.html">DependsOnTestAttribute</a></h4>
+      <section><p>Specifies that a test must run after another test.</p>
+</section>
       <h4><a class="xref" href="NUnit.Framework.DescriptionAttribute.html">DescriptionAttribute</a></h4>
       <section><p>Provides the descriptive text relating to the assembly, test fixture or test method.</p>
+</section>
+      <h4><a class="xref" href="NUnit.Framework.DirectoryAssert.html">DirectoryAssert</a></h4>
+      <section><p>Asserts on Directories</p>
 </section>
       <h4><a class="xref" href="NUnit.Framework.Does.html">Does</a></h4>
       <section><p>Helper class with properties and methods that supply
@@ -169,6 +181,10 @@ a number of constraints used in Asserts.</p>
 </section>
       <h4><a class="xref" href="NUnit.Framework.EqualNumericWithoutUsingConstraintExtensions.html">EqualNumericWithoutUsingConstraintExtensions</a></h4>
       <section><p>Extension methods for <a class="xref" href="NUnit.Framework.Constraints.EqualNumericWithoutUsingConstraint-1.html">EqualNumericWithoutUsingConstraint&lt;T&gt;</a>.</p>
+</section>
+      <h4><a class="xref" href="NUnit.Framework.ExceptionConstraintExtensions.html">ExceptionConstraintExtensions</a></h4>
+      <section><p>Provides extension methods for creating constraint expressions targeting Exception-related
+constraints types in tests.</p>
 </section>
       <h4><a class="xref" href="NUnit.Framework.ExecutionHookAttribute.html">ExecutionHookAttribute</a></h4>
       <section><p>Abstract base attribute class for activating execution hooks.</p>
@@ -180,6 +196,9 @@ a number of constraints used in Asserts.</p>
       <section><p>Marks an assembly, test fixture or test method such that it will only run if explicitly
 executed from the GUI, command line or included within a test filter.
 The test will not be run simply because an enclosing suite is run.</p>
+</section>
+      <h4><a class="xref" href="NUnit.Framework.FileAssert.html">FileAssert</a></h4>
+      <section><p>Asserts on Files</p>
 </section>
       <h4><a class="xref" href="NUnit.Framework.FixtureLifeCycleAttribute.html">FixtureLifeCycleAttribute</a></h4>
       <section><p>Specify the life cycle of a Fixture</p>
@@ -326,6 +345,9 @@ same thread as the OneTimeSetUp and OneTimeTearDown. A flag in the
 to be run sequentially on the current thread.
 Any <a class="xref" href="NUnit.Framework.ParallelScope.html">ParallelScope</a> setting is ignored.</p>
 </section>
+      <h4><a class="xref" href="NUnit.Framework.StringAssert.html">StringAssert</a></h4>
+      <section><p>Basic Asserts on strings.</p>
+</section>
       <h4><a class="xref" href="NUnit.Framework.SuccessException.html">SuccessException</a></h4>
       <section><p>Thrown when an assertion failed.</p>
 </section>
@@ -368,6 +390,31 @@ tests running in their own AppDomain in some cases.</p>
 and other parameter info to be used for a parameterized
 test case. It is derived from TestCaseParameters and adds a
 fluent syntax for use in initializing the test case.</p>
+</section>
+      <h4><a class="xref" href="NUnit.Framework.TestCaseDataBase-1.html">TestCaseDataBase&lt;TSelf&gt;</a></h4>
+      <section><p>Common base class for TestCaseData types.</p>
+</section>
+      <h4><a class="xref" href="NUnit.Framework.TestCaseDataWithReturnBase-2.html">TestCaseDataWithReturnBase&lt;TSelf, TReturn&gt;</a></h4>
+      <section><p>Common base class for TestCaseData types that expose a Return method.</p>
+</section>
+      <h4><a class="xref" href="NUnit.Framework.TestCaseDataWithReturn-2.html">TestCaseDataWithReturn&lt;T, TReturn&gt;</a></h4>
+      <section><p>The TestCaseDataWithReturn class represents a set of
+arguments and other parameter info to be used for a
+parameterized test case that has a return value.  It
+is derived from TestCaseParameters and adds a fluent
+syntax for use in initializing the test case.</p>
+</section>
+      <h4><a class="xref" href="NUnit.Framework.TestCaseDataWithReturn-3.html">TestCaseDataWithReturn&lt;T1, T2, TReturn&gt;</a></h4>
+      <section><p>Marks a method as a parameterized test suite and provides arguments for each test case.</p>
+</section>
+      <h4><a class="xref" href="NUnit.Framework.TestCaseDataWithReturn-4.html">TestCaseDataWithReturn&lt;T1, T2, T3, TReturn&gt;</a></h4>
+      <section><p>Marks a method as a parameterized test suite and provides arguments for each test case.</p>
+</section>
+      <h4><a class="xref" href="NUnit.Framework.TestCaseDataWithReturn-5.html">TestCaseDataWithReturn&lt;T1, T2, T3, T4, TReturn&gt;</a></h4>
+      <section><p>Marks a method as a parameterized test suite and provides arguments for each test case.</p>
+</section>
+      <h4><a class="xref" href="NUnit.Framework.TestCaseDataWithReturn-6.html">TestCaseDataWithReturn&lt;T1, T2, T3, T4, T5, TReturn&gt;</a></h4>
+      <section><p>Marks a method as a parameterized test suite and provides arguments for each test case.</p>
 </section>
       <h4><a class="xref" href="NUnit.Framework.TestCaseData-1.html">TestCaseData&lt;T&gt;</a></h4>
       <section><p>Marks a method as a parameterized test suite and provides arguments for each test case.</p>
@@ -489,17 +536,6 @@ may be run in parallel.</p>
 </section>
       <h4><a class="xref" href="NUnit.Framework.UnhandledExceptionHandling.html">UnhandledExceptionHandling</a></h4>
       <section><p>Flag to change how NUnit deals with exceptions unhandled by the test code.</p>
-</section>
-    <h3 id="delegates">
-Delegates
-</h3>
-      <h4><a class="xref" href="NUnit.Framework.AsyncTestDelegate.html">AsyncTestDelegate</a></h4>
-      <section><p>Delegate used by tests that execute async code and
-capture any thrown exception.</p>
-</section>
-      <h4><a class="xref" href="NUnit.Framework.TestDelegate.html">TestDelegate</a></h4>
-      <section><p>Delegate used by tests that execute code and
-capture any thrown exception.</p>
 </section>
 
 

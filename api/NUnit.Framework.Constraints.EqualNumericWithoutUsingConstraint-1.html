@@ -109,16 +109,10 @@ value. NUnit has special semantics for some object types.</p>
   <div class="inheritedMembers">
     <h5>Inherited Members</h5>
     <div>
-      <a class="xref" href="NUnit.Framework.Constraints.Constraint.html#NUnit_Framework_Constraints_Constraint_ApplyTo__1_NUnit_Framework_Constraints_ActualValueDelegate___0__">Constraint.ApplyTo&lt;TActual&gt;(ActualValueDelegate&lt;TActual&gt;)</a>
-    </div>
-    <div>
       <a class="xref" href="NUnit.Framework.Constraints.Constraint.html#NUnit_Framework_Constraints_Constraint_ApplyTo__1_System_Func___0__">Constraint.ApplyTo&lt;TActual&gt;(Func&lt;TActual&gt;)</a>
     </div>
     <div>
       <a class="xref" href="NUnit.Framework.Constraints.Constraint.html#NUnit_Framework_Constraints_Constraint_ApplyToAsync__1_System_Func_System_Threading_Tasks_Task___0___">Constraint.ApplyToAsync&lt;TActual&gt;(Func&lt;Task&lt;TActual&gt;&gt;)</a>
-    </div>
-    <div>
-      <a class="xref" href="NUnit.Framework.Constraints.Constraint.html#NUnit_Framework_Constraints_Constraint_GetTestObject__1_NUnit_Framework_Constraints_ActualValueDelegate___0__">Constraint.GetTestObject&lt;TActual&gt;(ActualValueDelegate&lt;TActual&gt;)</a>
     </div>
     <div>
       <a class="xref" href="NUnit.Framework.Constraints.Constraint.html#NUnit_Framework_Constraints_Constraint_GetTestObject__1_System_Func___0__">Constraint.GetTestObject&lt;TActual&gt;(Func&lt;TActual&gt;)</a>
@@ -176,7 +170,7 @@ value. NUnit has special semantics for some object types.</p>
   <h6><strong>Assembly</strong>: nunit.framework.dll</h6>
   <h5 id="NUnit_Framework_Constraints_EqualNumericWithoutUsingConstraint_1_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class EqualNumericWithoutUsingConstraint&lt;T&gt; : Constraint, IConstraint, IResolveConstraint where T : unmanaged, IConvertible</code></pre>
+    <pre><code class="lang-csharp hljs">public class EqualNumericWithoutUsingConstraint&lt;T&gt; : Constraint, IConstraint, IResolveConstraint where T : struct, IConvertible</code></pre>
   </div>
   <h5 class="typeParameters">Type Parameters</h5>
   <table class="table table-bordered table-condensed">

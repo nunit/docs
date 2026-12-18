@@ -100,6 +100,9 @@
   </div>
   <div class="implements">
     <h5>Implements</h5>
+    <div><a class="xref" href="NUnit.Framework.Interfaces.IFixtureBuilderForNestedGeneric.html">IFixtureBuilderForNestedGeneric</a></div>
+    <div><a class="xref" href="NUnit.Framework.Interfaces.IFixtureBuilderWithParameters.html">IFixtureBuilderWithParameters</a></div>
+    <div><a class="xref" href="NUnit.Framework.Interfaces.IFixtureBuilderWithFilter.html">IFixtureBuilderWithFilter</a></div>
     <div><a class="xref" href="NUnit.Framework.Interfaces.IFixtureBuilder2.html">IFixtureBuilder2</a></div>
     <div><a class="xref" href="NUnit.Framework.Interfaces.IFixtureBuilder.html">IFixtureBuilder</a></div>
     <div><a class="xref" href="NUnit.Framework.Interfaces.ITestFixtureData.html">ITestFixtureData</a></div>
@@ -239,7 +242,7 @@
   <h5 id="NUnit_Framework_TestFixtureAttribute_syntax">Syntax</h5>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[AttributeUsage(AttributeTargets.Class, AllowMultiple = true, Inherited = true)]
-public class TestFixtureAttribute : NUnitAttribute, IFixtureBuilder2, IFixtureBuilder, ITestFixtureData, ITestData</code></pre>
+public class TestFixtureAttribute : NUnitAttribute, IFixtureBuilderForNestedGeneric, IFixtureBuilderWithParameters, IFixtureBuilderWithFilter, IFixtureBuilder2, IFixtureBuilder, ITestFixtureData, ITestData</code></pre>
   </div>
   <h3 id="constructors">Constructors
 </h3>
@@ -670,7 +673,7 @@ Types are taken as type arguments.</p>
   </span>
   <a id="NUnit_Framework_TestFixtureAttribute_BuildFrom_" data-uid="NUnit.Framework.TestFixtureAttribute.BuildFrom*"></a>
   <h4 id="NUnit_Framework_TestFixtureAttribute_BuildFrom_NUnit_Framework_Interfaces_ITypeInfo_" data-uid="NUnit.Framework.TestFixtureAttribute.BuildFrom(NUnit.Framework.Interfaces.ITypeInfo)">BuildFrom(ITypeInfo)</h4>
-  <div class="markdown level1 summary"><p>Builds a single test fixture from the specified type.</p>
+  <div class="markdown level1 summary"><p>Builds any number of test fixtures from the specified type.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -690,7 +693,8 @@ Types are taken as type arguments.</p>
       <tr>
         <td><a class="xref" href="NUnit.Framework.Interfaces.ITypeInfo.html">ITypeInfo</a></td>
         <td><span class="parametername">typeInfo</span></td>
-        <td></td>
+        <td><p>The TypeInfo for which fixtures are to be constructed.</p>
+</td>
       </tr>
     </tbody>
   </table>
@@ -715,12 +719,64 @@ Types are taken as type arguments.</p>
   </span>
   <a id="NUnit_Framework_TestFixtureAttribute_BuildFrom_" data-uid="NUnit.Framework.TestFixtureAttribute.BuildFrom*"></a>
   <h4 id="NUnit_Framework_TestFixtureAttribute_BuildFrom_NUnit_Framework_Interfaces_ITypeInfo_NUnit_Framework_Interfaces_IPreFilter_" data-uid="NUnit.Framework.TestFixtureAttribute.BuildFrom(NUnit.Framework.Interfaces.ITypeInfo,NUnit.Framework.Interfaces.IPreFilter)">BuildFrom(ITypeInfo, IPreFilter)</h4>
-  <div class="markdown level1 summary"><p>Builds a single test fixture from the specified type.</p>
+  <div class="markdown level1 summary"><p>Builds any number of test fixtures from the specified type.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public IEnumerable&lt;TestSuite&gt; BuildFrom(ITypeInfo typeInfo, IPreFilter filter)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="NUnit.Framework.Interfaces.ITypeInfo.html">ITypeInfo</a></td>
+        <td><span class="parametername">typeInfo</span></td>
+        <td><p>The TypeInfo for which fixtures are to be constructed.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="NUnit.Framework.Interfaces.IPreFilter.html">IPreFilter</a></td>
+        <td><span class="parametername">filter</span></td>
+        <td><p>PreFilter used to select methods as tests.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<span class="xref">TestSuite</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/Attributes/TestFixtureAttribute.cs">View Source</a>
+  </span>
+  <a id="NUnit_Framework_TestFixtureAttribute_BuildFrom_" data-uid="NUnit.Framework.TestFixtureAttribute.BuildFrom*"></a>
+  <h4 id="NUnit_Framework_TestFixtureAttribute_BuildFrom_NUnit_Framework_Interfaces_ITypeInfo_NUnit_Framework_Interfaces_IPreFilter_System_Type_____" data-uid="NUnit.Framework.TestFixtureAttribute.BuildFrom(NUnit.Framework.Interfaces.ITypeInfo,NUnit.Framework.Interfaces.IPreFilter,System.Type[][])">BuildFrom(ITypeInfo, IPreFilter, Type[]?[])</h4>
+  <div class="markdown level1 summary"><p>Builds any number of test fixtures from the specified type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IEnumerable&lt;TestSuite&gt; BuildFrom(ITypeInfo typeInfo, IPreFilter filter, Type[]?[] outerTypeArgsSets)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -741,7 +797,13 @@ Types are taken as type arguments.</p>
       <tr>
         <td><a class="xref" href="NUnit.Framework.Interfaces.IPreFilter.html">IPreFilter</a></td>
         <td><span class="parametername">filter</span></td>
-        <td><p>Filter used to select methods as tests.</p>
+        <td><p>PreFilter to be used to select methods.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a>[][]</td>
+        <td><span class="parametername">outerTypeArgsSets</span></td>
+        <td><p>Sets of Type Arguments for the outer fixture to be used for nested generic classes.</p>
 </td>
       </tr>
     </tbody>
@@ -761,7 +823,64 @@ Types are taken as type arguments.</p>
       </tr>
     </tbody>
   </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/Attributes/TestFixtureAttribute.cs">View Source</a>
+  </span>
+  <a id="NUnit_Framework_TestFixtureAttribute_GetFixtureData_" data-uid="NUnit.Framework.TestFixtureAttribute.GetFixtureData*"></a>
+  <h4 id="NUnit_Framework_TestFixtureAttribute_GetFixtureData_NUnit_Framework_Interfaces_ITypeInfo_" data-uid="NUnit.Framework.TestFixtureAttribute.GetFixtureData(NUnit.Framework.Interfaces.ITypeInfo)">GetFixtureData(ITypeInfo)</h4>
+  <div class="markdown level1 summary"><p>Returns a set of ITestFixtureData items for use as arguments
+to a parameterized test fixture.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IEnumerable&lt;ITestFixtureData&gt; GetFixtureData(ITypeInfo typeInfo)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="NUnit.Framework.Interfaces.ITypeInfo.html">ITypeInfo</a></td>
+        <td><span class="parametername">typeInfo</span></td>
+        <td><p>The type info of the fixture to be used.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="NUnit.Framework.Interfaces.ITestFixtureData.html">ITestFixtureData</a>&gt;</td>
+        <td><p>Enumeration of test fixture data.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
   <h3 id="implements">Implements</h3>
+  <div>
+      <a class="xref" href="NUnit.Framework.Interfaces.IFixtureBuilderForNestedGeneric.html">IFixtureBuilderForNestedGeneric</a>
+  </div>
+  <div>
+      <a class="xref" href="NUnit.Framework.Interfaces.IFixtureBuilderWithParameters.html">IFixtureBuilderWithParameters</a>
+  </div>
+  <div>
+      <a class="xref" href="NUnit.Framework.Interfaces.IFixtureBuilderWithFilter.html">IFixtureBuilderWithFilter</a>
+  </div>
   <div>
       <a class="xref" href="NUnit.Framework.Interfaces.IFixtureBuilder2.html">IFixtureBuilder2</a>
   </div>

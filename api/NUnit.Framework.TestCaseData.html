@@ -99,12 +99,9 @@ fluent syntax for use in initializing the test case.</p>
     <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
     <div class="level1"><span class="xref">TestParameters</span></div>
     <div class="level2"><span class="xref">TestCaseParameters</span></div>
-    <div class="level3"><span class="xref">TestCaseData</span></div>
-      <div class="level4"><a class="xref" href="NUnit.Framework.TestCaseData-1.html">TestCaseData&lt;T&gt;</a></div>
-      <div class="level4"><a class="xref" href="NUnit.Framework.TestCaseData-2.html">TestCaseData&lt;T1, T2&gt;</a></div>
-      <div class="level4"><a class="xref" href="NUnit.Framework.TestCaseData-3.html">TestCaseData&lt;T1, T2, T3&gt;</a></div>
-      <div class="level4"><a class="xref" href="NUnit.Framework.TestCaseData-4.html">TestCaseData&lt;T1, T2, T3, T4&gt;</a></div>
-      <div class="level4"><a class="xref" href="NUnit.Framework.TestCaseData-5.html">TestCaseData&lt;T1, T2, T3, T4, T5&gt;</a></div>
+    <div class="level3"><a class="xref" href="NUnit.Framework.TestCaseDataBase-1.html">TestCaseDataBase</a>&lt;<a class="xref" href="NUnit.Framework.TestCaseData.html">TestCaseData</a>&gt;</div>
+    <div class="level4"><a class="xref" href="NUnit.Framework.TestCaseDataWithReturnBase-2.html">TestCaseDataWithReturnBase</a>&lt;<a class="xref" href="NUnit.Framework.TestCaseData.html">TestCaseData</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</div>
+    <div class="level5"><span class="xref">TestCaseData</span></div>
   </div>
   <div class="implements">
     <h5>Implements</h5>
@@ -114,6 +111,42 @@ fluent syntax for use in initializing the test case.</p>
   </div>
   <div class="inheritedMembers">
     <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="NUnit.Framework.TestCaseDataWithReturnBase-2.html#NUnit_Framework_TestCaseDataWithReturnBase_2_Returns__1_">TestCaseDataWithReturnBase&lt;TestCaseData, object&gt;.Returns(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="NUnit.Framework.TestCaseDataBase-1.html#NUnit_Framework_TestCaseDataBase_1_SetName_System_String_">TestCaseDataBase&lt;TestCaseData&gt;.SetName(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="NUnit.Framework.TestCaseDataBase-1.html#NUnit_Framework_TestCaseDataBase_1_SetArgDisplayNames_System_String___">TestCaseDataBase&lt;TestCaseData&gt;.SetArgDisplayNames(params string[])</a>
+    </div>
+    <div>
+      <a class="xref" href="NUnit.Framework.TestCaseDataBase-1.html#NUnit_Framework_TestCaseDataBase_1_SetArgDisplayNames_System_Object___">TestCaseDataBase&lt;TestCaseData&gt;.SetArgDisplayNames(params object[])</a>
+    </div>
+    <div>
+      <a class="xref" href="NUnit.Framework.TestCaseDataBase-1.html#NUnit_Framework_TestCaseDataBase_1_SetDescription_System_String_">TestCaseDataBase&lt;TestCaseData&gt;.SetDescription(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="NUnit.Framework.TestCaseDataBase-1.html#NUnit_Framework_TestCaseDataBase_1_SetCategory_System_String_">TestCaseDataBase&lt;TestCaseData&gt;.SetCategory(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="NUnit.Framework.TestCaseDataBase-1.html#NUnit_Framework_TestCaseDataBase_1_SetProperty_System_String_System_String_">TestCaseDataBase&lt;TestCaseData&gt;.SetProperty(string, string)</a>
+    </div>
+    <div>
+      <a class="xref" href="NUnit.Framework.TestCaseDataBase-1.html#NUnit_Framework_TestCaseDataBase_1_SetProperty_System_String_System_Int32_">TestCaseDataBase&lt;TestCaseData&gt;.SetProperty(string, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="NUnit.Framework.TestCaseDataBase-1.html#NUnit_Framework_TestCaseDataBase_1_SetProperty_System_String_System_Double_">TestCaseDataBase&lt;TestCaseData&gt;.SetProperty(string, double)</a>
+    </div>
+    <div>
+      <a class="xref" href="NUnit.Framework.TestCaseDataBase-1.html#NUnit_Framework_TestCaseDataBase_1_Explicit">TestCaseDataBase&lt;TestCaseData&gt;.Explicit()</a>
+    </div>
+    <div>
+      <a class="xref" href="NUnit.Framework.TestCaseDataBase-1.html#NUnit_Framework_TestCaseDataBase_1_Explicit_System_String_">TestCaseDataBase&lt;TestCaseData&gt;.Explicit(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="NUnit.Framework.TestCaseDataBase-1.html#NUnit_Framework_TestCaseDataBase_1_Ignore_System_String_">TestCaseDataBase&lt;TestCaseData&gt;.Ignore(string)</a>
+    </div>
     <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
     </div>
@@ -140,7 +173,7 @@ fluent syntax for use in initializing the test case.</p>
   <h6><strong>Assembly</strong>: nunit.framework.dll</h6>
   <h5 id="NUnit_Framework_TestCaseData_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class TestCaseData : TestCaseParameters, ITestCaseData, ITestData, IApplyToTest</code></pre>
+    <pre><code class="lang-csharp hljs">public class TestCaseData : TestCaseDataWithReturnBase&lt;TestCaseData, object?&gt;, ITestCaseData, ITestData, IApplyToTest</code></pre>
   </div>
   <h3 id="constructors">Constructors
 </h3>
@@ -292,14 +325,414 @@ fluent syntax for use in initializing the test case.</p>
   <span class="small pull-right mobile-hide">
     <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/TestCaseData.cs">View Source</a>
   </span>
-  <a id="NUnit_Framework_TestCaseData_Explicit_" data-uid="NUnit.Framework.TestCaseData.Explicit*"></a>
-  <h4 id="NUnit_Framework_TestCaseData_Explicit" data-uid="NUnit.Framework.TestCaseData.Explicit">Explicit()</h4>
-  <div class="markdown level1 summary"><p>Marks the test case as explicit.</p>
+  <a id="NUnit_Framework_TestCaseData_Create_" data-uid="NUnit.Framework.TestCaseData.Create*"></a>
+  <h4 id="NUnit_Framework_TestCaseData_Create__1___0_" data-uid="NUnit.Framework.TestCaseData.Create``1(``0)">Create&lt;T&gt;(T)</h4>
+  <div class="markdown level1 summary"><p>Construct a TestCaseData with a single argument. If the test is
+expected to return a value, you can specify it with the
+<a class="xref" href="NUnit.Framework.TestCaseData-1.html#NUnit_Framework_TestCaseData_1_Returns__1___0_">Returns&lt;TReturn&gt;(TReturn)</a> method.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public TestCaseData Explicit()</code></pre>
+    <pre><code class="lang-csharp hljs">public static TestCaseData&lt;T&gt; Create&lt;T&gt;(T argument)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">T</span></td>
+        <td><span class="parametername">argument</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="NUnit.Framework.TestCaseData-1.html">TestCaseData</a>&lt;T&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/TestCaseData.cs">View Source</a>
+  </span>
+  <a id="NUnit_Framework_TestCaseData_Create_" data-uid="NUnit.Framework.TestCaseData.Create*"></a>
+  <h4 id="NUnit_Framework_TestCaseData_Create__2___0___1_" data-uid="NUnit.Framework.TestCaseData.Create``2(``0,``1)">Create&lt;T1, T2&gt;(T1, T2)</h4>
+  <div class="markdown level1 summary"><p>Construct a TestCaseData with a list of arguments. If the test is
+expected to return a value, you can specify it with the
+<a class="xref" href="NUnit.Framework.TestCaseData-2.html#NUnit_Framework_TestCaseData_2_Returns__1___0_">Returns&lt;TReturn&gt;(TReturn)</a> method.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TestCaseData&lt;T1, T2&gt; Create&lt;T1, T2&gt;(T1 argument1, T2 argument2)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">T1</span></td>
+        <td><span class="parametername">argument1</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">T2</span></td>
+        <td><span class="parametername">argument2</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="NUnit.Framework.TestCaseData-2.html">TestCaseData</a>&lt;T1, T2&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T1</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="parametername">T2</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/TestCaseData.cs">View Source</a>
+  </span>
+  <a id="NUnit_Framework_TestCaseData_Create_" data-uid="NUnit.Framework.TestCaseData.Create*"></a>
+  <h4 id="NUnit_Framework_TestCaseData_Create__3___0___1___2_" data-uid="NUnit.Framework.TestCaseData.Create``3(``0,``1,``2)">Create&lt;T1, T2, T3&gt;(T1, T2, T3)</h4>
+  <div class="markdown level1 summary"><p>Construct a TestCaseData with a list of arguments. If the test is
+expected to return a value, you can specify it with the
+<a class="xref" href="NUnit.Framework.TestCaseData-3.html#NUnit_Framework_TestCaseData_3_Returns__1___0_">Returns&lt;TReturn&gt;(TReturn)</a> method.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TestCaseData&lt;T1, T2, T3&gt; Create&lt;T1, T2, T3&gt;(T1 argument1, T2 argument2, T3 argument3)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">T1</span></td>
+        <td><span class="parametername">argument1</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">T2</span></td>
+        <td><span class="parametername">argument2</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">T3</span></td>
+        <td><span class="parametername">argument3</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="NUnit.Framework.TestCaseData-3.html">TestCaseData</a>&lt;T1, T2, T3&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T1</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="parametername">T2</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="parametername">T3</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/TestCaseData.cs">View Source</a>
+  </span>
+  <a id="NUnit_Framework_TestCaseData_Create_" data-uid="NUnit.Framework.TestCaseData.Create*"></a>
+  <h4 id="NUnit_Framework_TestCaseData_Create__4___0___1___2___3_" data-uid="NUnit.Framework.TestCaseData.Create``4(``0,``1,``2,``3)">Create&lt;T1, T2, T3, T4&gt;(T1, T2, T3, T4)</h4>
+  <div class="markdown level1 summary"><p>Construct a TestCaseData with a list of arguments. If the test is
+expected to return a value, you can specify it with the
+<a class="xref" href="NUnit.Framework.TestCaseData-4.html#NUnit_Framework_TestCaseData_4_Returns__1___0_">Returns&lt;TReturn&gt;(TReturn)</a> method.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TestCaseData&lt;T1, T2, T3, T4&gt; Create&lt;T1, T2, T3, T4&gt;(T1 argument1, T2 argument2, T3 argument3, T4 argument4)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">T1</span></td>
+        <td><span class="parametername">argument1</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">T2</span></td>
+        <td><span class="parametername">argument2</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">T3</span></td>
+        <td><span class="parametername">argument3</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">T4</span></td>
+        <td><span class="parametername">argument4</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="NUnit.Framework.TestCaseData-4.html">TestCaseData</a>&lt;T1, T2, T3, T4&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T1</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="parametername">T2</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="parametername">T3</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="parametername">T4</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/TestCaseData.cs">View Source</a>
+  </span>
+  <a id="NUnit_Framework_TestCaseData_Create_" data-uid="NUnit.Framework.TestCaseData.Create*"></a>
+  <h4 id="NUnit_Framework_TestCaseData_Create__5___0___1___2___3___4_" data-uid="NUnit.Framework.TestCaseData.Create``5(``0,``1,``2,``3,``4)">Create&lt;T1, T2, T3, T4, T5&gt;(T1, T2, T3, T4, T5)</h4>
+  <div class="markdown level1 summary"><p>Construct a TestCaseData with a list of arguments. If the test is
+expected to return a value, you can specify it with the
+<a class="xref" href="NUnit.Framework.TestCaseData-5.html#NUnit_Framework_TestCaseData_5_Returns__1___0_">Returns&lt;TReturn&gt;(TReturn)</a> method.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TestCaseData&lt;T1, T2, T3, T4, T5&gt; Create&lt;T1, T2, T3, T4, T5&gt;(T1 argument1, T2 argument2, T3 argument3, T4 argument4, T5 argument5)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">T1</span></td>
+        <td><span class="parametername">argument1</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">T2</span></td>
+        <td><span class="parametername">argument2</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">T3</span></td>
+        <td><span class="parametername">argument3</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">T4</span></td>
+        <td><span class="parametername">argument4</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">T5</span></td>
+        <td><span class="parametername">argument5</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="NUnit.Framework.TestCaseData-5.html">TestCaseData</a>&lt;T1, T2, T3, T4, T5&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T1</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="parametername">T2</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="parametername">T3</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="parametername">T4</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="parametername">T5</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/TestCaseData.cs">View Source</a>
+  </span>
+  <a id="NUnit_Framework_TestCaseData_GetSelf_" data-uid="NUnit.Framework.TestCaseData.GetSelf*"></a>
+  <h4 id="NUnit_Framework_TestCaseData_GetSelf" data-uid="NUnit.Framework.TestCaseData.GetSelf">GetSelf()</h4>
+  <div class="markdown level1 summary"><p>Return this reference without a typecast.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override TestCaseData GetSelf()</code></pre>
   </div>
   <h5 class="returns">Returns</h5>
   <table class="table table-bordered table-condensed">
@@ -316,539 +749,8 @@ fluent syntax for use in initializing the test case.</p>
       </tr>
     </tbody>
   </table>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/TestCaseData.cs">View Source</a>
-  </span>
-  <a id="NUnit_Framework_TestCaseData_Explicit_" data-uid="NUnit.Framework.TestCaseData.Explicit*"></a>
-  <h4 id="NUnit_Framework_TestCaseData_Explicit_System_String_" data-uid="NUnit.Framework.TestCaseData.Explicit(System.String)">Explicit(string)</h4>
-  <div class="markdown level1 summary"><p>Marks the test case as explicit, specifying the reason.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public TestCaseData Explicit(string reason)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><span class="parametername">reason</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="NUnit.Framework.TestCaseData.html">TestCaseData</a></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/TestCaseData.cs">View Source</a>
-  </span>
-  <a id="NUnit_Framework_TestCaseData_Ignore_" data-uid="NUnit.Framework.TestCaseData.Ignore*"></a>
-  <h4 id="NUnit_Framework_TestCaseData_Ignore_System_String_" data-uid="NUnit.Framework.TestCaseData.Ignore(System.String)">Ignore(string)</h4>
-  <div class="markdown level1 summary"><p>Ignores this TestCase, specifying the reason.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public IgnoredTestCaseData Ignore(string reason)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><span class="parametername">reason</span></td>
-        <td><p>The reason.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">IgnoredTestCaseData</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/TestCaseData.cs">View Source</a>
-  </span>
-  <a id="NUnit_Framework_TestCaseData_Returns_" data-uid="NUnit.Framework.TestCaseData.Returns*"></a>
-  <h4 id="NUnit_Framework_TestCaseData_Returns_System_Object_" data-uid="NUnit.Framework.TestCaseData.Returns(System.Object)">Returns(object?)</h4>
-  <div class="markdown level1 summary"><p>Sets the expected result for the test</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public TestCaseData Returns(object? result)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></td>
-        <td><span class="parametername">result</span></td>
-        <td><p>The expected result</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="NUnit.Framework.TestCaseData.html">TestCaseData</a></td>
-        <td><p>A modified TestCaseData</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/TestCaseData.cs">View Source</a>
-  </span>
-  <a id="NUnit_Framework_TestCaseData_SetArgDisplayNames_" data-uid="NUnit.Framework.TestCaseData.SetArgDisplayNames*"></a>
-  <h4 id="NUnit_Framework_TestCaseData_SetArgDisplayNames_System_Object___" data-uid="NUnit.Framework.TestCaseData.SetArgDisplayNames(System.Object[])">SetArgDisplayNames(params object?[]?)</h4>
-  <div class="markdown level1 summary"><p>Sets the list of display names to use as the parameters in the test name.
-Objects are formatted using the same logic as default test names.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public TestCaseData SetArgDisplayNames(params object?[]? displayNames)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>[]</td>
-        <td><span class="parametername">displayNames</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="NUnit.Framework.TestCaseData.html">TestCaseData</a></td>
-        <td><p>The modified TestCaseData instance</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 id="NUnit_Framework_TestCaseData_SetArgDisplayNames_System_Object____examples">Examples</h5>
-  <pre><code class="lang-csharp">TestCaseData testCase = new TestCaseData(args)
-    .SetArgDisplayNames(testData.Name, testData.Gender, testData.Age);</code></pre>
-
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/TestCaseData.cs">View Source</a>
-  </span>
-  <a id="NUnit_Framework_TestCaseData_SetArgDisplayNames_" data-uid="NUnit.Framework.TestCaseData.SetArgDisplayNames*"></a>
-  <h4 id="NUnit_Framework_TestCaseData_SetArgDisplayNames_System_String___" data-uid="NUnit.Framework.TestCaseData.SetArgDisplayNames(System.String[])">SetArgDisplayNames(params string[]?)</h4>
-  <div class="markdown level1 summary"><p>Sets the list of display names to use as the parameters in the test name.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public TestCaseData SetArgDisplayNames(params string[]? displayNames)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</td>
-        <td><span class="parametername">displayNames</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="NUnit.Framework.TestCaseData.html">TestCaseData</a></td>
-        <td><p>The modified TestCaseData instance</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 id="NUnit_Framework_TestCaseData_SetArgDisplayNames_System_String____examples">Examples</h5>
-  <pre><code class="lang-csharp">TestCaseData testCase = new TestCaseData(args)
-    .SetArgDisplayNames("arg1DisplayName", "arg2DisplayName");</code></pre>
-
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/TestCaseData.cs">View Source</a>
-  </span>
-  <a id="NUnit_Framework_TestCaseData_SetCategory_" data-uid="NUnit.Framework.TestCaseData.SetCategory*"></a>
-  <h4 id="NUnit_Framework_TestCaseData_SetCategory_System_String_" data-uid="NUnit.Framework.TestCaseData.SetCategory(System.String)">SetCategory(string)</h4>
-  <div class="markdown level1 summary"><p>Applies a category to the test</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public TestCaseData SetCategory(string category)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><span class="parametername">category</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="NUnit.Framework.TestCaseData.html">TestCaseData</a></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/TestCaseData.cs">View Source</a>
-  </span>
-  <a id="NUnit_Framework_TestCaseData_SetDescription_" data-uid="NUnit.Framework.TestCaseData.SetDescription*"></a>
-  <h4 id="NUnit_Framework_TestCaseData_SetDescription_System_String_" data-uid="NUnit.Framework.TestCaseData.SetDescription(System.String)">SetDescription(string)</h4>
-  <div class="markdown level1 summary"><p>Sets the description for the test case
-being constructed.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public TestCaseData SetDescription(string description)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><span class="parametername">description</span></td>
-        <td><p>The description.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="NUnit.Framework.TestCaseData.html">TestCaseData</a></td>
-        <td><p>The modified TestCaseData instance.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/TestCaseData.cs">View Source</a>
-  </span>
-  <a id="NUnit_Framework_TestCaseData_SetName_" data-uid="NUnit.Framework.TestCaseData.SetName*"></a>
-  <h4 id="NUnit_Framework_TestCaseData_SetName_System_String_" data-uid="NUnit.Framework.TestCaseData.SetName(System.String)">SetName(string?)</h4>
-  <div class="markdown level1 summary"><p>Sets the name of the test case</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public TestCaseData SetName(string? name)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><span class="parametername">name</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="NUnit.Framework.TestCaseData.html">TestCaseData</a></td>
-        <td><p>The modified TestCaseData instance</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 id="NUnit_Framework_TestCaseData_SetName_System_String__remarks">Remarks</h5>
-  <div class="markdown level1 remarks"><p>Consider using <a class="xref" href="NUnit.Framework.TestCaseData.html#NUnit_Framework_TestCaseData_SetArgDisplayNames_System_String___">SetArgDisplayNames(params string[]?)</a> for setting argument values in the test name.
-<a class="xref" href="NUnit.Framework.TestCaseData.html#NUnit_Framework_TestCaseData_SetArgDisplayNames_System_String___">SetArgDisplayNames(params string[]?)</a> allows you to specify the display names for parameters directly without
-needing to use tokens like {m}.</p>
-</div>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/TestCaseData.cs">View Source</a>
-  </span>
-  <a id="NUnit_Framework_TestCaseData_SetProperty_" data-uid="NUnit.Framework.TestCaseData.SetProperty*"></a>
-  <h4 id="NUnit_Framework_TestCaseData_SetProperty_System_String_System_Double_" data-uid="NUnit.Framework.TestCaseData.SetProperty(System.String,System.Double)">SetProperty(string, double)</h4>
-  <div class="markdown level1 summary"><p>Applies a named property to the test</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public TestCaseData SetProperty(string propName, double propValue)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><span class="parametername">propName</span></td>
-        <td></td>
-      </tr>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></td>
-        <td><span class="parametername">propValue</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="NUnit.Framework.TestCaseData.html">TestCaseData</a></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/TestCaseData.cs">View Source</a>
-  </span>
-  <a id="NUnit_Framework_TestCaseData_SetProperty_" data-uid="NUnit.Framework.TestCaseData.SetProperty*"></a>
-  <h4 id="NUnit_Framework_TestCaseData_SetProperty_System_String_System_Int32_" data-uid="NUnit.Framework.TestCaseData.SetProperty(System.String,System.Int32)">SetProperty(string, int)</h4>
-  <div class="markdown level1 summary"><p>Applies a named property to the test</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public TestCaseData SetProperty(string propName, int propValue)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><span class="parametername">propName</span></td>
-        <td></td>
-      </tr>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
-        <td><span class="parametername">propValue</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="NUnit.Framework.TestCaseData.html">TestCaseData</a></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/TestCaseData.cs">View Source</a>
-  </span>
-  <a id="NUnit_Framework_TestCaseData_SetProperty_" data-uid="NUnit.Framework.TestCaseData.SetProperty*"></a>
-  <h4 id="NUnit_Framework_TestCaseData_SetProperty_System_String_System_String_" data-uid="NUnit.Framework.TestCaseData.SetProperty(System.String,System.String)">SetProperty(string, string)</h4>
-  <div class="markdown level1 summary"><p>Applies a named property to the test</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public TestCaseData SetProperty(string propName, string propValue)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><span class="parametername">propName</span></td>
-        <td></td>
-      </tr>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><span class="parametername">propValue</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="NUnit.Framework.TestCaseData.html">TestCaseData</a></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="NUnit.Framework.TestCaseDataBase-1.html#NUnit_Framework_TestCaseDataBase_1_GetSelf">TestCaseDataBase&lt;TestCaseData&gt;.GetSelf()</a></div>
   <h3 id="implements">Implements</h3>
   <div>
       <a class="xref" href="NUnit.Framework.Interfaces.ITestCaseData.html">ITestCaseData</a>

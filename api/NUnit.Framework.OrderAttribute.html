@@ -101,7 +101,6 @@
   <div class="implements">
     <h5>Implements</h5>
     <div><a class="xref" href="NUnit.Framework.Interfaces.IApplyToTest.html">IApplyToTest</a></div>
-    <div><a class="xref" href="NUnit.Framework.Interfaces.IApplyToTestSuite.html">IApplyToTestSuite</a></div>
   </div>
   <div class="inheritedMembers">
     <h5>Inherited Members</h5>
@@ -236,8 +235,9 @@
   <h6><strong>Assembly</strong>: nunit.framework.dll</h6>
   <h5 id="NUnit_Framework_OrderAttribute_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[AttributeUsage(AttributeTargets.Class|AttributeTargets.Method, AllowMultiple = false, Inherited = true)]
-public class OrderAttribute : NUnitAttribute, IApplyToTest, IApplyToTestSuite</code></pre>
+    <pre><code class="lang-csharp hljs">[Obsolete(&quot;OrderAttribute is deprecated and may be removed in a future version of NUnit. Please use DependsOnTest or DependsOnFixture instead.&quot;)]
+[AttributeUsage(AttributeTargets.Class|AttributeTargets.Method, AllowMultiple = false, Inherited = true)]
+public class OrderAttribute : NUnitAttribute, IApplyToTest</code></pre>
   </div>
   <h3 id="constructors">Constructors
 </h3>
@@ -334,43 +334,9 @@ public class OrderAttribute : NUnitAttribute, IApplyToTest, IApplyToTestSuite</c
       </tr>
     </tbody>
   </table>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/Attributes/OrderAttribute.cs">View Source</a>
-  </span>
-  <a id="NUnit_Framework_OrderAttribute_ApplyToTestSuite_" data-uid="NUnit.Framework.OrderAttribute.ApplyToTestSuite*"></a>
-  <h4 id="NUnit_Framework_OrderAttribute_ApplyToTestSuite_NUnit_Framework_Internal_TestSuite_" data-uid="NUnit.Framework.OrderAttribute.ApplyToTestSuite(NUnit.Framework.Internal.TestSuite)">ApplyToTestSuite(TestSuite)</h4>
-  <div class="markdown level1 summary"><p>Modifies a test suite as defined for the specific attribute.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void ApplyToTestSuite(TestSuite testSuite)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">TestSuite</span></td>
-        <td><span class="parametername">testSuite</span></td>
-        <td><p>The test suite to modify</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
   <h3 id="implements">Implements</h3>
   <div>
       <a class="xref" href="NUnit.Framework.Interfaces.IApplyToTest.html">IApplyToTest</a>
-  </div>
-  <div>
-      <a class="xref" href="NUnit.Framework.Interfaces.IApplyToTestSuite.html">IApplyToTestSuite</a>
   </div>
 
 </article>

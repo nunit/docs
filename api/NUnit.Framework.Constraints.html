@@ -111,9 +111,17 @@ members of a collection match a base constraint.</p>
 </section>
       <h4><a class="xref" href="NUnit.Framework.Constraints.AssignableFromConstraint.html">AssignableFromConstraint</a></h4>
       <section><p>AssignableFromConstraint is used to test that an object
+can be assigned from a given Type.</p>
+</section>
+      <h4><a class="xref" href="NUnit.Framework.Constraints.AssignableFromConstraint-1.html">AssignableFromConstraint&lt;TExpected&gt;</a></h4>
+      <section><p>AssignableFromConstraint is used to test that an object
 can be assigned from an instance of a given Type.</p>
 </section>
       <h4><a class="xref" href="NUnit.Framework.Constraints.AssignableToConstraint.html">AssignableToConstraint</a></h4>
+      <section><p>AssignableToConstraint is used to test that an object
+can be assigned to a given Type.</p>
+</section>
+      <h4><a class="xref" href="NUnit.Framework.Constraints.AssignableToConstraint-1.html">AssignableToConstraint&lt;TExpected&gt;</a></h4>
       <section><p>AssignableToConstraint is used to test that an object
 can be assigned to an instance of a given Type.</p>
 </section>
@@ -172,7 +180,7 @@ one collection is a superset of another</p>
       <section><p><a class="xref" href="NUnit.Framework.Constraints.CollectionTally.html">CollectionTally</a> counts (tallies) the number of occurrences
 of each object in one or more enumerations.</p>
 </section>
-      <h4><a class="xref" href="NUnit.Framework.Constraints.CollectionTally.CollectionTallyResult.html">CollectionTally.CollectionTallyResult</a></h4>
+      <h4><a class="xref" href="NUnit.Framework.Constraints.CollectionTallyResult.html">CollectionTallyResult</a></h4>
       <section><p>The result of a <a class="xref" href="NUnit.Framework.Constraints.CollectionTally.html">CollectionTally</a>.</p>
 </section>
       <h4><a class="xref" href="NUnit.Framework.Constraints.ComparisonAdapter.html">ComparisonAdapter</a></h4>
@@ -376,7 +384,16 @@ count of members of a collection match a base constraint.</p>
       <section><p>ExactTypeConstraint is used to test that an object
 is of the exact type provided in the constructor</p>
 </section>
+      <h4><a class="xref" href="NUnit.Framework.Constraints.ExactTypeConstraint-1.html">ExactTypeConstraint&lt;TExpected&gt;</a></h4>
+      <section><p>ExactTypeConstraint is used to test that an object
+is of the exact type provided in the constructor</p>
+</section>
       <h4><a class="xref" href="NUnit.Framework.Constraints.ExceptionTypeConstraint.html">ExceptionTypeConstraint</a></h4>
+      <section><p>ExceptionTypeConstraint is a special version of ExactTypeConstraint
+used to provided detailed info about the exception thrown in
+an error message.</p>
+</section>
+      <h4><a class="xref" href="NUnit.Framework.Constraints.ExceptionTypeConstraint-1.html">ExceptionTypeConstraint&lt;TExpected&gt;</a></h4>
       <section><p>ExceptionTypeConstraint is a special version of ExactTypeConstraint
 used to provided detailed info about the exception thrown in
 an error message.</p>
@@ -403,6 +420,10 @@ on an object and optionally apply further tests to the
 value of that indexer.</p>
 </section>
       <h4><a class="xref" href="NUnit.Framework.Constraints.InstanceOfTypeConstraint.html">InstanceOfTypeConstraint</a></h4>
+      <section><p>InstanceOfTypeConstraint is used to test that an object
+is of the same type provided or derived from it.</p>
+</section>
+      <h4><a class="xref" href="NUnit.Framework.Constraints.InstanceOfTypeConstraint-1.html">InstanceOfTypeConstraint&lt;TExpected&gt;</a></h4>
       <section><p>InstanceOfTypeConstraint is used to test that an object
 is of the same type provided or derived from it.</p>
 </section>
@@ -533,10 +554,6 @@ exception.</p>
       <section><p>ReusableConstraint wraps a constraint expression after
 resolving it so that it can be reused consistently.</p>
 </section>
-      <h4><a class="xref" href="NUnit.Framework.Constraints.SameAsConstraint.html">SameAsConstraint</a></h4>
-      <section><p>SameAsConstraint tests whether an object is identical to
-the object passed to its constructor</p>
-</section>
       <h4><a class="xref" href="NUnit.Framework.Constraints.SameAsConstraint-1.html">SameAsConstraint&lt;T&gt;</a></h4>
       <section><p>SameAsConstraint tests whether an object is identical to
 the object passed to its constructor</p>
@@ -609,6 +626,10 @@ objects and comparing that difference to a value.</p>
       <section><p>TypeConstraint is the abstract base for constraints
 that take a Type as their expected value.</p>
 </section>
+      <h4><a class="xref" href="NUnit.Framework.Constraints.TypeConstraint-1.html">TypeConstraint&lt;TExpected&gt;</a></h4>
+      <section><p>TypeConstraint is the abstract base for constraints
+that take a Type as their expected value.</p>
+</section>
       <h4><a class="xref" href="NUnit.Framework.Constraints.UniqueItemsConstraint.html">UniqueItemsConstraint</a></h4>
       <section><p>UniqueItemsConstraint tests whether all the items in a
 collection are unique.</p>
@@ -659,10 +680,6 @@ returned by a Constraint being applied to an actual value.</p>
     <h3 id="delegates">
 Delegates
 </h3>
-      <h4><a class="xref" href="NUnit.Framework.Constraints.ActualValueDelegate-1.html">ActualValueDelegate&lt;TActual&gt;</a></h4>
-      <section><p>Delegate used to delay evaluation of the actual value
-to be used in evaluating a constraint</p>
-</section>
       <h4><a class="xref" href="NUnit.Framework.Constraints.ValueFormatter.html">ValueFormatter</a></h4>
       <section><p>Custom value formatter function</p>
 </section>

@@ -1349,7 +1349,7 @@ is assignable from the type supplied as an argument.</p>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public AssignableFromConstraint AssignableFrom&lt;TExpected&gt;()</code></pre>
+    <pre><code class="lang-csharp hljs">public AssignableFromConstraint&lt;TExpected&gt; AssignableFrom&lt;TExpected&gt;()</code></pre>
   </div>
   <h5 class="returns">Returns</h5>
   <table class="table table-bordered table-condensed">
@@ -1361,7 +1361,7 @@ is assignable from the type supplied as an argument.</p>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="NUnit.Framework.Constraints.AssignableFromConstraint.html">AssignableFromConstraint</a></td>
+        <td><a class="xref" href="NUnit.Framework.Constraints.AssignableFromConstraint-1.html">AssignableFromConstraint</a>&lt;TExpected&gt;</td>
         <td></td>
       </tr>
     </tbody>
@@ -1439,7 +1439,7 @@ is assignable from the type supplied as an argument.</p>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public AssignableToConstraint AssignableTo&lt;TExpected&gt;()</code></pre>
+    <pre><code class="lang-csharp hljs">public AssignableToConstraint&lt;TExpected&gt; AssignableTo&lt;TExpected&gt;()</code></pre>
   </div>
   <h5 class="returns">Returns</h5>
   <table class="table table-bordered table-condensed">
@@ -1451,7 +1451,7 @@ is assignable from the type supplied as an argument.</p>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="NUnit.Framework.Constraints.AssignableToConstraint.html">AssignableToConstraint</a></td>
+        <td><a class="xref" href="NUnit.Framework.Constraints.AssignableToConstraint-1.html">AssignableToConstraint</a>&lt;TExpected&gt;</td>
         <td></td>
       </tr>
     </tbody>
@@ -1621,7 +1621,7 @@ presence of a particular attribute on an object.</p>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ResolvableConstraintExpression Attribute&lt;TExpected&gt;()</code></pre>
+    <pre><code class="lang-csharp hljs">public ResolvableConstraintExpression Attribute&lt;TExpected&gt;() where TExpected : Attribute</code></pre>
   </div>
   <h5 class="returns">Returns</h5>
   <table class="table table-bordered table-condensed">
@@ -3245,7 +3245,7 @@ is of the type supplied as an argument or a derived type.</p>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public InstanceOfTypeConstraint InstanceOf&lt;TExpected&gt;()</code></pre>
+    <pre><code class="lang-csharp hljs">public InstanceOfTypeConstraint&lt;TExpected&gt; InstanceOf&lt;TExpected&gt;()</code></pre>
   </div>
   <h5 class="returns">Returns</h5>
   <table class="table table-bordered table-condensed">
@@ -3257,7 +3257,7 @@ is of the type supplied as an argument or a derived type.</p>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="NUnit.Framework.Constraints.InstanceOfTypeConstraint.html">InstanceOfTypeConstraint</a></td>
+        <td><a class="xref" href="NUnit.Framework.Constraints.InstanceOfTypeConstraint-1.html">InstanceOfTypeConstraint</a>&lt;TExpected&gt;</td>
         <td></td>
       </tr>
     </tbody>
@@ -3651,14 +3651,14 @@ value matches the regular expression supplied as an argument.</p>
     <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/Constraints/ConstraintExpression.cs">View Source</a>
   </span>
   <a id="NUnit_Framework_Constraints_ConstraintExpression_Matches_" data-uid="NUnit.Framework.Constraints.ConstraintExpression.Matches*"></a>
-  <h4 id="NUnit_Framework_Constraints_ConstraintExpression_Matches__1_System_Predicate___0__" data-uid="NUnit.Framework.Constraints.ConstraintExpression.Matches``1(System.Predicate{``0})">Matches&lt;TActual&gt;(Predicate&lt;TActual&gt;)</h4>
+  <h4 id="NUnit_Framework_Constraints_ConstraintExpression_Matches__1_System_Predicate___0__" data-uid="NUnit.Framework.Constraints.ConstraintExpression.Matches``1(System.Predicate{``0})">Matches&lt;TActual&gt;(Predicate&lt;TActual?&gt;)</h4>
   <div class="markdown level1 summary"><p>Returns the constraint provided as an argument - used to allow custom
 custom constraints to easily participate in the syntax.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Constraint Matches&lt;TActual&gt;(Predicate&lt;TActual&gt; predicate)</code></pre>
+    <pre><code class="lang-csharp hljs">public Constraint Matches&lt;TActual&gt;(Predicate&lt;TActual?&gt; predicate)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -3911,58 +3911,13 @@ being tested or apply any following constraint to that property.</p>
     <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/Constraints/ConstraintExpression.cs">View Source</a>
   </span>
   <a id="NUnit_Framework_Constraints_ConstraintExpression_SameAs_" data-uid="NUnit.Framework.Constraints.ConstraintExpression.SameAs*"></a>
-  <h4 id="NUnit_Framework_Constraints_ConstraintExpression_SameAs_System_Object_" data-uid="NUnit.Framework.Constraints.ConstraintExpression.SameAs(System.Object)">SameAs(object?)</h4>
-  <div class="markdown level1 summary"><p>Returns a constraint that tests that two references are the same object</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public SameAsConstraint SameAs(object? expected)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></td>
-        <td><span class="parametername">expected</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="NUnit.Framework.Constraints.SameAsConstraint.html">SameAsConstraint</a></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/Constraints/ConstraintExpression.cs">View Source</a>
-  </span>
-  <a id="NUnit_Framework_Constraints_ConstraintExpression_SameAs_" data-uid="NUnit.Framework.Constraints.ConstraintExpression.SameAs*"></a>
   <h4 id="NUnit_Framework_Constraints_ConstraintExpression_SameAs__1___0_" data-uid="NUnit.Framework.Constraints.ConstraintExpression.SameAs``1(``0)">SameAs&lt;T&gt;(T?)</h4>
   <div class="markdown level1 summary"><p>Returns a constraint that tests that two references are the same object</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static SameAsConstraint&lt;T&gt; SameAs&lt;T&gt;(T? expected) where T : class?</code></pre>
+    <pre><code class="lang-csharp hljs">public SameAsConstraint&lt;T&gt; SameAs&lt;T&gt;(T? expected) where T : class?</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -4391,7 +4346,7 @@ value is of the exact type supplied as an argument.</p>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ExactTypeConstraint TypeOf&lt;TExpected&gt;()</code></pre>
+    <pre><code class="lang-csharp hljs">public ExactTypeConstraint&lt;TExpected&gt; TypeOf&lt;TExpected&gt;()</code></pre>
   </div>
   <h5 class="returns">Returns</h5>
   <table class="table table-bordered table-condensed">
@@ -4403,7 +4358,7 @@ value is of the exact type supplied as an argument.</p>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="NUnit.Framework.Constraints.ExactTypeConstraint.html">ExactTypeConstraint</a></td>
+        <td><a class="xref" href="NUnit.Framework.Constraints.ExactTypeConstraint-1.html">ExactTypeConstraint</a>&lt;TExpected&gt;</td>
         <td></td>
       </tr>
     </tbody>

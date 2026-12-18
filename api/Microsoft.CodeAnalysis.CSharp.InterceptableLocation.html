@@ -95,6 +95,10 @@
     <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
     <div class="level1"><span class="xref">InterceptableLocation</span></div>
   </div>
+  <div class="implements">
+    <h5>Implements</h5>
+    <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="Microsoft.CodeAnalysis.CSharp.InterceptableLocation.html">InterceptableLocation</a>&gt;</div>
+  </div>
   <div class="inheritedMembers">
     <h5>Inherited Members</h5>
     <div>
@@ -117,8 +121,7 @@
   <h6><strong>Assembly</strong>: Microsoft.CodeAnalysis.CSharp.dll</h6>
   <h5 id="Microsoft_CodeAnalysis_CSharp_InterceptableLocation_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[Experimental(&quot;RSEXPERIMENTAL002&quot;, UrlFormat = &quot;https://github.com/dotnet/csharplang/issues/7009&quot;)]
-public abstract class InterceptableLocation</code></pre>
+    <pre><code class="lang-csharp hljs">public abstract class InterceptableLocation : IEquatable&lt;InterceptableLocation&gt;</code></pre>
   </div>
   <h3 id="properties">Properties
 </h3>
@@ -174,6 +177,48 @@ public abstract class InterceptableLocation</code></pre>
   </table>
   <h3 id="methods">Methods
 </h3>
+
+
+  <a id="Microsoft_CodeAnalysis_CSharp_InterceptableLocation_Equals_" data-uid="Microsoft.CodeAnalysis.CSharp.InterceptableLocation.Equals*"></a>
+  <h4 id="Microsoft_CodeAnalysis_CSharp_InterceptableLocation_Equals_Microsoft_CodeAnalysis_CSharp_InterceptableLocation_" data-uid="Microsoft.CodeAnalysis.CSharp.InterceptableLocation.Equals(Microsoft.CodeAnalysis.CSharp.InterceptableLocation)">Equals(InterceptableLocation?)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract bool Equals(InterceptableLocation? other)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Microsoft.CodeAnalysis.CSharp.InterceptableLocation.html">InterceptableLocation</a></td>
+        <td><span class="parametername">other</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
 
 
   <a id="Microsoft_CodeAnalysis_CSharp_InterceptableLocation_Equals_" data-uid="Microsoft.CodeAnalysis.CSharp.InterceptableLocation.Equals*"></a>
@@ -270,6 +315,10 @@ public abstract class InterceptableLocation</code></pre>
   </table>
   <h5 class="overrides">Overrides</h5>
   <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a></div>
+  <h3 id="implements">Implements</h3>
+  <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable&lt;T&gt;</a>
+  </div>
   <h3 id="extensionmethods">Extension Methods</h3>
   <div>
       <a class="xref" href="Microsoft.CodeAnalysis.CSharp.CSharpExtensions.html#Microsoft_CodeAnalysis_CSharp_CSharpExtensions_GetInterceptsLocationAttributeSyntax_Microsoft_CodeAnalysis_CSharp_InterceptableLocation_">CSharpExtensions.GetInterceptsLocationAttributeSyntax(InterceptableLocation)</a>

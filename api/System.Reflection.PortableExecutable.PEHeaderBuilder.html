@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PCB5BYBNM2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-PCB5BYBNM2');
+    </script>
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class PEHeaderBuilder | NUnit Docs </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class PEHeaderBuilder | NUnit Docs ">
+    
+    
+      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder">
+
+
+
+  <h1 id="System_Reflection_PortableExecutable_PEHeaderBuilder" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder" class="text-break">Class PEHeaderBuilder</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><span class="xref">PEHeaderBuilder</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="https://learn.microsoft.com/dotnet/api/system">System</a>.<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.reflection">Reflection</a>.<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.reflection.portableexecutable">PortableExecutable</a></h6>
+  <h6><strong>Assembly</strong>: System.Reflection.Metadata.dll</h6>
+  <h5 id="System_Reflection_PortableExecutable_PEHeaderBuilder_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class PEHeaderBuilder</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder__ctor_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.#ctor*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder__ctor_System_Reflection_PortableExecutable_Machine_System_Int32_System_Int32_System_UInt64_System_Byte_System_Byte_System_UInt16_System_UInt16_System_UInt16_System_UInt16_System_UInt16_System_UInt16_System_Reflection_PortableExecutable_Subsystem_System_Reflection_PortableExecutable_DllCharacteristics_System_Reflection_PortableExecutable_Characteristics_System_UInt64_System_UInt64_System_UInt64_System_UInt64_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.#ctor(System.Reflection.PortableExecutable.Machine,System.Int32,System.Int32,System.UInt64,System.Byte,System.Byte,System.UInt16,System.UInt16,System.UInt16,System.UInt16,System.UInt16,System.UInt16,System.Reflection.PortableExecutable.Subsystem,System.Reflection.PortableExecutable.DllCharacteristics,System.Reflection.PortableExecutable.Characteristics,System.UInt64,System.UInt64,System.UInt64,System.UInt64)">PEHeaderBuilder(Machine, int, int, ulong, byte, byte, ushort, ushort, ushort, ushort, ushort, ushort, Subsystem, DllCharacteristics, Characteristics, ulong, ulong, ulong, ulong)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PEHeaderBuilder(Machine machine = Machine.Unknown, int sectionAlignment = 8192, int fileAlignment = 512, ulong imageBase = 4194304, byte majorLinkerVersion = 48, byte minorLinkerVersion = 0, ushort majorOperatingSystemVersion = 4, ushort minorOperatingSystemVersion = 0, ushort majorImageVersion = 0, ushort minorImageVersion = 0, ushort majorSubsystemVersion = 4, ushort minorSubsystemVersion = 0, Subsystem subsystem = Subsystem.WindowsCui, DllCharacteristics dllCharacteristics = DllCharacteristics.DynamicBase | DllCharacteristics.NxCompatible | DllCharacteristics.NoSeh | DllCharacteristics.TerminalServerAware, Characteristics imageCharacteristics = Characteristics.Dll, ulong sizeOfStackReserve = 1048576, ulong sizeOfStackCommit = 4096, ulong sizeOfHeapReserve = 1048576, ulong sizeOfHeapCommit = 4096)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.PortableExecutable.Machine.html">Machine</a></td>
+        <td><span class="parametername">machine</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">sectionAlignment</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">fileAlignment</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></td>
+        <td><span class="parametername">imageBase</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></td>
+        <td><span class="parametername">majorLinkerVersion</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></td>
+        <td><span class="parametername">minorLinkerVersion</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></td>
+        <td><span class="parametername">majorOperatingSystemVersion</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></td>
+        <td><span class="parametername">minorOperatingSystemVersion</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></td>
+        <td><span class="parametername">majorImageVersion</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></td>
+        <td><span class="parametername">minorImageVersion</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></td>
+        <td><span class="parametername">majorSubsystemVersion</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></td>
+        <td><span class="parametername">minorSubsystemVersion</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="System.Reflection.PortableExecutable.Subsystem.html">Subsystem</a></td>
+        <td><span class="parametername">subsystem</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="System.Reflection.PortableExecutable.DllCharacteristics.html">DllCharacteristics</a></td>
+        <td><span class="parametername">dllCharacteristics</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="System.Reflection.PortableExecutable.Characteristics.html">Characteristics</a></td>
+        <td><span class="parametername">imageCharacteristics</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></td>
+        <td><span class="parametername">sizeOfStackReserve</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></td>
+        <td><span class="parametername">sizeOfStackCommit</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></td>
+        <td><span class="parametername">sizeOfHeapReserve</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></td>
+        <td><span class="parametername">sizeOfHeapCommit</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+</h3>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_DllCharacteristics_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.DllCharacteristics*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_DllCharacteristics" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.DllCharacteristics">DllCharacteristics</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DllCharacteristics DllCharacteristics { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.PortableExecutable.DllCharacteristics.html">DllCharacteristics</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_FileAlignment_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.FileAlignment*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_FileAlignment" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.FileAlignment">FileAlignment</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int FileAlignment { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_ImageBase_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.ImageBase*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_ImageBase" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.ImageBase">ImageBase</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ulong ImageBase { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_ImageCharacteristics_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.ImageCharacteristics*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_ImageCharacteristics" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.ImageCharacteristics">ImageCharacteristics</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Characteristics ImageCharacteristics { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.PortableExecutable.Characteristics.html">Characteristics</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_Machine_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.Machine*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_Machine" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.Machine">Machine</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Machine Machine { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.PortableExecutable.Machine.html">Machine</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_MajorImageVersion_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.MajorImageVersion*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_MajorImageVersion" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.MajorImageVersion">MajorImageVersion</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ushort MajorImageVersion { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_MajorLinkerVersion_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.MajorLinkerVersion*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_MajorLinkerVersion" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.MajorLinkerVersion">MajorLinkerVersion</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte MajorLinkerVersion { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_MajorOperatingSystemVersion_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.MajorOperatingSystemVersion*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_MajorOperatingSystemVersion" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.MajorOperatingSystemVersion">MajorOperatingSystemVersion</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ushort MajorOperatingSystemVersion { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_MajorSubsystemVersion_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.MajorSubsystemVersion*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_MajorSubsystemVersion" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.MajorSubsystemVersion">MajorSubsystemVersion</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ushort MajorSubsystemVersion { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_MinorImageVersion_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.MinorImageVersion*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_MinorImageVersion" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.MinorImageVersion">MinorImageVersion</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ushort MinorImageVersion { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_MinorLinkerVersion_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.MinorLinkerVersion*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_MinorLinkerVersion" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.MinorLinkerVersion">MinorLinkerVersion</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte MinorLinkerVersion { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_MinorOperatingSystemVersion_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.MinorOperatingSystemVersion*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_MinorOperatingSystemVersion" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.MinorOperatingSystemVersion">MinorOperatingSystemVersion</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ushort MinorOperatingSystemVersion { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_MinorSubsystemVersion_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.MinorSubsystemVersion*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_MinorSubsystemVersion" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.MinorSubsystemVersion">MinorSubsystemVersion</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ushort MinorSubsystemVersion { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_SectionAlignment_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.SectionAlignment*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_SectionAlignment" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.SectionAlignment">SectionAlignment</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int SectionAlignment { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_SizeOfHeapCommit_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.SizeOfHeapCommit*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_SizeOfHeapCommit" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.SizeOfHeapCommit">SizeOfHeapCommit</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ulong SizeOfHeapCommit { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_SizeOfHeapReserve_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.SizeOfHeapReserve*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_SizeOfHeapReserve" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.SizeOfHeapReserve">SizeOfHeapReserve</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ulong SizeOfHeapReserve { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_SizeOfStackCommit_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.SizeOfStackCommit*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_SizeOfStackCommit" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.SizeOfStackCommit">SizeOfStackCommit</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ulong SizeOfStackCommit { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_SizeOfStackReserve_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.SizeOfStackReserve*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_SizeOfStackReserve" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.SizeOfStackReserve">SizeOfStackReserve</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ulong SizeOfStackReserve { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_Subsystem_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.Subsystem*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_Subsystem" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.Subsystem">Subsystem</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Subsystem Subsystem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.PortableExecutable.Subsystem.html">Subsystem</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_CreateExecutableHeader_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.CreateExecutableHeader*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_CreateExecutableHeader" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.CreateExecutableHeader">CreateExecutableHeader()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PEHeaderBuilder CreateExecutableHeader()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.PortableExecutable.PEHeaderBuilder.html">PEHeaderBuilder</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_PortableExecutable_PEHeaderBuilder_CreateLibraryHeader_" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.CreateLibraryHeader*"></a>
+  <h4 id="System_Reflection_PortableExecutable_PEHeaderBuilder_CreateLibraryHeader" data-uid="System.Reflection.PortableExecutable.PEHeaderBuilder.CreateLibraryHeader">CreateLibraryHeader()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PEHeaderBuilder CreateLibraryHeader()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.PortableExecutable.PEHeaderBuilder.html">PEHeaderBuilder</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Generated by <strong>DocFX</strong></span> | Copyright (c) 2018-<span id="currentYear"></span> The NUnit Project - Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a>
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

@@ -738,6 +738,100 @@
   </table>
 
 
+  <a id="Microsoft_CodeAnalysis_CSharp_CSharpExtensions_GetAwaitExpressionInfo_" data-uid="Microsoft.CodeAnalysis.CSharp.CSharpExtensions.GetAwaitExpressionInfo*"></a>
+  <h4 id="Microsoft_CodeAnalysis_CSharp_CSharpExtensions_GetAwaitExpressionInfo_Microsoft_CodeAnalysis_SemanticModel_Microsoft_CodeAnalysis_CSharp_Syntax_LocalDeclarationStatementSyntax_" data-uid="Microsoft.CodeAnalysis.CSharp.CSharpExtensions.GetAwaitExpressionInfo(Microsoft.CodeAnalysis.SemanticModel,Microsoft.CodeAnalysis.CSharp.Syntax.LocalDeclarationStatementSyntax)">GetAwaitExpressionInfo(SemanticModel?, LocalDeclarationStatementSyntax)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static AwaitExpressionInfo GetAwaitExpressionInfo(this SemanticModel? semanticModel, LocalDeclarationStatementSyntax awaitUsingDeclaration)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Microsoft.CodeAnalysis.SemanticModel.html">SemanticModel</a></td>
+        <td><span class="parametername">semanticModel</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Microsoft.CodeAnalysis.CSharp.Syntax.LocalDeclarationStatementSyntax.html">LocalDeclarationStatementSyntax</a></td>
+        <td><span class="parametername">awaitUsingDeclaration</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Microsoft.CodeAnalysis.CSharp.AwaitExpressionInfo.html">AwaitExpressionInfo</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="Microsoft_CodeAnalysis_CSharp_CSharpExtensions_GetAwaitExpressionInfo_" data-uid="Microsoft.CodeAnalysis.CSharp.CSharpExtensions.GetAwaitExpressionInfo*"></a>
+  <h4 id="Microsoft_CodeAnalysis_CSharp_CSharpExtensions_GetAwaitExpressionInfo_Microsoft_CodeAnalysis_SemanticModel_Microsoft_CodeAnalysis_CSharp_Syntax_UsingStatementSyntax_" data-uid="Microsoft.CodeAnalysis.CSharp.CSharpExtensions.GetAwaitExpressionInfo(Microsoft.CodeAnalysis.SemanticModel,Microsoft.CodeAnalysis.CSharp.Syntax.UsingStatementSyntax)">GetAwaitExpressionInfo(SemanticModel?, UsingStatementSyntax)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static AwaitExpressionInfo GetAwaitExpressionInfo(this SemanticModel? semanticModel, UsingStatementSyntax awaitUsingStatement)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Microsoft.CodeAnalysis.SemanticModel.html">SemanticModel</a></td>
+        <td><span class="parametername">semanticModel</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Microsoft.CodeAnalysis.CSharp.Syntax.UsingStatementSyntax.html">UsingStatementSyntax</a></td>
+        <td><span class="parametername">awaitUsingStatement</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Microsoft.CodeAnalysis.CSharp.AwaitExpressionInfo.html">AwaitExpressionInfo</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
   <a id="Microsoft_CodeAnalysis_CSharp_CSharpExtensions_GetCollectionInitializerSymbolInfo_" data-uid="Microsoft.CodeAnalysis.CSharp.CSharpExtensions.GetCollectionInitializerSymbolInfo*"></a>
   <h4 id="Microsoft_CodeAnalysis_CSharp_CSharpExtensions_GetCollectionInitializerSymbolInfo_Microsoft_CodeAnalysis_SemanticModel_Microsoft_CodeAnalysis_CSharp_Syntax_ExpressionSyntax_System_Threading_CancellationToken_" data-uid="Microsoft.CodeAnalysis.CSharp.CSharpExtensions.GetCollectionInitializerSymbolInfo(Microsoft.CodeAnalysis.SemanticModel,Microsoft.CodeAnalysis.CSharp.Syntax.ExpressionSyntax,System.Threading.CancellationToken)">GetCollectionInitializerSymbolInfo(SemanticModel?, ExpressionSyntax, CancellationToken)</h4>
   <div class="markdown level1 summary"></div>
@@ -3024,8 +3118,7 @@
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[Experimental(&quot;RSEXPERIMENTAL002&quot;, UrlFormat = &quot;https://github.com/dotnet/csharplang/issues/7009&quot;)]
-public static InterceptableLocation? GetInterceptableLocation(this SemanticModel? semanticModel, InvocationExpressionSyntax node, CancellationToken cancellationToken = default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static InterceptableLocation? GetInterceptableLocation(this SemanticModel? semanticModel, InvocationExpressionSyntax node, CancellationToken cancellationToken = default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -3077,8 +3170,7 @@ public static InterceptableLocation? GetInterceptableLocation(this SemanticModel
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[Experimental(&quot;RSEXPERIMENTAL002&quot;, UrlFormat = &quot;https://github.com/dotnet/csharplang/issues/7009&quot;)]
-public static IMethodSymbol? GetInterceptorMethod(this SemanticModel? semanticModel, InvocationExpressionSyntax node, CancellationToken cancellationToken = default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IMethodSymbol? GetInterceptorMethod(this SemanticModel? semanticModel, InvocationExpressionSyntax node, CancellationToken cancellationToken = default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -3130,8 +3222,7 @@ public static IMethodSymbol? GetInterceptorMethod(this SemanticModel? semanticMo
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[Experimental(&quot;RSEXPERIMENTAL002&quot;, UrlFormat = &quot;https://github.com/dotnet/csharplang/issues/7009&quot;)]
-public static string GetInterceptsLocationAttributeSyntax(this InterceptableLocation location)</code></pre>
+    <pre><code class="lang-csharp hljs">public static string GetInterceptsLocationAttributeSyntax(this InterceptableLocation location)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">

@@ -96,8 +96,7 @@ the object passed to its constructor</p>
     <h5>Inheritance</h5>
     <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
     <div class="level1"><a class="xref" href="NUnit.Framework.Constraints.Constraint.html">Constraint</a></div>
-    <div class="level2"><a class="xref" href="NUnit.Framework.Constraints.SameAsConstraint.html">SameAsConstraint</a></div>
-    <div class="level3"><span class="xref">SameAsConstraint&lt;T&gt;</span></div>
+    <div class="level2"><span class="xref">SameAsConstraint&lt;T&gt;</span></div>
   </div>
   <div class="implements">
     <h5>Implements</h5>
@@ -107,22 +106,10 @@ the object passed to its constructor</p>
   <div class="inheritedMembers">
     <h5>Inherited Members</h5>
     <div>
-      <a class="xref" href="NUnit.Framework.Constraints.SameAsConstraint.html#NUnit_Framework_Constraints_SameAsConstraint_ApplyTo__1___0_">SameAsConstraint.ApplyTo&lt;TActual&gt;(TActual)</a>
-    </div>
-    <div>
-      <a class="xref" href="NUnit.Framework.Constraints.SameAsConstraint.html#NUnit_Framework_Constraints_SameAsConstraint_Description">SameAsConstraint.Description</a>
-    </div>
-    <div>
-      <a class="xref" href="NUnit.Framework.Constraints.Constraint.html#NUnit_Framework_Constraints_Constraint_ApplyTo__1_NUnit_Framework_Constraints_ActualValueDelegate___0__">Constraint.ApplyTo&lt;TActual&gt;(ActualValueDelegate&lt;TActual&gt;)</a>
-    </div>
-    <div>
       <a class="xref" href="NUnit.Framework.Constraints.Constraint.html#NUnit_Framework_Constraints_Constraint_ApplyTo__1_System_Func___0__">Constraint.ApplyTo&lt;TActual&gt;(Func&lt;TActual&gt;)</a>
     </div>
     <div>
       <a class="xref" href="NUnit.Framework.Constraints.Constraint.html#NUnit_Framework_Constraints_Constraint_ApplyToAsync__1_System_Func_System_Threading_Tasks_Task___0___">Constraint.ApplyToAsync&lt;TActual&gt;(Func&lt;Task&lt;TActual&gt;&gt;)</a>
-    </div>
-    <div>
-      <a class="xref" href="NUnit.Framework.Constraints.Constraint.html#NUnit_Framework_Constraints_Constraint_GetTestObject__1_NUnit_Framework_Constraints_ActualValueDelegate___0__">Constraint.GetTestObject&lt;TActual&gt;(ActualValueDelegate&lt;TActual&gt;)</a>
     </div>
     <div>
       <a class="xref" href="NUnit.Framework.Constraints.Constraint.html#NUnit_Framework_Constraints_Constraint_GetTestObject__1_System_Func___0__">Constraint.GetTestObject&lt;TActual&gt;(Func&lt;TActual&gt;)</a>
@@ -183,7 +170,7 @@ the object passed to its constructor</p>
   <h6><strong>Assembly</strong>: nunit.framework.dll</h6>
   <h5 id="NUnit_Framework_Constraints_SameAsConstraint_1_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class SameAsConstraint&lt;T&gt; : SameAsConstraint, IConstraint, IResolveConstraint where T : class?</code></pre>
+    <pre><code class="lang-csharp hljs">public class SameAsConstraint&lt;T&gt; : Constraint, IConstraint, IResolveConstraint where T : class?</code></pre>
   </div>
   <h5 class="typeParameters">Type Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -208,8 +195,7 @@ the object passed to its constructor</p>
   </span>
   <a id="NUnit_Framework_Constraints_SameAsConstraint_1__ctor_" data-uid="NUnit.Framework.Constraints.SameAsConstraint`1.#ctor*"></a>
   <h4 id="NUnit_Framework_Constraints_SameAsConstraint_1__ctor__0_" data-uid="NUnit.Framework.Constraints.SameAsConstraint`1.#ctor(`0)">SameAsConstraint(T?)</h4>
-  <div class="markdown level1 summary"><p>SameAsConstraint tests whether an object is identical to
-the object passed to its constructor</p>
+  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="NUnit.Framework.Constraints.SameAsConstraint-1.html">SameAsConstraint&lt;T&gt;</a> class.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -229,10 +215,110 @@ the object passed to its constructor</p>
       <tr>
         <td><span class="xref">T</span></td>
         <td><span class="parametername">expected</span></td>
+        <td><p>The expected object.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/Constraints/SameAsConstraint.cs">View Source</a>
+  </span>
+  <a id="NUnit_Framework_Constraints_SameAsConstraint_1_Description_" data-uid="NUnit.Framework.Constraints.SameAsConstraint`1.Description*"></a>
+  <h4 id="NUnit_Framework_Constraints_SameAsConstraint_1_Description" data-uid="NUnit.Framework.Constraints.SameAsConstraint`1.Description">Description</h4>
+  <div class="markdown level1 summary"><p>The Description of what this constraint tests, for
+use in messages and in the ConstraintResult.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string Description { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
         <td></td>
       </tr>
     </tbody>
   </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="NUnit.Framework.Constraints.Constraint.html#NUnit_Framework_Constraints_Constraint_Description">Constraint.Description</a></div>
+  <h3 id="methods">Methods
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/Constraints/SameAsConstraint.cs">View Source</a>
+  </span>
+  <a id="NUnit_Framework_Constraints_SameAsConstraint_1_ApplyTo_" data-uid="NUnit.Framework.Constraints.SameAsConstraint`1.ApplyTo*"></a>
+  <h4 id="NUnit_Framework_Constraints_SameAsConstraint_1_ApplyTo__1___0_" data-uid="NUnit.Framework.Constraints.SameAsConstraint`1.ApplyTo``1(``0)">ApplyTo&lt;TActual&gt;(TActual)</h4>
+  <div class="markdown level1 summary"><p>Test whether the constraint is satisfied by a given value</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override ConstraintResult ApplyTo&lt;TActual&gt;(TActual actual)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">TActual</span></td>
+        <td><span class="parametername">actual</span></td>
+        <td><p>The value to be tested</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="NUnit.Framework.Constraints.ConstraintResult.html">ConstraintResult</a></td>
+        <td><p>True for success, false for failure</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">TActual</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="NUnit.Framework.Constraints.Constraint.html#NUnit_Framework_Constraints_Constraint_ApplyTo__1___0_">Constraint.ApplyTo&lt;TActual&gt;(TActual)</a></div>
   <h3 id="implements">Implements</h3>
   <div>
       <a class="xref" href="NUnit.Framework.Constraints.IConstraint.html">IConstraint</a>

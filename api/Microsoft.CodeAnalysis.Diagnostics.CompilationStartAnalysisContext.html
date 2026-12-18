@@ -401,12 +401,12 @@
 
 
   <a id="Microsoft_CodeAnalysis_Diagnostics_CompilationStartAnalysisContext_RegisterOperationAction_" data-uid="Microsoft.CodeAnalysis.Diagnostics.CompilationStartAnalysisContext.RegisterOperationAction*"></a>
-  <h4 id="Microsoft_CodeAnalysis_Diagnostics_CompilationStartAnalysisContext_RegisterOperationAction_System_Action_Microsoft_CodeAnalysis_Diagnostics_OperationAnalysisContext__System_Collections_Immutable_ImmutableArray_Microsoft_CodeAnalysis_OperationKind__" data-uid="Microsoft.CodeAnalysis.Diagnostics.CompilationStartAnalysisContext.RegisterOperationAction(System.Action{Microsoft.CodeAnalysis.Diagnostics.OperationAnalysisContext},System.Collections.Immutable.ImmutableArray{Microsoft.CodeAnalysis.OperationKind})">RegisterOperationAction(Action&lt;OperationAnalysisContext&gt;, ImmutableArray&lt;OperationKind&gt;)</h4>
+  <h4 id="Microsoft_CodeAnalysis_Diagnostics_CompilationStartAnalysisContext_RegisterOperationAction_System_Action_Microsoft_CodeAnalysis_Diagnostics_OperationAnalysisContext__System_Collections_Immutable_ImmutableArray_Microsoft_CodeAnalysis_OperationKind__" data-uid="Microsoft.CodeAnalysis.Diagnostics.CompilationStartAnalysisContext.RegisterOperationAction(System.Action{Microsoft.CodeAnalysis.Diagnostics.OperationAnalysisContext},System.Collections.Immutable.ImmutableArray{Microsoft.CodeAnalysis.OperationKind})">RegisterOperationAction(Action&lt;OperationAnalysisContext&gt;, params ImmutableArray&lt;OperationKind&gt;)</h4>
   <div class="markdown level1 summary"></div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public virtual void RegisterOperationAction(Action&lt;OperationAnalysisContext&gt; action, ImmutableArray&lt;OperationKind&gt; operationKinds)</code></pre>
+    <pre><code class="lang-csharp hljs">public virtual void RegisterOperationAction(Action&lt;OperationAnalysisContext&gt; action, params ImmutableArray&lt;OperationKind&gt; operationKinds)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -546,12 +546,12 @@
 
 
   <a id="Microsoft_CodeAnalysis_Diagnostics_CompilationStartAnalysisContext_RegisterSymbolAction_" data-uid="Microsoft.CodeAnalysis.Diagnostics.CompilationStartAnalysisContext.RegisterSymbolAction*"></a>
-  <h4 id="Microsoft_CodeAnalysis_Diagnostics_CompilationStartAnalysisContext_RegisterSymbolAction_System_Action_Microsoft_CodeAnalysis_Diagnostics_SymbolAnalysisContext__System_Collections_Immutable_ImmutableArray_Microsoft_CodeAnalysis_SymbolKind__" data-uid="Microsoft.CodeAnalysis.Diagnostics.CompilationStartAnalysisContext.RegisterSymbolAction(System.Action{Microsoft.CodeAnalysis.Diagnostics.SymbolAnalysisContext},System.Collections.Immutable.ImmutableArray{Microsoft.CodeAnalysis.SymbolKind})">RegisterSymbolAction(Action&lt;SymbolAnalysisContext&gt;, ImmutableArray&lt;SymbolKind&gt;)</h4>
+  <h4 id="Microsoft_CodeAnalysis_Diagnostics_CompilationStartAnalysisContext_RegisterSymbolAction_System_Action_Microsoft_CodeAnalysis_Diagnostics_SymbolAnalysisContext__System_Collections_Immutable_ImmutableArray_Microsoft_CodeAnalysis_SymbolKind__" data-uid="Microsoft.CodeAnalysis.Diagnostics.CompilationStartAnalysisContext.RegisterSymbolAction(System.Action{Microsoft.CodeAnalysis.Diagnostics.SymbolAnalysisContext},System.Collections.Immutable.ImmutableArray{Microsoft.CodeAnalysis.SymbolKind})">RegisterSymbolAction(Action&lt;SymbolAnalysisContext&gt;, params ImmutableArray&lt;SymbolKind&gt;)</h4>
   <div class="markdown level1 summary"></div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public abstract void RegisterSymbolAction(Action&lt;SymbolAnalysisContext&gt; action, ImmutableArray&lt;SymbolKind&gt; symbolKinds)</code></pre>
+    <pre><code class="lang-csharp hljs">public abstract void RegisterSymbolAction(Action&lt;SymbolAnalysisContext&gt; action, params ImmutableArray&lt;SymbolKind&gt; symbolKinds)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -610,12 +610,12 @@
 
 
   <a id="Microsoft_CodeAnalysis_Diagnostics_CompilationStartAnalysisContext_RegisterSyntaxNodeAction_" data-uid="Microsoft.CodeAnalysis.Diagnostics.CompilationStartAnalysisContext.RegisterSyntaxNodeAction*"></a>
-  <h4 id="Microsoft_CodeAnalysis_Diagnostics_CompilationStartAnalysisContext_RegisterSyntaxNodeAction__1_System_Action_Microsoft_CodeAnalysis_Diagnostics_SyntaxNodeAnalysisContext__System_Collections_Immutable_ImmutableArray___0__" data-uid="Microsoft.CodeAnalysis.Diagnostics.CompilationStartAnalysisContext.RegisterSyntaxNodeAction``1(System.Action{Microsoft.CodeAnalysis.Diagnostics.SyntaxNodeAnalysisContext},System.Collections.Immutable.ImmutableArray{``0})">RegisterSyntaxNodeAction&lt;TLanguageKindEnum&gt;(Action&lt;SyntaxNodeAnalysisContext&gt;, ImmutableArray&lt;TLanguageKindEnum&gt;)</h4>
+  <h4 id="Microsoft_CodeAnalysis_Diagnostics_CompilationStartAnalysisContext_RegisterSyntaxNodeAction__1_System_Action_Microsoft_CodeAnalysis_Diagnostics_SyntaxNodeAnalysisContext__System_Collections_Immutable_ImmutableArray___0__" data-uid="Microsoft.CodeAnalysis.Diagnostics.CompilationStartAnalysisContext.RegisterSyntaxNodeAction``1(System.Action{Microsoft.CodeAnalysis.Diagnostics.SyntaxNodeAnalysisContext},System.Collections.Immutable.ImmutableArray{``0})">RegisterSyntaxNodeAction&lt;TLanguageKindEnum&gt;(Action&lt;SyntaxNodeAnalysisContext&gt;, params ImmutableArray&lt;TLanguageKindEnum&gt;)</h4>
   <div class="markdown level1 summary"></div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public abstract void RegisterSyntaxNodeAction&lt;TLanguageKindEnum&gt;(Action&lt;SyntaxNodeAnalysisContext&gt; action, ImmutableArray&lt;TLanguageKindEnum&gt; syntaxKinds) where TLanguageKindEnum : struct</code></pre>
+    <pre><code class="lang-csharp hljs">public abstract void RegisterSyntaxNodeAction&lt;TLanguageKindEnum&gt;(Action&lt;SyntaxNodeAnalysisContext&gt; action, params ImmutableArray&lt;TLanguageKindEnum&gt; syntaxKinds) where TLanguageKindEnum : struct</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">

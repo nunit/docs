@@ -1,0 +1,3062 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PCB5BYBNM2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-PCB5BYBNM2');
+    </script>
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class MetadataReader | NUnit Docs </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class MetadataReader | NUnit Docs ">
+    
+    
+      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="System.Reflection.Metadata.MetadataReader">
+
+
+
+  <h1 id="System_Reflection_Metadata_MetadataReader" data-uid="System.Reflection.Metadata.MetadataReader" class="text-break">Class MetadataReader</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><span class="xref">MetadataReader</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="https://learn.microsoft.com/dotnet/api/system">System</a>.<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.reflection">Reflection</a>.<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.reflection.metadata">Metadata</a></h6>
+  <h6><strong>Assembly</strong>: System.Reflection.Metadata.dll</h6>
+  <h5 id="System_Reflection_Metadata_MetadataReader_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class MetadataReader</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader__ctor_" data-uid="System.Reflection.Metadata.MetadataReader.#ctor*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader__ctor_System_Byte__System_Int32_" data-uid="System.Reflection.Metadata.MetadataReader.#ctor(System.Byte*,System.Int32)">MetadataReader(byte*, int)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetadataReader(byte* metadata, int length)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>*</td>
+        <td><span class="parametername">metadata</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">length</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader__ctor_" data-uid="System.Reflection.Metadata.MetadataReader.#ctor*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader__ctor_System_Byte__System_Int32_System_Reflection_Metadata_MetadataReaderOptions_" data-uid="System.Reflection.Metadata.MetadataReader.#ctor(System.Byte*,System.Int32,System.Reflection.Metadata.MetadataReaderOptions)">MetadataReader(byte*, int, MetadataReaderOptions)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetadataReader(byte* metadata, int length, MetadataReaderOptions options)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>*</td>
+        <td><span class="parametername">metadata</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">length</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MetadataReaderOptions.html">MetadataReaderOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader__ctor_" data-uid="System.Reflection.Metadata.MetadataReader.#ctor*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader__ctor_System_Byte__System_Int32_System_Reflection_Metadata_MetadataReaderOptions_System_Reflection_Metadata_MetadataStringDecoder_" data-uid="System.Reflection.Metadata.MetadataReader.#ctor(System.Byte*,System.Int32,System.Reflection.Metadata.MetadataReaderOptions,System.Reflection.Metadata.MetadataStringDecoder)">MetadataReader(byte*, int, MetadataReaderOptions, MetadataStringDecoder?)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetadataReader(byte* metadata, int length, MetadataReaderOptions options, MetadataStringDecoder? utf8Decoder)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>*</td>
+        <td><span class="parametername">metadata</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">length</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MetadataReaderOptions.html">MetadataReaderOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MetadataStringDecoder.html">MetadataStringDecoder</a></td>
+        <td><span class="parametername">utf8Decoder</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+</h3>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_AssemblyFiles_" data-uid="System.Reflection.Metadata.MetadataReader.AssemblyFiles*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_AssemblyFiles" data-uid="System.Reflection.Metadata.MetadataReader.AssemblyFiles">AssemblyFiles</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AssemblyFileHandleCollection AssemblyFiles { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.AssemblyFileHandleCollection.html">AssemblyFileHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_AssemblyReferences_" data-uid="System.Reflection.Metadata.MetadataReader.AssemblyReferences*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_AssemblyReferences" data-uid="System.Reflection.Metadata.MetadataReader.AssemblyReferences">AssemblyReferences</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AssemblyReferenceHandleCollection AssemblyReferences { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.AssemblyReferenceHandleCollection.html">AssemblyReferenceHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_CustomAttributes_" data-uid="System.Reflection.Metadata.MetadataReader.CustomAttributes*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_CustomAttributes" data-uid="System.Reflection.Metadata.MetadataReader.CustomAttributes">CustomAttributes</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CustomAttributeHandleCollection CustomAttributes { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.CustomAttributeHandleCollection.html">CustomAttributeHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_CustomDebugInformation_" data-uid="System.Reflection.Metadata.MetadataReader.CustomDebugInformation*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_CustomDebugInformation" data-uid="System.Reflection.Metadata.MetadataReader.CustomDebugInformation">CustomDebugInformation</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CustomDebugInformationHandleCollection CustomDebugInformation { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.CustomDebugInformationHandleCollection.html">CustomDebugInformationHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_DebugMetadataHeader_" data-uid="System.Reflection.Metadata.MetadataReader.DebugMetadataHeader*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_DebugMetadataHeader" data-uid="System.Reflection.Metadata.MetadataReader.DebugMetadataHeader">DebugMetadataHeader</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DebugMetadataHeader? DebugMetadataHeader { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.DebugMetadataHeader.html">DebugMetadataHeader</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_DeclarativeSecurityAttributes_" data-uid="System.Reflection.Metadata.MetadataReader.DeclarativeSecurityAttributes*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_DeclarativeSecurityAttributes" data-uid="System.Reflection.Metadata.MetadataReader.DeclarativeSecurityAttributes">DeclarativeSecurityAttributes</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DeclarativeSecurityAttributeHandleCollection DeclarativeSecurityAttributes { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.DeclarativeSecurityAttributeHandleCollection.html">DeclarativeSecurityAttributeHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_Documents_" data-uid="System.Reflection.Metadata.MetadataReader.Documents*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_Documents" data-uid="System.Reflection.Metadata.MetadataReader.Documents">Documents</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentHandleCollection Documents { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.DocumentHandleCollection.html">DocumentHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_EventDefinitions_" data-uid="System.Reflection.Metadata.MetadataReader.EventDefinitions*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_EventDefinitions" data-uid="System.Reflection.Metadata.MetadataReader.EventDefinitions">EventDefinitions</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EventDefinitionHandleCollection EventDefinitions { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.EventDefinitionHandleCollection.html">EventDefinitionHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_ExportedTypes_" data-uid="System.Reflection.Metadata.MetadataReader.ExportedTypes*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_ExportedTypes" data-uid="System.Reflection.Metadata.MetadataReader.ExportedTypes">ExportedTypes</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExportedTypeHandleCollection ExportedTypes { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.ExportedTypeHandleCollection.html">ExportedTypeHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_FieldDefinitions_" data-uid="System.Reflection.Metadata.MetadataReader.FieldDefinitions*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_FieldDefinitions" data-uid="System.Reflection.Metadata.MetadataReader.FieldDefinitions">FieldDefinitions</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public FieldDefinitionHandleCollection FieldDefinitions { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.FieldDefinitionHandleCollection.html">FieldDefinitionHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_ImportScopes_" data-uid="System.Reflection.Metadata.MetadataReader.ImportScopes*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_ImportScopes" data-uid="System.Reflection.Metadata.MetadataReader.ImportScopes">ImportScopes</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImportScopeCollection ImportScopes { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.ImportScopeCollection.html">ImportScopeCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_IsAssembly_" data-uid="System.Reflection.Metadata.MetadataReader.IsAssembly*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_IsAssembly" data-uid="System.Reflection.Metadata.MetadataReader.IsAssembly">IsAssembly</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsAssembly { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_LocalConstants_" data-uid="System.Reflection.Metadata.MetadataReader.LocalConstants*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_LocalConstants" data-uid="System.Reflection.Metadata.MetadataReader.LocalConstants">LocalConstants</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LocalConstantHandleCollection LocalConstants { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.LocalConstantHandleCollection.html">LocalConstantHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_LocalScopes_" data-uid="System.Reflection.Metadata.MetadataReader.LocalScopes*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_LocalScopes" data-uid="System.Reflection.Metadata.MetadataReader.LocalScopes">LocalScopes</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LocalScopeHandleCollection LocalScopes { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.LocalScopeHandleCollection.html">LocalScopeHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_LocalVariables_" data-uid="System.Reflection.Metadata.MetadataReader.LocalVariables*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_LocalVariables" data-uid="System.Reflection.Metadata.MetadataReader.LocalVariables">LocalVariables</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LocalVariableHandleCollection LocalVariables { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.LocalVariableHandleCollection.html">LocalVariableHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_ManifestResources_" data-uid="System.Reflection.Metadata.MetadataReader.ManifestResources*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_ManifestResources" data-uid="System.Reflection.Metadata.MetadataReader.ManifestResources">ManifestResources</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ManifestResourceHandleCollection ManifestResources { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.ManifestResourceHandleCollection.html">ManifestResourceHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_MemberReferences_" data-uid="System.Reflection.Metadata.MetadataReader.MemberReferences*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_MemberReferences" data-uid="System.Reflection.Metadata.MetadataReader.MemberReferences">MemberReferences</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MemberReferenceHandleCollection MemberReferences { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MemberReferenceHandleCollection.html">MemberReferenceHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_MetadataKind_" data-uid="System.Reflection.Metadata.MetadataReader.MetadataKind*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_MetadataKind" data-uid="System.Reflection.Metadata.MetadataReader.MetadataKind">MetadataKind</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetadataKind MetadataKind { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MetadataKind.html">MetadataKind</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_MetadataLength_" data-uid="System.Reflection.Metadata.MetadataReader.MetadataLength*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_MetadataLength" data-uid="System.Reflection.Metadata.MetadataReader.MetadataLength">MetadataLength</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MetadataLength { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_MetadataPointer_" data-uid="System.Reflection.Metadata.MetadataReader.MetadataPointer*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_MetadataPointer" data-uid="System.Reflection.Metadata.MetadataReader.MetadataPointer">MetadataPointer</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte* MetadataPointer { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>*</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_MetadataVersion_" data-uid="System.Reflection.Metadata.MetadataReader.MetadataVersion*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_MetadataVersion" data-uid="System.Reflection.Metadata.MetadataReader.MetadataVersion">MetadataVersion</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string MetadataVersion { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_MethodDebugInformation_" data-uid="System.Reflection.Metadata.MetadataReader.MethodDebugInformation*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_MethodDebugInformation" data-uid="System.Reflection.Metadata.MetadataReader.MethodDebugInformation">MethodDebugInformation</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MethodDebugInformationHandleCollection MethodDebugInformation { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MethodDebugInformationHandleCollection.html">MethodDebugInformationHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_MethodDefinitions_" data-uid="System.Reflection.Metadata.MetadataReader.MethodDefinitions*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_MethodDefinitions" data-uid="System.Reflection.Metadata.MetadataReader.MethodDefinitions">MethodDefinitions</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MethodDefinitionHandleCollection MethodDefinitions { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MethodDefinitionHandleCollection.html">MethodDefinitionHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_Options_" data-uid="System.Reflection.Metadata.MetadataReader.Options*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_Options" data-uid="System.Reflection.Metadata.MetadataReader.Options">Options</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetadataReaderOptions Options { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MetadataReaderOptions.html">MetadataReaderOptions</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_PropertyDefinitions_" data-uid="System.Reflection.Metadata.MetadataReader.PropertyDefinitions*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_PropertyDefinitions" data-uid="System.Reflection.Metadata.MetadataReader.PropertyDefinitions">PropertyDefinitions</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PropertyDefinitionHandleCollection PropertyDefinitions { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.PropertyDefinitionHandleCollection.html">PropertyDefinitionHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_StringComparer_" data-uid="System.Reflection.Metadata.MetadataReader.StringComparer*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_StringComparer" data-uid="System.Reflection.Metadata.MetadataReader.StringComparer">StringComparer</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetadataStringComparer StringComparer { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MetadataStringComparer.html">MetadataStringComparer</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_TypeDefinitions_" data-uid="System.Reflection.Metadata.MetadataReader.TypeDefinitions*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_TypeDefinitions" data-uid="System.Reflection.Metadata.MetadataReader.TypeDefinitions">TypeDefinitions</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TypeDefinitionHandleCollection TypeDefinitions { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.TypeDefinitionHandleCollection.html">TypeDefinitionHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_TypeReferences_" data-uid="System.Reflection.Metadata.MetadataReader.TypeReferences*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_TypeReferences" data-uid="System.Reflection.Metadata.MetadataReader.TypeReferences">TypeReferences</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TypeReferenceHandleCollection TypeReferences { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.TypeReferenceHandleCollection.html">TypeReferenceHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_UTF8Decoder_" data-uid="System.Reflection.Metadata.MetadataReader.UTF8Decoder*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_UTF8Decoder" data-uid="System.Reflection.Metadata.MetadataReader.UTF8Decoder">UTF8Decoder</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetadataStringDecoder UTF8Decoder { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MetadataStringDecoder.html">MetadataStringDecoder</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetAssemblyDefinition_" data-uid="System.Reflection.Metadata.MetadataReader.GetAssemblyDefinition*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetAssemblyDefinition" data-uid="System.Reflection.Metadata.MetadataReader.GetAssemblyDefinition">GetAssemblyDefinition()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AssemblyDefinition GetAssemblyDefinition()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.AssemblyDefinition.html">AssemblyDefinition</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetAssemblyFile_" data-uid="System.Reflection.Metadata.MetadataReader.GetAssemblyFile*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetAssemblyFile_System_Reflection_Metadata_AssemblyFileHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetAssemblyFile(System.Reflection.Metadata.AssemblyFileHandle)">GetAssemblyFile(AssemblyFileHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AssemblyFile GetAssemblyFile(AssemblyFileHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.AssemblyFileHandle.html">AssemblyFileHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.AssemblyFile.html">AssemblyFile</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetAssemblyName_" data-uid="System.Reflection.Metadata.MetadataReader.GetAssemblyName*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetAssemblyName_System_String_" data-uid="System.Reflection.Metadata.MetadataReader.GetAssemblyName(System.String)">GetAssemblyName(string)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static AssemblyName GetAssemblyName(string assemblyFile)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">assemblyFile</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.reflection.assemblyname">AssemblyName</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetAssemblyReference_" data-uid="System.Reflection.Metadata.MetadataReader.GetAssemblyReference*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetAssemblyReference_System_Reflection_Metadata_AssemblyReferenceHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetAssemblyReference(System.Reflection.Metadata.AssemblyReferenceHandle)">GetAssemblyReference(AssemblyReferenceHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AssemblyReference GetAssemblyReference(AssemblyReferenceHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.AssemblyReferenceHandle.html">AssemblyReferenceHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.AssemblyReference.html">AssemblyReference</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetBlobBytes_" data-uid="System.Reflection.Metadata.MetadataReader.GetBlobBytes*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetBlobBytes_System_Reflection_Metadata_BlobHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetBlobBytes(System.Reflection.Metadata.BlobHandle)">GetBlobBytes(BlobHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] GetBlobBytes(BlobHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.BlobHandle.html">BlobHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetBlobContent_" data-uid="System.Reflection.Metadata.MetadataReader.GetBlobContent*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetBlobContent_System_Reflection_Metadata_BlobHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetBlobContent(System.Reflection.Metadata.BlobHandle)">GetBlobContent(BlobHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImmutableArray&lt;byte&gt; GetBlobContent(BlobHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.BlobHandle.html">BlobHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1">ImmutableArray</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetBlobReader_" data-uid="System.Reflection.Metadata.MetadataReader.GetBlobReader*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetBlobReader_System_Reflection_Metadata_BlobHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetBlobReader(System.Reflection.Metadata.BlobHandle)">GetBlobReader(BlobHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BlobReader GetBlobReader(BlobHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.BlobHandle.html">BlobHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.BlobReader.html">BlobReader</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetBlobReader_" data-uid="System.Reflection.Metadata.MetadataReader.GetBlobReader*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetBlobReader_System_Reflection_Metadata_StringHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetBlobReader(System.Reflection.Metadata.StringHandle)">GetBlobReader(StringHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BlobReader GetBlobReader(StringHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.StringHandle.html">StringHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.BlobReader.html">BlobReader</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetConstant_" data-uid="System.Reflection.Metadata.MetadataReader.GetConstant*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetConstant_System_Reflection_Metadata_ConstantHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetConstant(System.Reflection.Metadata.ConstantHandle)">GetConstant(ConstantHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Constant GetConstant(ConstantHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.ConstantHandle.html">ConstantHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.Constant.html">Constant</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetCustomAttribute_" data-uid="System.Reflection.Metadata.MetadataReader.GetCustomAttribute*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetCustomAttribute_System_Reflection_Metadata_CustomAttributeHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetCustomAttribute(System.Reflection.Metadata.CustomAttributeHandle)">GetCustomAttribute(CustomAttributeHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CustomAttribute GetCustomAttribute(CustomAttributeHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.CustomAttributeHandle.html">CustomAttributeHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.CustomAttribute.html">CustomAttribute</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetCustomAttributes_" data-uid="System.Reflection.Metadata.MetadataReader.GetCustomAttributes*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetCustomAttributes_System_Reflection_Metadata_EntityHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetCustomAttributes(System.Reflection.Metadata.EntityHandle)">GetCustomAttributes(EntityHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CustomAttributeHandleCollection GetCustomAttributes(EntityHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.EntityHandle.html">EntityHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.CustomAttributeHandleCollection.html">CustomAttributeHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetCustomDebugInformation_" data-uid="System.Reflection.Metadata.MetadataReader.GetCustomDebugInformation*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetCustomDebugInformation_System_Reflection_Metadata_CustomDebugInformationHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetCustomDebugInformation(System.Reflection.Metadata.CustomDebugInformationHandle)">GetCustomDebugInformation(CustomDebugInformationHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CustomDebugInformation GetCustomDebugInformation(CustomDebugInformationHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.CustomDebugInformationHandle.html">CustomDebugInformationHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.CustomDebugInformation.html">CustomDebugInformation</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetCustomDebugInformation_" data-uid="System.Reflection.Metadata.MetadataReader.GetCustomDebugInformation*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetCustomDebugInformation_System_Reflection_Metadata_EntityHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetCustomDebugInformation(System.Reflection.Metadata.EntityHandle)">GetCustomDebugInformation(EntityHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CustomDebugInformationHandleCollection GetCustomDebugInformation(EntityHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.EntityHandle.html">EntityHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.CustomDebugInformationHandleCollection.html">CustomDebugInformationHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetDeclarativeSecurityAttribute_" data-uid="System.Reflection.Metadata.MetadataReader.GetDeclarativeSecurityAttribute*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetDeclarativeSecurityAttribute_System_Reflection_Metadata_DeclarativeSecurityAttributeHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetDeclarativeSecurityAttribute(System.Reflection.Metadata.DeclarativeSecurityAttributeHandle)">GetDeclarativeSecurityAttribute(DeclarativeSecurityAttributeHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DeclarativeSecurityAttribute GetDeclarativeSecurityAttribute(DeclarativeSecurityAttributeHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.DeclarativeSecurityAttributeHandle.html">DeclarativeSecurityAttributeHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.DeclarativeSecurityAttribute.html">DeclarativeSecurityAttribute</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetDocument_" data-uid="System.Reflection.Metadata.MetadataReader.GetDocument*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetDocument_System_Reflection_Metadata_DocumentHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetDocument(System.Reflection.Metadata.DocumentHandle)">GetDocument(DocumentHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Document GetDocument(DocumentHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.DocumentHandle.html">DocumentHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.Document.html">Document</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetEventDefinition_" data-uid="System.Reflection.Metadata.MetadataReader.GetEventDefinition*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetEventDefinition_System_Reflection_Metadata_EventDefinitionHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetEventDefinition(System.Reflection.Metadata.EventDefinitionHandle)">GetEventDefinition(EventDefinitionHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EventDefinition GetEventDefinition(EventDefinitionHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.EventDefinitionHandle.html">EventDefinitionHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.EventDefinition.html">EventDefinition</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetExportedType_" data-uid="System.Reflection.Metadata.MetadataReader.GetExportedType*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetExportedType_System_Reflection_Metadata_ExportedTypeHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetExportedType(System.Reflection.Metadata.ExportedTypeHandle)">GetExportedType(ExportedTypeHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExportedType GetExportedType(ExportedTypeHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.ExportedTypeHandle.html">ExportedTypeHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.ExportedType.html">ExportedType</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetFieldDefinition_" data-uid="System.Reflection.Metadata.MetadataReader.GetFieldDefinition*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetFieldDefinition_System_Reflection_Metadata_FieldDefinitionHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetFieldDefinition(System.Reflection.Metadata.FieldDefinitionHandle)">GetFieldDefinition(FieldDefinitionHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public FieldDefinition GetFieldDefinition(FieldDefinitionHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.FieldDefinitionHandle.html">FieldDefinitionHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.FieldDefinition.html">FieldDefinition</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetGenericParameter_" data-uid="System.Reflection.Metadata.MetadataReader.GetGenericParameter*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetGenericParameter_System_Reflection_Metadata_GenericParameterHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetGenericParameter(System.Reflection.Metadata.GenericParameterHandle)">GetGenericParameter(GenericParameterHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public GenericParameter GetGenericParameter(GenericParameterHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.GenericParameterHandle.html">GenericParameterHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.GenericParameter.html">GenericParameter</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetGenericParameterConstraint_" data-uid="System.Reflection.Metadata.MetadataReader.GetGenericParameterConstraint*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetGenericParameterConstraint_System_Reflection_Metadata_GenericParameterConstraintHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetGenericParameterConstraint(System.Reflection.Metadata.GenericParameterConstraintHandle)">GetGenericParameterConstraint(GenericParameterConstraintHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public GenericParameterConstraint GetGenericParameterConstraint(GenericParameterConstraintHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.GenericParameterConstraintHandle.html">GenericParameterConstraintHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.GenericParameterConstraint.html">GenericParameterConstraint</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetGuid_" data-uid="System.Reflection.Metadata.MetadataReader.GetGuid*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetGuid_System_Reflection_Metadata_GuidHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetGuid(System.Reflection.Metadata.GuidHandle)">GetGuid(GuidHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Guid GetGuid(GuidHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.GuidHandle.html">GuidHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetImportScope_" data-uid="System.Reflection.Metadata.MetadataReader.GetImportScope*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetImportScope_System_Reflection_Metadata_ImportScopeHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetImportScope(System.Reflection.Metadata.ImportScopeHandle)">GetImportScope(ImportScopeHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImportScope GetImportScope(ImportScopeHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.ImportScopeHandle.html">ImportScopeHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.ImportScope.html">ImportScope</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetInterfaceImplementation_" data-uid="System.Reflection.Metadata.MetadataReader.GetInterfaceImplementation*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetInterfaceImplementation_System_Reflection_Metadata_InterfaceImplementationHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetInterfaceImplementation(System.Reflection.Metadata.InterfaceImplementationHandle)">GetInterfaceImplementation(InterfaceImplementationHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public InterfaceImplementation GetInterfaceImplementation(InterfaceImplementationHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.InterfaceImplementationHandle.html">InterfaceImplementationHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.InterfaceImplementation.html">InterfaceImplementation</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetLocalConstant_" data-uid="System.Reflection.Metadata.MetadataReader.GetLocalConstant*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetLocalConstant_System_Reflection_Metadata_LocalConstantHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetLocalConstant(System.Reflection.Metadata.LocalConstantHandle)">GetLocalConstant(LocalConstantHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LocalConstant GetLocalConstant(LocalConstantHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.LocalConstantHandle.html">LocalConstantHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.LocalConstant.html">LocalConstant</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetLocalScope_" data-uid="System.Reflection.Metadata.MetadataReader.GetLocalScope*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetLocalScope_System_Reflection_Metadata_LocalScopeHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetLocalScope(System.Reflection.Metadata.LocalScopeHandle)">GetLocalScope(LocalScopeHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LocalScope GetLocalScope(LocalScopeHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.LocalScopeHandle.html">LocalScopeHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.LocalScope.html">LocalScope</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetLocalScopes_" data-uid="System.Reflection.Metadata.MetadataReader.GetLocalScopes*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetLocalScopes_System_Reflection_Metadata_MethodDebugInformationHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetLocalScopes(System.Reflection.Metadata.MethodDebugInformationHandle)">GetLocalScopes(MethodDebugInformationHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LocalScopeHandleCollection GetLocalScopes(MethodDebugInformationHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MethodDebugInformationHandle.html">MethodDebugInformationHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.LocalScopeHandleCollection.html">LocalScopeHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetLocalScopes_" data-uid="System.Reflection.Metadata.MetadataReader.GetLocalScopes*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetLocalScopes_System_Reflection_Metadata_MethodDefinitionHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetLocalScopes(System.Reflection.Metadata.MethodDefinitionHandle)">GetLocalScopes(MethodDefinitionHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LocalScopeHandleCollection GetLocalScopes(MethodDefinitionHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MethodDefinitionHandle.html">MethodDefinitionHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.LocalScopeHandleCollection.html">LocalScopeHandleCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetLocalVariable_" data-uid="System.Reflection.Metadata.MetadataReader.GetLocalVariable*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetLocalVariable_System_Reflection_Metadata_LocalVariableHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetLocalVariable(System.Reflection.Metadata.LocalVariableHandle)">GetLocalVariable(LocalVariableHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LocalVariable GetLocalVariable(LocalVariableHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.LocalVariableHandle.html">LocalVariableHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.LocalVariable.html">LocalVariable</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetManifestResource_" data-uid="System.Reflection.Metadata.MetadataReader.GetManifestResource*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetManifestResource_System_Reflection_Metadata_ManifestResourceHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetManifestResource(System.Reflection.Metadata.ManifestResourceHandle)">GetManifestResource(ManifestResourceHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ManifestResource GetManifestResource(ManifestResourceHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.ManifestResourceHandle.html">ManifestResourceHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.ManifestResource.html">ManifestResource</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetMemberReference_" data-uid="System.Reflection.Metadata.MetadataReader.GetMemberReference*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetMemberReference_System_Reflection_Metadata_MemberReferenceHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetMemberReference(System.Reflection.Metadata.MemberReferenceHandle)">GetMemberReference(MemberReferenceHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MemberReference GetMemberReference(MemberReferenceHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MemberReferenceHandle.html">MemberReferenceHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MemberReference.html">MemberReference</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetMethodDebugInformation_" data-uid="System.Reflection.Metadata.MetadataReader.GetMethodDebugInformation*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetMethodDebugInformation_System_Reflection_Metadata_MethodDebugInformationHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetMethodDebugInformation(System.Reflection.Metadata.MethodDebugInformationHandle)">GetMethodDebugInformation(MethodDebugInformationHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MethodDebugInformation GetMethodDebugInformation(MethodDebugInformationHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MethodDebugInformationHandle.html">MethodDebugInformationHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MethodDebugInformation.html">MethodDebugInformation</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetMethodDebugInformation_" data-uid="System.Reflection.Metadata.MetadataReader.GetMethodDebugInformation*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetMethodDebugInformation_System_Reflection_Metadata_MethodDefinitionHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetMethodDebugInformation(System.Reflection.Metadata.MethodDefinitionHandle)">GetMethodDebugInformation(MethodDefinitionHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MethodDebugInformation GetMethodDebugInformation(MethodDefinitionHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MethodDefinitionHandle.html">MethodDefinitionHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MethodDebugInformation.html">MethodDebugInformation</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetMethodDefinition_" data-uid="System.Reflection.Metadata.MetadataReader.GetMethodDefinition*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetMethodDefinition_System_Reflection_Metadata_MethodDefinitionHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetMethodDefinition(System.Reflection.Metadata.MethodDefinitionHandle)">GetMethodDefinition(MethodDefinitionHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MethodDefinition GetMethodDefinition(MethodDefinitionHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MethodDefinitionHandle.html">MethodDefinitionHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MethodDefinition.html">MethodDefinition</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetMethodImplementation_" data-uid="System.Reflection.Metadata.MetadataReader.GetMethodImplementation*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetMethodImplementation_System_Reflection_Metadata_MethodImplementationHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetMethodImplementation(System.Reflection.Metadata.MethodImplementationHandle)">GetMethodImplementation(MethodImplementationHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MethodImplementation GetMethodImplementation(MethodImplementationHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MethodImplementationHandle.html">MethodImplementationHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MethodImplementation.html">MethodImplementation</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetMethodSpecification_" data-uid="System.Reflection.Metadata.MetadataReader.GetMethodSpecification*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetMethodSpecification_System_Reflection_Metadata_MethodSpecificationHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetMethodSpecification(System.Reflection.Metadata.MethodSpecificationHandle)">GetMethodSpecification(MethodSpecificationHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MethodSpecification GetMethodSpecification(MethodSpecificationHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MethodSpecificationHandle.html">MethodSpecificationHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.MethodSpecification.html">MethodSpecification</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetModuleDefinition_" data-uid="System.Reflection.Metadata.MetadataReader.GetModuleDefinition*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetModuleDefinition" data-uid="System.Reflection.Metadata.MetadataReader.GetModuleDefinition">GetModuleDefinition()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ModuleDefinition GetModuleDefinition()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.ModuleDefinition.html">ModuleDefinition</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetModuleReference_" data-uid="System.Reflection.Metadata.MetadataReader.GetModuleReference*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetModuleReference_System_Reflection_Metadata_ModuleReferenceHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetModuleReference(System.Reflection.Metadata.ModuleReferenceHandle)">GetModuleReference(ModuleReferenceHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ModuleReference GetModuleReference(ModuleReferenceHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.ModuleReferenceHandle.html">ModuleReferenceHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.ModuleReference.html">ModuleReference</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetNamespaceDefinition_" data-uid="System.Reflection.Metadata.MetadataReader.GetNamespaceDefinition*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetNamespaceDefinition_System_Reflection_Metadata_NamespaceDefinitionHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetNamespaceDefinition(System.Reflection.Metadata.NamespaceDefinitionHandle)">GetNamespaceDefinition(NamespaceDefinitionHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NamespaceDefinition GetNamespaceDefinition(NamespaceDefinitionHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.NamespaceDefinitionHandle.html">NamespaceDefinitionHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.NamespaceDefinition.html">NamespaceDefinition</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetNamespaceDefinitionRoot_" data-uid="System.Reflection.Metadata.MetadataReader.GetNamespaceDefinitionRoot*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetNamespaceDefinitionRoot" data-uid="System.Reflection.Metadata.MetadataReader.GetNamespaceDefinitionRoot">GetNamespaceDefinitionRoot()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NamespaceDefinition GetNamespaceDefinitionRoot()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.NamespaceDefinition.html">NamespaceDefinition</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetParameter_" data-uid="System.Reflection.Metadata.MetadataReader.GetParameter*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetParameter_System_Reflection_Metadata_ParameterHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetParameter(System.Reflection.Metadata.ParameterHandle)">GetParameter(ParameterHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Parameter GetParameter(ParameterHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.ParameterHandle.html">ParameterHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.Parameter.html">Parameter</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetPropertyDefinition_" data-uid="System.Reflection.Metadata.MetadataReader.GetPropertyDefinition*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetPropertyDefinition_System_Reflection_Metadata_PropertyDefinitionHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetPropertyDefinition(System.Reflection.Metadata.PropertyDefinitionHandle)">GetPropertyDefinition(PropertyDefinitionHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PropertyDefinition GetPropertyDefinition(PropertyDefinitionHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.PropertyDefinitionHandle.html">PropertyDefinitionHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.PropertyDefinition.html">PropertyDefinition</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetStandaloneSignature_" data-uid="System.Reflection.Metadata.MetadataReader.GetStandaloneSignature*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetStandaloneSignature_System_Reflection_Metadata_StandaloneSignatureHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetStandaloneSignature(System.Reflection.Metadata.StandaloneSignatureHandle)">GetStandaloneSignature(StandaloneSignatureHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StandaloneSignature GetStandaloneSignature(StandaloneSignatureHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.StandaloneSignatureHandle.html">StandaloneSignatureHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.StandaloneSignature.html">StandaloneSignature</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetString_" data-uid="System.Reflection.Metadata.MetadataReader.GetString*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetString_System_Reflection_Metadata_DocumentNameBlobHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetString(System.Reflection.Metadata.DocumentNameBlobHandle)">GetString(DocumentNameBlobHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GetString(DocumentNameBlobHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.DocumentNameBlobHandle.html">DocumentNameBlobHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetString_" data-uid="System.Reflection.Metadata.MetadataReader.GetString*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetString_System_Reflection_Metadata_NamespaceDefinitionHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetString(System.Reflection.Metadata.NamespaceDefinitionHandle)">GetString(NamespaceDefinitionHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GetString(NamespaceDefinitionHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.NamespaceDefinitionHandle.html">NamespaceDefinitionHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetString_" data-uid="System.Reflection.Metadata.MetadataReader.GetString*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetString_System_Reflection_Metadata_StringHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetString(System.Reflection.Metadata.StringHandle)">GetString(StringHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GetString(StringHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.StringHandle.html">StringHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetTypeDefinition_" data-uid="System.Reflection.Metadata.MetadataReader.GetTypeDefinition*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetTypeDefinition_System_Reflection_Metadata_TypeDefinitionHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetTypeDefinition(System.Reflection.Metadata.TypeDefinitionHandle)">GetTypeDefinition(TypeDefinitionHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TypeDefinition GetTypeDefinition(TypeDefinitionHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.TypeDefinitionHandle.html">TypeDefinitionHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.TypeDefinition.html">TypeDefinition</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetTypeReference_" data-uid="System.Reflection.Metadata.MetadataReader.GetTypeReference*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetTypeReference_System_Reflection_Metadata_TypeReferenceHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetTypeReference(System.Reflection.Metadata.TypeReferenceHandle)">GetTypeReference(TypeReferenceHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TypeReference GetTypeReference(TypeReferenceHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.TypeReferenceHandle.html">TypeReferenceHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.TypeReference.html">TypeReference</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetTypeSpecification_" data-uid="System.Reflection.Metadata.MetadataReader.GetTypeSpecification*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetTypeSpecification_System_Reflection_Metadata_TypeSpecificationHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetTypeSpecification(System.Reflection.Metadata.TypeSpecificationHandle)">GetTypeSpecification(TypeSpecificationHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TypeSpecification GetTypeSpecification(TypeSpecificationHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.TypeSpecificationHandle.html">TypeSpecificationHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.TypeSpecification.html">TypeSpecification</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="System_Reflection_Metadata_MetadataReader_GetUserString_" data-uid="System.Reflection.Metadata.MetadataReader.GetUserString*"></a>
+  <h4 id="System_Reflection_Metadata_MetadataReader_GetUserString_System_Reflection_Metadata_UserStringHandle_" data-uid="System.Reflection.Metadata.MetadataReader.GetUserString(System.Reflection.Metadata.UserStringHandle)">GetUserString(UserStringHandle)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GetUserString(UserStringHandle handle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="System.Reflection.Metadata.UserStringHandle.html">UserStringHandle</a></td>
+        <td><span class="parametername">handle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="extensionmethods">Extension Methods</h3>
+  <div>
+      <a class="xref" href="System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.html#System_Reflection_Metadata_Ecma335_MetadataReaderExtensions_GetEditAndContinueLogEntries_System_Reflection_Metadata_MetadataReader_">MetadataReaderExtensions.GetEditAndContinueLogEntries(MetadataReader)</a>
+  </div>
+  <div>
+      <a class="xref" href="System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.html#System_Reflection_Metadata_Ecma335_MetadataReaderExtensions_GetEditAndContinueMapEntries_System_Reflection_Metadata_MetadataReader_">MetadataReaderExtensions.GetEditAndContinueMapEntries(MetadataReader)</a>
+  </div>
+  <div>
+      <a class="xref" href="System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.html#System_Reflection_Metadata_Ecma335_MetadataReaderExtensions_GetHeapMetadataOffset_System_Reflection_Metadata_MetadataReader_System_Reflection_Metadata_Ecma335_HeapIndex_">MetadataReaderExtensions.GetHeapMetadataOffset(MetadataReader, HeapIndex)</a>
+  </div>
+  <div>
+      <a class="xref" href="System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.html#System_Reflection_Metadata_Ecma335_MetadataReaderExtensions_GetHeapSize_System_Reflection_Metadata_MetadataReader_System_Reflection_Metadata_Ecma335_HeapIndex_">MetadataReaderExtensions.GetHeapSize(MetadataReader, HeapIndex)</a>
+  </div>
+  <div>
+      <a class="xref" href="System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.html#System_Reflection_Metadata_Ecma335_MetadataReaderExtensions_GetNextHandle_System_Reflection_Metadata_MetadataReader_System_Reflection_Metadata_BlobHandle_">MetadataReaderExtensions.GetNextHandle(MetadataReader, BlobHandle)</a>
+  </div>
+  <div>
+      <a class="xref" href="System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.html#System_Reflection_Metadata_Ecma335_MetadataReaderExtensions_GetNextHandle_System_Reflection_Metadata_MetadataReader_System_Reflection_Metadata_StringHandle_">MetadataReaderExtensions.GetNextHandle(MetadataReader, StringHandle)</a>
+  </div>
+  <div>
+      <a class="xref" href="System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.html#System_Reflection_Metadata_Ecma335_MetadataReaderExtensions_GetNextHandle_System_Reflection_Metadata_MetadataReader_System_Reflection_Metadata_UserStringHandle_">MetadataReaderExtensions.GetNextHandle(MetadataReader, UserStringHandle)</a>
+  </div>
+  <div>
+      <a class="xref" href="System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.html#System_Reflection_Metadata_Ecma335_MetadataReaderExtensions_GetTableMetadataOffset_System_Reflection_Metadata_MetadataReader_System_Reflection_Metadata_Ecma335_TableIndex_">MetadataReaderExtensions.GetTableMetadataOffset(MetadataReader, TableIndex)</a>
+  </div>
+  <div>
+      <a class="xref" href="System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.html#System_Reflection_Metadata_Ecma335_MetadataReaderExtensions_GetTableRowCount_System_Reflection_Metadata_MetadataReader_System_Reflection_Metadata_Ecma335_TableIndex_">MetadataReaderExtensions.GetTableRowCount(MetadataReader, TableIndex)</a>
+  </div>
+  <div>
+      <a class="xref" href="System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.html#System_Reflection_Metadata_Ecma335_MetadataReaderExtensions_GetTableRowSize_System_Reflection_Metadata_MetadataReader_System_Reflection_Metadata_Ecma335_TableIndex_">MetadataReaderExtensions.GetTableRowSize(MetadataReader, TableIndex)</a>
+  </div>
+  <div>
+      <a class="xref" href="System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.html#System_Reflection_Metadata_Ecma335_MetadataReaderExtensions_GetTypesWithEvents_System_Reflection_Metadata_MetadataReader_">MetadataReaderExtensions.GetTypesWithEvents(MetadataReader)</a>
+  </div>
+  <div>
+      <a class="xref" href="System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.html#System_Reflection_Metadata_Ecma335_MetadataReaderExtensions_GetTypesWithProperties_System_Reflection_Metadata_MetadataReader_">MetadataReaderExtensions.GetTypesWithProperties(MetadataReader)</a>
+  </div>
+  <div>
+      <a class="xref" href="System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.html#System_Reflection_Metadata_Ecma335_MetadataReaderExtensions_ResolveSignatureTypeKind_System_Reflection_Metadata_MetadataReader_System_Reflection_Metadata_EntityHandle_System_Byte_">MetadataReaderExtensions.ResolveSignatureTypeKind(MetadataReader, EntityHandle, byte)</a>
+  </div>
+  <div>
+      <a class="xref" href="System.Reflection.Metadata.Ecma335.MetadataTokens.html#System_Reflection_Metadata_Ecma335_MetadataTokens_GetHeapOffset_System_Reflection_Metadata_MetadataReader_System_Reflection_Metadata_Handle_">MetadataTokens.GetHeapOffset(MetadataReader, Handle)</a>
+  </div>
+  <div>
+      <a class="xref" href="System.Reflection.Metadata.Ecma335.MetadataTokens.html#System_Reflection_Metadata_Ecma335_MetadataTokens_GetRowNumber_System_Reflection_Metadata_MetadataReader_System_Reflection_Metadata_EntityHandle_">MetadataTokens.GetRowNumber(MetadataReader, EntityHandle)</a>
+  </div>
+  <div>
+      <a class="xref" href="System.Reflection.Metadata.Ecma335.MetadataTokens.html#System_Reflection_Metadata_Ecma335_MetadataTokens_GetToken_System_Reflection_Metadata_MetadataReader_System_Reflection_Metadata_EntityHandle_">MetadataTokens.GetToken(MetadataReader, EntityHandle)</a>
+  </div>
+  <div>
+      <a class="xref" href="System.Reflection.Metadata.Ecma335.MetadataTokens.html#System_Reflection_Metadata_Ecma335_MetadataTokens_GetToken_System_Reflection_Metadata_MetadataReader_System_Reflection_Metadata_Handle_">MetadataTokens.GetToken(MetadataReader, Handle)</a>
+  </div>
+
+</article>
+          </div>
+
+          <div class="col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Generated by <strong>DocFX</strong></span> | Copyright (c) 2018-<span id="currentYear"></span> The NUnit Project - Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a>
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

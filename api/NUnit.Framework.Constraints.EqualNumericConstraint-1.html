@@ -137,16 +137,10 @@ value. NUnit has special semantics for some object types.</p>
       <a class="xref" href="NUnit.Framework.Constraints.EqualNumericWithoutUsingConstraint-1.html#NUnit_Framework_Constraints_EqualNumericWithoutUsingConstraint_1_Description">EqualNumericWithoutUsingConstraint&lt;T&gt;.Description</a>
     </div>
     <div>
-      <a class="xref" href="NUnit.Framework.Constraints.Constraint.html#NUnit_Framework_Constraints_Constraint_ApplyTo__1_NUnit_Framework_Constraints_ActualValueDelegate___0__">Constraint.ApplyTo&lt;TActual&gt;(ActualValueDelegate&lt;TActual&gt;)</a>
-    </div>
-    <div>
       <a class="xref" href="NUnit.Framework.Constraints.Constraint.html#NUnit_Framework_Constraints_Constraint_ApplyTo__1_System_Func___0__">Constraint.ApplyTo&lt;TActual&gt;(Func&lt;TActual&gt;)</a>
     </div>
     <div>
       <a class="xref" href="NUnit.Framework.Constraints.Constraint.html#NUnit_Framework_Constraints_Constraint_ApplyToAsync__1_System_Func_System_Threading_Tasks_Task___0___">Constraint.ApplyToAsync&lt;TActual&gt;(Func&lt;Task&lt;TActual&gt;&gt;)</a>
-    </div>
-    <div>
-      <a class="xref" href="NUnit.Framework.Constraints.Constraint.html#NUnit_Framework_Constraints_Constraint_GetTestObject__1_NUnit_Framework_Constraints_ActualValueDelegate___0__">Constraint.GetTestObject&lt;TActual&gt;(ActualValueDelegate&lt;TActual&gt;)</a>
     </div>
     <div>
       <a class="xref" href="NUnit.Framework.Constraints.Constraint.html#NUnit_Framework_Constraints_Constraint_GetTestObject__1_System_Func___0__">Constraint.GetTestObject&lt;TActual&gt;(Func&lt;TActual&gt;)</a>
@@ -204,7 +198,7 @@ value. NUnit has special semantics for some object types.</p>
   <h6><strong>Assembly</strong>: nunit.framework.dll</h6>
   <h5 id="NUnit_Framework_Constraints_EqualNumericConstraint_1_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class EqualNumericConstraint&lt;T&gt; : EqualNumericWithoutUsingConstraint&lt;T&gt;, IConstraint, IResolveConstraint, IEqualWithUsingConstraint&lt;T&gt; where T : unmanaged, IConvertible</code></pre>
+    <pre><code class="lang-csharp hljs">public class EqualNumericConstraint&lt;T&gt; : EqualNumericWithoutUsingConstraint&lt;T&gt;, IConstraint, IResolveConstraint, IEqualWithUsingConstraint&lt;T&gt; where T : struct, IConvertible</code></pre>
   </div>
   <h5 class="typeParameters">Type Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -281,16 +275,16 @@ value. NUnit has special semantics for some object types.</p>
       <a class="xref" href="NUnit.Framework.IEqualWithUsingConstraintExtensions.html#NUnit_Framework_IEqualWithUsingConstraintExtensions_Using__1_NUnit_Framework_IEqualWithUsingConstraint___0__System_Collections_IEqualityComparer_">IEqualWithUsingConstraintExtensions.Using&lt;TExpected&gt;(IEqualWithUsingConstraint&lt;TExpected&gt;, IEqualityComparer)</a>
   </div>
   <div>
-      <a class="xref" href="NUnit.Framework.IEqualWithUsingConstraintExtensions.html#NUnit_Framework_IEqualWithUsingConstraintExtensions_Using__1_NUnit_Framework_IEqualWithUsingConstraint___0__System_Comparison___0__">IEqualWithUsingConstraintExtensions.Using&lt;TExpected&gt;(IEqualWithUsingConstraint&lt;TExpected&gt;, Comparison&lt;TExpected&gt;)</a>
+      <a class="xref" href="NUnit.Framework.IEqualWithUsingConstraintExtensions.html#NUnit_Framework_IEqualWithUsingConstraintExtensions_Using__1_NUnit_Framework_IEqualWithUsingConstraint___0__System_Comparison___0__">IEqualWithUsingConstraintExtensions.Using&lt;TExpected&gt;(IEqualWithUsingConstraint&lt;TExpected&gt;, Comparison&lt;TExpected?&gt;)</a>
   </div>
   <div>
-      <a class="xref" href="NUnit.Framework.IEqualWithUsingConstraintExtensions.html#NUnit_Framework_IEqualWithUsingConstraintExtensions_Using__1_NUnit_Framework_IEqualWithUsingConstraint___0__System_Func___0___0_System_Boolean__">IEqualWithUsingConstraintExtensions.Using&lt;TExpected&gt;(IEqualWithUsingConstraint&lt;TExpected&gt;, Func&lt;TExpected, TExpected, bool&gt;)</a>
+      <a class="xref" href="NUnit.Framework.IEqualWithUsingConstraintExtensions.html#NUnit_Framework_IEqualWithUsingConstraintExtensions_Using__1_NUnit_Framework_IEqualWithUsingConstraint___0__System_Func___0___0_System_Boolean__">IEqualWithUsingConstraintExtensions.Using&lt;TExpected&gt;(IEqualWithUsingConstraint&lt;TExpected&gt;, Func&lt;TExpected?, TExpected?, bool&gt;)</a>
   </div>
   <div>
       <a class="xref" href="NUnit.Framework.IEqualWithUsingConstraintExtensions.html#NUnit_Framework_IEqualWithUsingConstraintExtensions_Using__2_NUnit_Framework_IEqualWithUsingConstraint___1__System_Collections_Generic_IComparer___0__">IEqualWithUsingConstraintExtensions.Using&lt;TActual, TExpected&gt;(IEqualWithUsingConstraint&lt;TExpected&gt;, IComparer&lt;TActual&gt;)</a>
   </div>
   <div>
-      <a class="xref" href="NUnit.Framework.IEqualWithUsingConstraintExtensions.html#NUnit_Framework_IEqualWithUsingConstraintExtensions_Using__2_NUnit_Framework_IEqualWithUsingConstraint___1__System_Func___0___1_System_Boolean__">IEqualWithUsingConstraintExtensions.Using&lt;TActual, TExpected&gt;(IEqualWithUsingConstraint&lt;TExpected&gt;, Func&lt;TActual, TExpected, bool&gt;)</a>
+      <a class="xref" href="NUnit.Framework.IEqualWithUsingConstraintExtensions.html#NUnit_Framework_IEqualWithUsingConstraintExtensions_Using__2_NUnit_Framework_IEqualWithUsingConstraint___1__System_Func___0___1_System_Boolean__">IEqualWithUsingConstraintExtensions.Using&lt;TActual, TExpected&gt;(IEqualWithUsingConstraint&lt;TExpected&gt;, Func&lt;TActual?, TExpected?, bool&gt;)</a>
   </div>
 
 </article>

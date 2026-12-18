@@ -127,12 +127,13 @@ constraints.</p>
       <div class="level2"><a class="xref" href="NUnit.Framework.Constraints.PropertyExistsConstraint.html">PropertyExistsConstraint</a></div>
       <div class="level2"><a class="xref" href="NUnit.Framework.Constraints.RangeConstraint.html">RangeConstraint</a></div>
       <div class="level2"><a class="xref" href="NUnit.Framework.Constraints.RegexConstraint.html">RegexConstraint</a></div>
-      <div class="level2"><a class="xref" href="NUnit.Framework.Constraints.SameAsConstraint.html">SameAsConstraint</a></div>
+      <div class="level2"><a class="xref" href="NUnit.Framework.Constraints.SameAsConstraint-1.html">SameAsConstraint&lt;T&gt;</a></div>
       <div class="level2"><a class="xref" href="NUnit.Framework.Constraints.StringConstraint.html">StringConstraint</a></div>
       <div class="level2"><a class="xref" href="NUnit.Framework.Constraints.ThrowsExceptionConstraint.html">ThrowsExceptionConstraint</a></div>
       <div class="level2"><a class="xref" href="NUnit.Framework.Constraints.ThrowsNothingConstraint.html">ThrowsNothingConstraint</a></div>
       <div class="level2"><a class="xref" href="NUnit.Framework.Constraints.TrueConstraint.html">TrueConstraint</a></div>
       <div class="level2"><a class="xref" href="NUnit.Framework.Constraints.TypeConstraint.html">TypeConstraint</a></div>
+      <div class="level2"><a class="xref" href="NUnit.Framework.Constraints.TypeConstraint-1.html">TypeConstraint&lt;TExpected&gt;</a></div>
       <div class="level2"><a class="xref" href="NUnit.Framework.Constraints.XmlSerializableConstraint.html">XmlSerializableConstraint</a></div>
   </div>
   <div class="implements">
@@ -574,74 +575,8 @@ but derived classes may override it to provide for delayed processing.</p>
     <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/Constraints/Constraint.cs">View Source</a>
   </span>
   <a id="NUnit_Framework_Constraints_Constraint_ApplyTo_" data-uid="NUnit.Framework.Constraints.Constraint.ApplyTo*"></a>
-  <h4 id="NUnit_Framework_Constraints_Constraint_ApplyTo__1_NUnit_Framework_Constraints_ActualValueDelegate___0__" data-uid="NUnit.Framework.Constraints.Constraint.ApplyTo``1(NUnit.Framework.Constraints.ActualValueDelegate{``0})">ApplyTo&lt;TActual&gt;(ActualValueDelegate&lt;TActual&gt;)</h4>
-  <div class="markdown level1 summary"><p>Applies the constraint to an ActualValueDelegate that returns
-the value to be tested. The default implementation simply evaluates
-the delegate but derived classes may override it to provide for
-delayed processing.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[Obsolete(&quot;Use Func&lt;TActual&gt; instead of ActualValueDelegate&lt;TActual&gt;&quot;)]
-public virtual ConstraintResult ApplyTo&lt;TActual&gt;(ActualValueDelegate&lt;TActual&gt; del)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="NUnit.Framework.Constraints.ActualValueDelegate-1.html">ActualValueDelegate</a>&lt;TActual&gt;</td>
-        <td><span class="parametername">del</span></td>
-        <td><p>An ActualValueDelegate</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="NUnit.Framework.Constraints.ConstraintResult.html">ConstraintResult</a></td>
-        <td><p>A ConstraintResult</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="typeParameters">Type Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="parametername">TActual</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/Constraints/Constraint.cs">View Source</a>
-  </span>
-  <a id="NUnit_Framework_Constraints_Constraint_ApplyTo_" data-uid="NUnit.Framework.Constraints.Constraint.ApplyTo*"></a>
   <h4 id="NUnit_Framework_Constraints_Constraint_ApplyTo__1_System_Func___0__" data-uid="NUnit.Framework.Constraints.Constraint.ApplyTo``1(System.Func{``0})">ApplyTo&lt;TActual&gt;(Func&lt;TActual&gt;)</h4>
-  <div class="markdown level1 summary"><p>Applies the constraint to a func that returns
+  <div class="markdown level1 summary"><p>Applies the constraint to a function that returns
 the value to be tested. The default implementation simply evaluates
 the delegate but derived classes may override it to provide for
 delayed processing.</p>
@@ -664,7 +599,7 @@ delayed processing.</p>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;TActual&gt;</td>
         <td><span class="parametername">code</span></td>
-        <td><p>A func returning the value to be tested</p>
+        <td><p>A function that returns the value to be tested</p>
 </td>
       </tr>
     </tbody>
@@ -831,71 +766,6 @@ delayed processing.</p>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/Constraints/Constraint.cs">View Source</a>
-  </span>
-  <a id="NUnit_Framework_Constraints_Constraint_GetTestObject_" data-uid="NUnit.Framework.Constraints.Constraint.GetTestObject*"></a>
-  <h4 id="NUnit_Framework_Constraints_Constraint_GetTestObject__1_NUnit_Framework_Constraints_ActualValueDelegate___0__" data-uid="NUnit.Framework.Constraints.Constraint.GetTestObject``1(NUnit.Framework.Constraints.ActualValueDelegate{``0})">GetTestObject&lt;TActual&gt;(ActualValueDelegate&lt;TActual&gt;)</h4>
-  <div class="markdown level1 summary"><p>Retrieves the value to be tested from an ActualValueDelegate.
-The default implementation simply evaluates the delegate but derived
-classes may override it to provide for delayed processing.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[Obsolete(&quot;Use Func&lt;TActual&gt; instead of ActualValueDelegate&lt;TActual&gt;&quot;)]
-protected virtual object? GetTestObject&lt;TActual&gt;(ActualValueDelegate&lt;TActual&gt; del)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="NUnit.Framework.Constraints.ActualValueDelegate-1.html">ActualValueDelegate</a>&lt;TActual&gt;</td>
-        <td><span class="parametername">del</span></td>
-        <td><p>An ActualValueDelegate</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></td>
-        <td><p>Delegate evaluation result</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="typeParameters">Type Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="parametername">TActual</span></td>
         <td></td>
       </tr>
     </tbody>
