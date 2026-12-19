@@ -8,7 +8,7 @@
 | Severity | Warning                                                                                                                                                 |
 | Enabled  | True                                                                                                                                                    |
 | Category | Assertion                                                                                                                                               |
-| Code     | [MisusedConstraintsAnalyzer](https://github.com/nunit/nunit.analyzers/blob/4.12.0/src/nunit.analyzers/MisusedConstraints/MisusedConstraintsAnalyzer.cs) |
+| Code     | [MisusedConstraintsAnalyzer](https://github.com/nunit/nunit.analyzers/blob/4.16.0/src/nunit.analyzers/MisusedConstraints/MisusedConstraintsAnalyzer.cs) |
 
 ## Description
 

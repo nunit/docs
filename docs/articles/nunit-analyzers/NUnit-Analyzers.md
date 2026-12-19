@@ -61,6 +61,7 @@ Rules which enforce structural requirements on the test code.
 | [NUnit1036](NUnit1036.md) | The value for 'from' must be less than 'to' when 'step' is positive                                                           | :white_check_mark: |    :exclamation:     |        :x:         |
 | [NUnit1037](NUnit1037.md) | The value for 'from' must be greater than 'to' when 'step' is negative                                                        | :white_check_mark: |    :exclamation:     |        :x:         |
 | [NUnit1038](NUnit1038.md) | The type of the attribute values doesn't match the parameter type                                                             | :white_check_mark: |    :exclamation:     |        :x:         |
+| [NUnit1039](NUnit1039.md) | OneTimeSetUp and OneTimeTearDown methods must be static with InstancePerTestCase                                              | :white_check_mark: |    :exclamation:     |        :x:         |
 
 ## Assertion Rules (NUnit2001 - )
 
@@ -126,6 +127,7 @@ Rules which improve assertions in the test code.
 | [NUnit2056](NUnit2056.md) | Consider using Assert.EnterMultipleScope statement instead of Assert.Multiple/Assert.MultipleAsync                                 | :white_check_mark: | :information_source: | :white_check_mark: |
 | [NUnit2057](NUnit2057.md) | Remove unnecessary lambda expression                                                                                               | :white_check_mark: | :information_source: | :white_check_mark: |
 | [NUnit2058](NUnit2058.md) | The constraint is misused                                                                                                          | :white_check_mark: |      :warning:       | :white_check_mark: |
+| [NUnit2059](NUnit2059.md) | Task result of method should be used                                                                                               | :white_check_mark: |    :exclamation:     | :white_check_mark: |
 
 ## Suppressor Rules (NUnit3001 - )
 
@@ -136,7 +138,7 @@ builds (version 3.0.0 and above) which require Visual Studio 2019 (version 16.3)
 | :------------------------ | :---------------------------------------------------------------------------------------------- | :----------------: | :------------------: | :----: |
 | [NUnit3001](NUnit3001.md) | Expression was checked in an ClassicAssert.NotNull, ClassicAssert.IsNotNull or Assert.That call | :white_check_mark: | :information_source: |  :x:   |
 | [NUnit3002](NUnit3002.md) | Field/Property is initialized in SetUp or OneTimeSetUp method                                   | :white_check_mark: | :information_source: |  :x:   |
-| [NUnit3003](NUnit3003.md) | Class is an NUnit TestFixture and is instantiated using reflection                              | :white_check_mark: | :information_source: |  :x:   |
+| [NUnit3003](NUnit3003.md) | Class is an NUnit TestFixture or TestData source and is instantiated using reflection           | :white_check_mark: | :information_source: |  :x:   |
 | [NUnit3004](NUnit3004.md) | Field should be Disposed in TearDown or OneTimeTearDown method                                  | :white_check_mark: | :information_source: |  :x:   |
 
 ## Style Rules (NUnit4001 - )
