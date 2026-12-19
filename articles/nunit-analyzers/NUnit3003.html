@@ -86,7 +86,7 @@
             <article class="content wrap" id="_content" data-uid="">
 <h1 id="nunit3003">NUnit3003</h1>
 
-<h2 id="class-is-an-nunit-testfixture-and-is-instantiated-using-reflection">Class is an NUnit TestFixture and is instantiated using reflection</h2>
+<h2 id="class-is-an-nunit-testfixture-or-testdata-source-and-is-instantiated-using-reflection">Class is an NUnit TestFixture or TestData source and is instantiated using reflection</h2>
 <table>
 <thead>
 <tr>
@@ -113,24 +113,88 @@
 </tr>
 <tr>
 <td style="text-align: left;">Code</td>
-<td style="text-align: left;"><a href="https://github.com/nunit/nunit.analyzers/blob/4.12.0/src/nunit.analyzers/DiagnosticSuppressors/AvoidUninstantiatedInternalClassSuppressor.cs">AvoidUninstantiatedInternalClassSuppressor</a></td>
+<td style="text-align: left;"><a href="https://github.com/nunit/nunit.analyzers/blob/4.16.0/src/nunit.analyzers/DiagnosticSuppressors/AvoidUninstantiatedInternalClassSuppressor.cs">AvoidUninstantiatedInternalClassSuppressor</a></td>
 </tr>
 </tbody>
 </table>
 <h2 id="description">Description</h2>
-<p>Class is a NUnit TestFixture and called by reflection</p>
+<p>Class is an NUnit TestFixture or TestData source and is instantiated using reflection</p>
 <h2 id="motivation">Motivation</h2>
 <p>The default roslyn analyzer has rule
 <a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca1812">CA1812</a>
 which warns about internal classes not being used.
 That analyzer doesn't know about NUnit test classes.
-This suppressor catches the error, verifies the class is an NUnit TestFixture and if so suppresses the error.</p>
+This suppressor catches the error,
+verifies the class is an NUnit TestFixture or TestData source and if so suppresses the error.</p>
+<p>NUnit test fixtures can be marked internal but this will cause the CA1812 warning to be raised.
+This suppressor will suppress the warning for internal test fixtures.</p>
+<pre><code class="lang-csharp">[TestFixture]
+internal class MyTestFixture
+{
+    [Test]
+    public void TestMethod()
+    {
+        Assert.Pass();
+    }
+}
+</code></pre>
+<p>Test data source classes can be marked internal but this will cause the CA1812 warning to be raised.
+This suppressor will suppress the warning for internal test data sources that are actually used by test fixtures.</p>
+<p>Given the following test data source class:</p>
+<pre><code class="lang-csharp">using System.Collections;
+
+internal sealed class TestData : IEnumerable
+{
+    public IEnumerator GetEnumerator()
+    {
+        yield return &quot;Hello&quot;;
+        yield return &quot;World&quot;;
+    }
+}
+</code></pre>
+<p>Where this class is used to supply arguments to a test method like this:</p>
+<pre><code class="lang-csharp">[TestFixture]
+internal sealed class TestFixture
+{
+    [TestCaseSource(typeof(TestData))]
+    public void ParameterizedTestMethod(string value)
+    {
+        Assert.That(value, Is.Not.Null);
+        Assert.That(value, Has.Length.EqualTo(5));
+    }
+}
+</code></pre>
+<p>or where it is used to supply arguments to a parameterized test fixture like this:</p>
+<pre><code class="lang-csharp">[TestFixtureSource(typeof(TestData))]
+public sealed class ParameterizedTestFixture(string value)
+{
+    [Test]
+    public void MustBeNotNull()
+    {
+        Assert.That(value, Is.Not.Null);
+    }
+
+    [Test]
+    public void MustBeFiveCharactersLong()
+    {
+        Assert.That(value, Has.Length.EqualTo(5));
+    }
+}
+</code></pre>
+<p>As this requires scanning all sources to check for usages of the class, this is an expensive operation.
+By default it is disabled, but can be enabled with the following configuration in a .editorconfig file:</p>
+<pre><code class="lang-ini">dotnet_diagnostic.NUnit3003.search_all_code_for_use_as_data_source = true
+</code></pre>
+<p>Note that the use of an IEnumerable as a test data source is not the only way to supply arguments
+to a parameterized test or test fixture.
+This can also be done using a static method,
+static property or static field, which would then not trigger CA1812 in the first place.</p>
 <!-- start generated config severity -->
 <h2 id="configure-severity">Configure severity</h2>
 <p>The rule has no severity, but can be disabled.</p>
 <h3 id="via-ruleset-file">Via ruleset file</h3>
 <p>To disable the rule for a project, you need to add a
-<a href="https://github.com/nunit/nunit.analyzers/blob/4.12.0/src/nunit.analyzers/DiagnosticSuppressors/NUnit.Analyzers.Suppressions.ruleset">ruleset file</a></p>
+<a href="https://github.com/nunit/nunit.analyzers/blob/4.16.0/src/nunit.analyzers/DiagnosticSuppressors/NUnit.Analyzers.Suppressions.ruleset">ruleset file</a></p>
 <pre><code class="lang-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
 &lt;RuleSet Name=&quot;NUnit.Analyzer Suppressions&quot; Description=&quot;DiagnosticSuppression Rules&quot; ToolsVersion=&quot;12.0&quot;&gt;
   &lt;Rules AnalyzerId=&quot;DiagnosticSuppressors&quot; RuleNamespace=&quot;NUnit.NUnitAnalyzers&quot;&gt;
@@ -149,7 +213,7 @@ This suppressor catches the error, verifies the class is an NUnit TestFixture an
 <p>For more info about rulesets see <a href="https://learn.microsoft.com/en-us/visualstudio/code-quality/using-rule-sets-to-group-code-analysis-rules?view=vs-2022">MSDN</a>.</p>
 <h3 id="via-editorconfig-file">Via .editorconfig file</h3>
 <p>This is currently not working. Waiting for <a href="https://github.com/dotnet/roslyn/issues/49727">Roslyn</a></p>
-<pre><code class="lang-ini"># NUnit3003: Class is an NUnit TestFixture and is instantiated using reflection
+<pre><code class="lang-ini"># NUnit3003: Class is an NUnit TestFixture or TestData source and is instantiated using reflection
 dotnet_diagnostic.NUnit3003.severity = none
 </code></pre>
 <!-- end generated config severity -->

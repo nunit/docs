@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PCB5BYBNM2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-PCB5BYBNM2');
+    </script>
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>NUnit2059 | NUnit Docs </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="NUnit2059 | NUnit Docs ">
+    
+    
+      <link rel="shortcut icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../../styles/docfx.css">
+      <link rel="stylesheet" href="../../styles/main.css">
+      <meta property="docfx:navrel" content="../../toc.html">
+      <meta property="docfx:tocrel" content="../toc.html">
+    
+    <meta property="docfx:rel" content="../../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../../index.html">
+                <img id="logo" class="svg" src="../../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="nunit2059">NUnit2059</h1>
+
+<h2 id="task-result-of-method-should-be-used">Task result of method should be used</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Id</td>
+<td style="text-align: left;">NUnit2059</td>
+</tr>
+<tr>
+<td style="text-align: left;">Severity</td>
+<td style="text-align: left;">Error</td>
+</tr>
+<tr>
+<td style="text-align: left;">Enabled</td>
+<td style="text-align: left;">True</td>
+</tr>
+<tr>
+<td style="text-align: left;">Category</td>
+<td style="text-align: left;">Assertion</td>
+</tr>
+<tr>
+<td style="text-align: left;">Code</td>
+<td style="text-align: left;"><a href="https://github.com/nunit/nunit.analyzers/blob/4.16.0/src/nunit.analyzers/TaskReturnShouldBeUsed/TaskReturnShouldBeUsedAnalyzer.cs">TaskReturnShouldBeUsedAnalyzer</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="description">Description</h2>
+<p>Methods that return a Task should have their results observed to ensure proper handling of completion and errors.</p>
+<h2 id="motivation">Motivation</h2>
+<p>In NUnit V5, the return type of <code>Assert.CatchAsync</code> and <code>Assert.ThrowsAsync</code> will change from
+<code>Exception?</code> to <code>Task&lt;Exception?&gt;</code>, and in a similar manner <code>Assert.DoesNotThrowAsync</code> will
+change from <code>void</code> to <code>Task</code>.</p>
+<p>This allows for better handling of asynchronous assertions,
+including proper propagation of exceptions and improved test readability.
+By returning a Task, these methods can be awaited,
+ensuring that any exceptions thrown during the assertion
+are correctly captured and reported by the testing framework.
+This change enhances the robustness and reliability of asynchronous tests in NUnit.</p>
+<p>Existing code that calls these methods without awaiting the result will not observe the returned Task,
+which can lead to compile time errors or unhandled exceptions and incorrect test outcomes.</p>
+<h2 id="how-to-fix-violations">How to fix violations</h2>
+<p>Any existing code needs to add an <code>await</code> to observe the returned Task and
+change the return type of the test method to <code>async Task</code> if necessary.</p>
+<p>Before:</p>
+<pre><code class="lang-csharp">[Test]
+public void TestMethod()
+{
+    Exception? ex = Assert.ThrowsAsync&lt;Exception&gt;(() =&gt; Task.FromResult(0));
+    Assert.That(ex.Message, Is.EqualTo(&quot;Expected exception message&quot;));
+}
+</code></pre>
+<p>After:</p>
+<pre><code class="lang-csharp">[Test]
+public async Task TestMethod()
+{
+    Exception? ex = await Assert.ThrowsAsync&lt;Exception&gt;(() =&gt; Task.FromResult(0));
+    Assert.That(ex.Message, Is.EqualTo(&quot;Expected exception message&quot;));
+}
+</code></pre>
+<p>The rule has an associated codefix that will make any possible changes,
+including changing the return type from <code>void</code> to <code>async Task</code> if possible,
+and adding the <code>await</code> keyword.</p>
+<p>If the method is an override, the codefix can not change the return type
+to <code>async Task</code> but it will add <code>.Result</code>.
+Even if the method returns <code>Task</code> but is not <code>async</code>,
+the codefix will add <code>.Result</code> instead of <code>await</code>
+as the method likely uses <code>return Task.FromXXX</code> or
+returns a Task return from another method.</p>
+<p>Before:</p>
+<pre><code class="lang-csharp">[Test]
+public override void TestMethod()
+{
+    Exception? ex = Assert.ThrowsAsync&lt;Exception&gt;(() =&gt; Task.FromResult(0));
+}
+</code></pre>
+<p>After:</p>
+<pre><code class="lang-csharp">[Test]
+public override void TestMethod()
+{
+    Exception? ex = Assert.ThrowsAsync&lt;Exception&gt;(() =&gt; Task.FromResult(0)).Result;
+}
+</code></pre>
+<p>If the variable is declared as <code>var</code>, the codefix can be configured
+to add <code>await</code> or ignore the violation and leave it up to the user.</p>
+<pre><code class="lang-csharp">[Test]
+public void TestMethod()
+{
+    var result = Assert.ThrowsAsync&lt;Exception&gt;(() =&gt; Task.FromResult(0));
+    Assert.That(result.Message, Is.EqualTo(&quot;Expected exception message&quot;));
+}
+</code></pre>
+<p>By default if the variable contains <code>&quot;ex&quot;</code>, but not <code>&quot;task&quot;</code>,
+the codefix will add <code>await</code> otherwise it will ignore the violation.
+This can be configured in the .editorconfig file with the following two options.
+Note that this only does a simple case-insensitive string match.</p>
+<pre><code class="lang-ini">dotnet_diagnostic.NUnit2059.raise_for_var_declaration_containing: ex
+dotnet_diagnostic.NUnit2059.do_not_raise_for_var_declaration_containing: task
+</code></pre>
+<p>If you want it to be more strict and always add <code>await</code> for <code>var</code> declarations,
+one can set the first option to an empty string.</p>
+<pre><code class="lang-ini">dotnet_diagnostic.NUnit2059.raise_for_var_declaration_containing:
+</code></pre>
+<!-- start generated config severity -->
+<h2 id="configure-severity">Configure severity</h2>
+<h3 id="via-ruleset-file">Via ruleset file</h3>
+<p>Configure the severity per project, for more info see
+<a href="https://learn.microsoft.com/en-us/visualstudio/code-quality/using-rule-sets-to-group-code-analysis-rules?view=vs-2022">MSDN</a>.</p>
+<h3 id="via-editorconfig-file">Via .editorconfig file</h3>
+<pre><code class="lang-ini"># NUnit2059: Task result of method should be used
+dotnet_diagnostic.NUnit2059.severity = chosenSeverity
+</code></pre>
+<p>where <code>chosenSeverity</code> can be one of <code>none</code>, <code>silent</code>, <code>suggestion</code>, <code>warning</code>, or <code>error</code>.</p>
+<h3 id="via-pragma-directive">Via #pragma directive</h3>
+<pre><code class="lang-csharp">#pragma warning disable NUnit2059 // Task result of method should be used
+Code violating the rule here
+#pragma warning restore NUnit2059 // Task result of method should be used
+</code></pre>
+<p>Or put this at the top of the file to disable all instances.</p>
+<pre><code class="lang-csharp">#pragma warning disable NUnit2059 // Task result of method should be used
+</code></pre>
+<h3 id="via-attribute-suppressmessage">Via attribute <code>[SuppressMessage]</code></h3>
+<pre><code class="lang-csharp">[System.Diagnostics.CodeAnalysis.SuppressMessage(&quot;Assertion&quot;,
+    &quot;NUnit2059:Task result of method should be used&quot;,
+    Justification = &quot;Reason...&quot;)]
+</code></pre>
+<!-- end generated config severity -->
+
+</article>
+          </div>
+
+          <div class="col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/nunit/docs/blob/master/docs/articles/nunit-analyzers/NUnit2059.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Generated by <strong>DocFX</strong></span> | Copyright (c) 2018-<span id="currentYear"></span> The NUnit Project - Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a>
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../styles/main.js"></script>
+  </body>
+</html>
