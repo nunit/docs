@@ -8,7 +8,7 @@
 | Severity | Error                                                                                                                                                                           |
 | Enabled  | True                                                                                                                                                                            |
 | Category | Assertion                                                                                                                                                                       |
-| Code     | [SomeItemsIncompatibleTypesAnalyzer](https://github.com/nunit/nunit.analyzers/blob/4.12.0/src/nunit.analyzers/SomeItemsIncompatibleTypes/SomeItemsIncompatibleTypesAnalyzer.cs) |
+| Code     | [SomeItemsIncompatibleTypesAnalyzer](https://github.com/nunit/nunit.analyzers/blob/4.16.0/src/nunit.analyzers/SomeItemsIncompatibleTypes/SomeItemsIncompatibleTypesAnalyzer.cs) |
 
 ## Description
 

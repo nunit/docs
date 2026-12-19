@@ -8,7 +8,7 @@
 | Severity | Info                                                                                                                                                                   |
 | Enabled  | True                                                                                                                                                                   |
 | Category | Assertion                                                                                                                                                              |
-| Code     | [UseCollectionConstraintAnalyzer](https://github.com/nunit/nunit.analyzers/blob/4.12.0/src/nunit.analyzers/UseCollectionConstraint/UseCollectionConstraintAnalyzer.cs) |
+| Code     | [UseCollectionConstraintAnalyzer](https://github.com/nunit/nunit.analyzers/blob/4.16.0/src/nunit.analyzers/UseCollectionConstraint/UseCollectionConstraintAnalyzer.cs) |
 
 ## Description
 

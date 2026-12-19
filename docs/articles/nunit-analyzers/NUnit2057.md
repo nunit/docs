@@ -8,7 +8,7 @@
 | Severity | Info                                                                                                                                                       |
 | Enabled  | True                                                                                                                                                       |
 | Category | Assertion                                                                                                                                                  |
-| Code     | [DelegateUnnecessaryAnalyzer](https://github.com/nunit/nunit.analyzers/blob/4.12.0/src/nunit.analyzers/DelegateUnnecessary/DelegateUnnecessaryAnalyzer.cs) |
+| Code     | [DelegateUnnecessaryAnalyzer](https://github.com/nunit/nunit.analyzers/blob/4.16.0/src/nunit.analyzers/DelegateUnnecessary/DelegateUnnecessaryAnalyzer.cs) |
 
 ## Description
 
