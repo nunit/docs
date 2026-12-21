@@ -61,3 +61,4 @@ calls, so that the work actually stops.
 - The [Retry](xref:attribute-retry), [Repeat](xref:attribute-repeat), [MaxTime](xref:attribute-maxtime) and
   [CancelAfter](xref:attribute-cancelafter) reference pages
 - [Warnings](Warnings.md), for how warning results are reported
+- [Time-Sensitive Tests](xref:time-sensitive-tests), on time limits that hold up on busy CI machines

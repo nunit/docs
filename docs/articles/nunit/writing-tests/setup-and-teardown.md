@@ -123,3 +123,4 @@ spread them over base and derived classes.
   [OneTimeTearDown](xref:attribute-onetimeteardown) and [SetUpFixture](xref:attribute-setupfixture) reference pages
 - [SetUp and TearDown](setup-teardown/index.md), with more details on inheritance
 - [FixtureLifeCycle](xref:attribute-fixturelifecycle)
+- [Time-Sensitive Tests](xref:time-sensitive-tests), on stopping work that is still running when a test ends
