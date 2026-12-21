@@ -169,6 +169,9 @@ correct order.</p>
 <li><strong><code>TestContext</code></strong> — still <strong>per-test</strong> scope, but executed <strong>after</strong> the test method returns or throws.</li>
 <li>Multiple <code>TearDown</code> methods on the <strong>same</strong> class are unordered relative to one another.</li>
 <li><strong>Derived</strong> <code>TearDown</code> runs <strong>before</strong> base-class <code>TearDown</code> when both apply (see <strong>Inheritance</strong>).</li>
+<li><strong>Running work</strong> — if the test starts work that keeps running, such as a test run, a timer or a thread, stop it and
+wait for it here. Otherwise it can change fixture state while the next test runs; see
+<a class="xref" href="../../technical-notes/usage/Time-Sensitive-Tests.html">Time-Sensitive Tests</a>.</li>
 </ol>
 <h2 id="see-also">See Also</h2>
 <ul>
@@ -177,6 +180,7 @@ correct order.</p>
 <li><a class="xref" href="onetimeteardown.html">OneTimeTearDown Attribute</a></li>
 <li><a class="xref" href="fixturelifecycle.html">FixtureLifeCycle Attribute</a></li>
 <li><a class="xref" href="testfixture.html">TestFixture Attribute</a></li>
+<li><a class="xref" href="../../technical-notes/usage/Time-Sensitive-Tests.html">Time-Sensitive Tests</a> - Stopping work that is still running when a test ends</li>
 </ul>
 
 </article>

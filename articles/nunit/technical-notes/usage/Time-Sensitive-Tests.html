@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PCB5BYBNM2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-PCB5BYBNM2');
+    </script>
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Time-Sensitive Tests | NUnit Docs </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Time-Sensitive Tests | NUnit Docs ">
+    
+    
+      <link rel="shortcut icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../../../../styles/docfx.css">
+      <link rel="stylesheet" href="../../../../styles/main.css">
+      <meta property="docfx:navrel" content="../../../../toc.html">
+      <meta property="docfx:tocrel" content="../../../toc.html">
+    
+    <meta property="docfx:rel" content="../../../../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../../../../index.html">
+                <img id="logo" class="svg" src="../../../../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="time-sensitive-tests">
+<h1 id="time-sensitive-tests">Time-Sensitive Tests</h1>
+
+<p>A test should fail only when the code under test is wrong. Tests that depend on time break that rule in two ways:</p>
+<ol>
+<li>A time limit is a guess about the machine the test runs on. A limit that holds on a developer machine can fail now
+and then on a small or busy CI agent, with no bug in the code.</li>
+<li>Work that a test starts can outlive the test. A timer, a thread or a <code>Task</code> that still runs when the next test starts
+can make that test fail too, with a message that points in the wrong direction.</li>
+</ol>
+<p>This page shows how to write tests that avoid both: limits that only catch a hang, assertions on the outcome instead of
+the duration, and a <code>TearDown</code> that stops the work the test started. It also describes what a time limit in NUnit
+covers, when <code>TearDown</code> runs, and how stopping a run works, because these tests depend on it. The advice comes from a
+flaky test in NUnit's own CI.</p>
+<h2 id="what-a-busy-machine-does-to-timing">What A Busy Machine Does To Timing</h2>
+<p>NUnit's own test <code>StopRun_WhenTestIsRunning_StopsTest</code> starts a run, stops it, and waited 1.5 or 2 seconds for the run to
+complete. Normally the run completes about 2 ms after the stop for tests that observe the cancellation token, and about
+490 ms after the stop for tests that don't. On the GitHub Windows CI runners (4 virtual CPUs, five test processes in
+parallel), the run now and then took more than 1.5 seconds, also for work that normally takes 2 ms. This happened on every
+target framework, from .NET Framework 4.6.2 to .NET 11. On a 28-core developer machine, about 1,000 runs under full CPU
+load never failed. See <a href="https://github.com/nunit/nunit/issues/5648">issue 5648</a> for the details.</p>
+<p>So a short, fixed time limit in a test is a guess about the machine it runs on. On a developer machine the guess holds;
+on a small or busy CI agent it fails now and then, with no bug in the code.</p>
+<h2 id="what-a-time-limit-covers">What A Time Limit Covers</h2>
+<p>NUnit treats <code>SetUp</code>, the test method and <code>TearDown</code> as one test, and a time limit on the test covers all three:</p>
+<ul>
+<li><a class="xref" href="../../writing-tests/attributes/timeout.html"><code>Timeout</code></a>, <a class="xref" href="../../writing-tests/attributes/cancelafter.html"><code>CancelAfter</code></a> and
+<a class="xref" href="../../writing-tests/attributes/maxtime.html"><code>MaxTime</code></a> on a test measure from the start of <code>SetUp</code> to the end of <code>TearDown</code>. A slow
+<code>SetUp</code> or <code>TearDown</code> uses up the test's limit, so the margin must cover them too.</li>
+<li>On a fixture or an assembly, the attribute sets the default limit for each test. Each test gets its own limit; there
+is no limit for the fixture as a whole.</li>
+<li>From NUnit 5.1, <code>CancelAfter</code> on a fixture also applies to its one-time phases. Each phase gets the full limit on its
+own: all <code>OneTimeSetUp</code> methods share one limit, each test gets one, and all <code>OneTimeTearDown</code> methods share one. So
+<code>[CancelAfter(200)]</code> on a fixture with three tests allows up to 5 × 200 ms in total. <code>OneTimeTearDown</code> gets a new
+token, so it can still clean up after <code>OneTimeSetUp</code> or a test was cancelled.</li>
+<li>From NUnit 5.1, <code>CancelAfter</code> can also be placed on a single <code>SetUp</code>, <code>TearDown</code>, <code>OneTimeSetUp</code> or
+<code>OneTimeTearDown</code> method. That limit applies to that method only. When the test or fixture has a limit too, the method
+is cancelled at whichever comes first: the end of its own limit, or the end of the test's or fixture's limit.</li>
+</ul>
+<h2 id="writing-time-sensitive-tests">Writing Time-Sensitive Tests</h2>
+<ol>
+<li>Give time limits generous margins: seconds, not hundreds of milliseconds. A limit only has to catch a hang, not
+measure speed.</li>
+<li>Assert on the outcome, not on the duration. NUnit's test now waits up to 30 seconds for the stop to complete
+(<a href="https://github.com/nunit/nunit/pull/5649">PR 5649</a>), and shows that the stop worked by what ran: not all selected
+tests started or passed, and a test that observes the cancellation token was cancelled.</li>
+<li>The same applies to <a class="xref" href="../../writing-tests/attributes/cancelafter.html"><code>CancelAfter</code></a>, <a class="xref" href="../../writing-tests/attributes/timeout.html"><code>Timeout</code></a>,
+<a class="xref" href="../../writing-tests/attributes/maxtime.html"><code>MaxTime</code></a> and <a class="xref" href="../../writing-tests/constraints/DelayedConstraint.html"><code>After</code></a>: set the limit well above the time <code>SetUp</code>,
+the test and <code>TearDown</code> normally need together.</li>
+<li>A time limit can still guard against an algorithmic regression. NUnit's <code>LargeStringCollection</code> tests use
+<a class="xref" href="../../writing-tests/attributes/maxtime.html"><code>MaxTime</code></a> to catch a return of the slow <code>CollectionAssert.AreEquivalent</code> from
+<a href="https://github.com/nunit/nunit/issues/2799">issue 2799</a>. They run in 2 to 8 ms, warn at 50 ms and fail at
+1000 ms. The limit catches a change in complexity, not normal variation. Measure smaller performance changes in a
+benchmark, not in a unit test that runs on shared CI agents.</li>
+</ol>
+<p>The examples below use a <code>BackgroundCounter</code>, a small class that counts in a background <code>Task</code> until it is stopped.</p>
+<h3 id="poll-for-the-outcome">Poll For The Outcome</h3>
+<p>Don't sleep for a fixed time and then check. Poll with <a class="xref" href="../../writing-tests/constraints/DelayedConstraint.html"><code>After</code></a> instead: the test goes on as
+soon as the condition holds, so a generous limit costs nothing when the machine is fast.</p>
+<pre><code class="lang-csharp" name="PollForOutcome">public class PollForOutcome
+{
+    [Test]
+    public void Counter_Counts()
+    {
+        var counter = new BackgroundCounter();
+        counter.Start();
+
+        // Fragile: Thread.Sleep(50) and then Assert.That(counter.Count, Is.GreaterThan(0)).
+        // Instead, poll for the outcome, with a limit that only has to catch a hang.
+        Assert.That(() =&gt; counter.Count, Is.GreaterThan(0).After(10).Seconds.PollEvery(10).MilliSeconds);
+
+        Assert.That(counter.Stop(TimeSpan.FromSeconds(30)), Is.True);
+    }
+}
+</code></pre><h3 id="give-cancelafter-a-generous-limit">Give CancelAfter A Generous Limit</h3>
+<pre><code class="lang-csharp" name="GenerousCancelAfter">public class GenerousCancelAfter
+{
+    [Test]
+    [CancelAfter(30_000)]
+    public async Task Import_ReadsAllRecords(CancellationToken cancellationToken)
+    {
+        // The import normally takes about 100 ms. CancelAfter(200) would fail now and then on a busy
+        // CI agent. 30 seconds still catches a hang.
+        var records = await ImportAsync(cancellationToken);
+
+        // Assert on the outcome, not on how long it took.
+        Assert.That(records, Has.Count.EqualTo(3));
+    }
+
+    private static async Task&lt;List&lt;string&gt;&gt; ImportAsync(CancellationToken cancellationToken)
+    {
+        await Task.Delay(100, cancellationToken);
+        return [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;];
+    }
+}
+</code></pre><h3 id="guard-against-a-regression">Guard Against A Regression</h3>
+<pre><code class="lang-csharp" name="RegressionGuard">public class RegressionGuard
+{
+    [Test]
+    [MaxTime(1000, WarningTime = 50)]
+    public void Sort_LargeList_IsNotQuadratic()
+    {
+        // Normally 1 to 5 ms. The warning shows a slowdown, the failure catches a change in complexity.
+        var list = Enumerable.Range(0, 10_000).Reverse().ToList();
+
+        list.Sort();
+
+        Assert.That(list, Is.Ordered);
+    }
+}
+</code></pre><h2 id="clean-up-running-work-in-teardown">Clean Up Running Work In TearDown</h2>
+<p>When a test starts work that keeps running on its own, such as a test run, a timer, a thread, a <code>Task</code> or an event
+subscription, the test must stop that work and wait for it in <a class="xref" href="../../writing-tests/attributes/teardown.html"><code>TearDown</code></a>. <code>TearDown</code> runs
+when the test method ends, also when the test fails. That includes a test that
+<a class="xref" href="../../writing-tests/attributes/cancelafter.html"><code>CancelAfter</code></a> or a stop of the run cancels, once the test observes the token. Stopping a
+run never aborts threads; see <a href="#stopping-a-test-run">Stopping A Test Run</a>.</p>
+<p><code>TearDown</code> is not guaranteed to run:</p>
+<ul>
+<li>A test that ignores the token, or hangs, doesn't end, so its <code>TearDown</code> doesn't run.</li>
+<li>On .NET Framework, <a class="xref" href="../../writing-tests/attributes/timeout.html"><code>Timeout</code></a> aborts the test thread, and <code>TearDown</code> normally runs after
+that. But the limit also covers <code>TearDown</code> (see <a href="#what-a-time-limit-covers">What A Time Limit Covers</a>), so the abort
+can cut <code>TearDown</code> itself short. And the
+runtime can't abort a thread while it runs native code, so a test that hangs there doesn't end.</li>
+<li>A killed process runs no <code>TearDown</code>.</li>
+</ul>
+<p>When <code>CancelAfter</code> or a stop of the run has cancelled the test, <code>TearDown</code> gets the same token, already cancelled. This
+holds also when <code>TearDown</code> has its own <code>CancelAfter</code>. So don't pass that token to the code that stops the work and
+waits for it: the wait ends at once. Give the wait its own timeout instead:</p>
+<pre><code class="lang-csharp" name="CleanUpInTearDown">public class CleanUpInTearDown
+{
+    private static readonly TimeSpan StopTimeout = TimeSpan.FromSeconds(30);
+    private BackgroundCounter _counter = null!;
+
+    [SetUp]
+    public void StartCounter()
+    {
+        _counter = new BackgroundCounter();
+        _counter.Start();
+    }
+
+    [TearDown]
+    public void StopCounter()
+    {
+        // Runs also when the test fails, so the counter never outlives the test.
+        // Use a timeout of its own, not the test's CancellationToken: after CancelAfter that token
+        // is already cancelled, and the wait would end at once.
+        Assert.That(_counter.Stop(StopTimeout), Is.True, &quot;Counter did not stop&quot;);
+    }
+
+    [Test]
+    public void Counter_Counts()
+    {
+        Assert.That(() =&gt; _counter.Count, Is.GreaterThan(0).After(10).Seconds.PollEvery(10).MilliSeconds);
+    }
+}
+</code></pre>
+<p>Without such a <code>TearDown</code>, a single slow or failing test turns into two failures. In NUnit's test, the fixture itself
+is the listener for the run's events, and <code>SetUp</code> resets the event counters before each test. When a run stalled, the
+test failed on its time limit and ended, but the run went on. Its late events arrived while the next test case was
+running and were counted there, so that test case failed too, with a misleading message:</p>
+<pre><code class="lang-text">Not all suites terminated after cooperative stop
+  Expected: 4
+  But was:  6
+</code></pre>
+<p>The second failure has nothing to do with the second test case, so it sends the reader in the wrong direction. The fix
+is a <code>TearDown</code> that stops a run that is still going and waits for it to complete. It also waits when the run's
+top-level item is already complete, because the run can still be sending its last events at that point:</p>
+<pre><code class="lang-csharp">[TearDown]
+public void StopUnfinishedRun()
+{
+    // A run that is still going sends its events to this fixture,
+    // which would count them in the next test.
+    if (_runner.IsTestRunning || _runner.IsTestComplete)
+    {
+        _runner.StopRun();
+        _runner.WaitForCompletion(StopRunCompletionTimeout);
+    }
+}
+</code></pre>
+<p>The same pattern applies to any fixture that keeps state which background work can still change after the test ends.</p>
+<h2 id="stopping-a-test-run">Stopping A Test Run</h2>
+<p><code>ITestAssemblyRunner.StopRun</code> asks the run to stop; it does not wait for it. Tests that observe the cancellation token
+end quickly, and tests that don't, run to their end. Either way, on a busy machine it can take seconds before the run
+completes. Code that stops a run, such as a runner or a test that drives <code>ITestAssemblyRunner</code>, should wait for
+completion with a generous timeout. NUnit can't force a stop: a test that doesn't observe the cancellation token runs
+until it ends or the process is killed. Since version 6.4, the NUnit 3 Test Adapter waits up to 5 seconds for the run to
+end after a stop.</p>
+<h2 id="running-target-frameworks-in-ci">Running Target Frameworks In CI</h2>
+<p><code>dotnet test</code> runs the target frameworks of a multi-targeted test project in parallel. On a small CI agent this adds to
+the load. To run them one after another:</p>
+<pre><code class="lang-shell">dotnet test -p:TestTfmsInParallel=false
+</code></pre>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a class="xref" href="../../writing-tests/attributes/teardown.html">TearDown Attribute</a></li>
+<li><a href="SetUp-and-TearDown.html">SetUp and TearDown</a></li>
+<li><a class="xref" href="../../writing-tests/attributes/cancelafter.html">CancelAfter Attribute</a></li>
+<li><a class="xref" href="../../writing-tests/attributes/timeout.html">Timeout Attribute</a></li>
+<li><a class="xref" href="../../writing-tests/attributes/maxtime.html">MaxTime Attribute</a></li>
+<li><a class="xref" href="../../writing-tests/constraints/DelayedConstraint.html">Delayed Constraint</a></li>
+</ul>
+
+</article>
+          </div>
+
+          <div class="col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/nunit/docs/blob/master/docs/articles/nunit/technical-notes/usage/Time-Sensitive-Tests.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Generated by <strong>DocFX</strong></span> | Copyright (c) 2018-<span id="currentYear"></span> The NUnit Project - Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a>
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../../../../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../../../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../../../styles/main.js"></script>
+  </body>
+</html>
