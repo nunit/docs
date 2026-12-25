@@ -4,6 +4,34 @@ We're glad you're interested in helping with the NUnit documentation! This guide
 
 Rule number 1: When in doubt, reach out! There's no harm in opening an issue to have a discussion.
 
+## Who can contribute
+
+Anyone can contribute! And we really want new contributors, so join in!
+
+We'd love to know who you are, so please indulge us by making your GitHub profile a little informative.
+
+Many people have "funny" account names, which is absolutely fine. But if you do, please add a name that tells us a little more about you. It doesn't have to be your full name, just something that helps us know who we're talking to.
+
+Next is your location or time zone. This helps us know when you're likely to be active, and often gives us a clue about which language you speak. All of this makes it easier for us to communicate with you.
+
+Contributors come with very different backgrounds. Some have been on GitHub for years, while others are just getting started.
+
+If you've been around for a while, your GitHub profile already tells us quite a lot. We'll often have a look and quickly get an idea of what kind of developer you are—frontend, backend, testing, QA, or perhaps even a CEO who's tired of CEO-ing and wants to do some real work between meetings!
+
+If you're new to GitHub, we'd really appreciate a little more information, either in your profile or in your first comment. A short introduction goes a long way. If you're a student, tell us! If you're experimenting with open source or just looking for something interesting to work on, tell us that too. If you're an experienced developer but this is your first time on GitHub, we'd love to know. It helps us meet you where you are and provide the right kind of guidance.
+
+Finally, if you work for a company—and especially if you're contributing because of your company's needs—it's useful to mention that in your profile or introduction as well.
+
+A good profile helps build trust.
+
+Here are a few examples of good GitHub profiles (including some of the NUnit maintainers). They're all different, but hopefully they give you the general idea.
+
+- [Manfred](https://github.com/manfred-brands)
+- [Terje](https://github.com/osiristerje)
+- [Steven](https://github.com/stevenaw)
+
+PS: *We will never discriminate against anyone based on who you are or why you want to contribute.*
+
 ## Use of AI and Prevention of AI Slop
 
 AI is here to stay, and yes, we know you'll use it — we do too. The important part is **how** you use it. AI is a powerful tool when used wisely, and it can make you both more productive and a better contributor.
