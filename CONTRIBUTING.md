@@ -4,6 +4,55 @@ We're glad you're interested in helping with the NUnit documentation! This guide
 
 Rule number 1: When in doubt, reach out! There's no harm in opening an issue to have a discussion.
 
+## Use of AI and Prevention of AI Slop
+
+AI is here to stay, and yes, we know you'll use it — we do too. The important part is **how** you use it. AI is a powerful tool when used wisely, and it can make you both more productive and a better contributor.
+
+> [!IMPORTANT]
+> We don't accept [AI Slop](https://arxiv.org/html/2603.27249v1): large amounts of AI-generated content that has not been properly reviewed, understood, or validated by the contributor.
+>
+> Contributions generated and submitted entirely by AI agents, without meaningful human review and ownership, are not accepted.
+>
+> We don't accept pull requests from accounts that run AI agents to send changes to many projects, even when the AI use is disclosed. Every pull request takes maintainer time to review, check and approve. Such pull requests are closed, and the account may be blocked from the NUnit organization.
+>
+> **You are responsible for everything you submit**, regardless of whether it was written by you or generated with the help of AI.  Please don't create unnecessary work for the maintainers by submitting content that hasn't been properly reviewed, understood, or tested.
+>
+> Repeated violations may result in you being blocked from contributing.
+
+### These are easy wins
+
+- Use AI to improve spelling, grammar, and sentence structure.
+- Use AI to analyze existing code and explain how it works.
+- Use AI to help you understand an issue or come up with a plan before you start coding.
+- Use AI to review your own work before submitting it.
+
+### But be more careful with coding and documentation
+
+- Use AI to write code, but keep the context small and generate small, focused changes. **You** should know what you want to achieve and **you** should drive the AI—not the other way around.
+- Use AI to write unit tests, but keep in mind that you must explicitly steer it to test the **problem**, not just verify the fix it suggested.
+- Use AI to help write documentation, but always read it carefully yourself and verify that it is actually correct.
+- Treat AI-generated code as a first draft. Review it just as carefully as you would review code from another contributor.
+- Don't submit code that you can't explain, debug, or maintain yourself.
+- Avoid large AI-generated rewrites or broad refactorings unless they've first been discussed with a maintainer.
+- AI can confidently provide incorrect explanations. Always verify technical details before including them in code comments, documentation, issues, or pull requests.
+
+### AI works best when you stay in control
+
+The best AI-assisted contributions are usually those where the contributor already understands the problem and uses AI to speed up the work—not to replace their own thinking.
+
+**Think of AI as an assistant, not as the contributor.** It can help you work faster, but it should never replace your understanding, judgment, or responsibility.
+
+Small, well-understood, carefully reviewed contributions are almost always better than large AI-generated ones.
+
+Remember that maintainer time is one of the project's most valuable resources. Please help us spend it improving NUnit rather than reviewing AI-generated mistakes.
+
+### Further reading
+
+- LLVM's excellent
+  [AI Tool Use Policy](https://llvm.org/docs/AIToolPolicy.html),
+  which follows many of the same principles as ours.
+
+
 ## How to Submit an Issue
 
 Please submit a docs issue on our GitHub issues page at <https://github.com/nunit/docs/issues/new>.
