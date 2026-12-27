@@ -102,7 +102,7 @@ public class EqualConstraintSnippets
     }
     #endregion
 
-#pragma warning disable NUnit2021, NUnit2041 // NUnit.Analyzers 4.16 does not know that NUnit 5.1 compares these types
+#pragma warning disable NUnit2021, NUnit2041 // Pending https://github.com/nunit/nunit.analyzers/issues/1060
     #region EqualConstraintNewNumerics
     [Test]
     public void CompareNewNumericTypes()

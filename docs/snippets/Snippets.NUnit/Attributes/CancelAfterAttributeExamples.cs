@@ -95,7 +95,7 @@ namespace Snippets.NUnit.Attributes
     }
     #endregion
 
-#pragma warning disable NUnit1027 // The analyzer does not know the run-wide token of NUnit 5.1 yet
+#pragma warning disable NUnit1027 // Pending https://github.com/nunit/nunit.analyzers/issues/1058
     #region CancellationTokenWithoutCancelAfter
     public class StopRunTests
     {

@@ -3,7 +3,7 @@ using NUnit.Framework;
 using NUnit.Framework.Interfaces;
 using NUnit.Framework.Internal;
 
-#pragma warning disable NUnit1007 // The analyzer does not know about return types a test host runs
+#pragma warning disable NUnit1007 // Pending https://github.com/nunit/nunit.analyzers/issues/1059
 
 namespace Snippets.NUnit;
 
