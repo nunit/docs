@@ -20,7 +20,7 @@ Is.Not.Null
 
 ## Union types
 
-From NUnit 5.1, a union type that holds no value is null for `Is.Null`, even though the union object exists.
+From NUnit 5.1, a union type that holds no value is null for `Is.Null`, even though the union itself is not.
 See [InstanceOf Constraint](InstanceOfTypeConstraint.md#union-types) for the `Pet` union type the examples use.
 
 [!code-csharp[UnionNullDefaultExamples](~/snippets/Snippets.NUnit/Constraints/UnionTypeSnippets.cs#UnionNullDefaultExamples)]

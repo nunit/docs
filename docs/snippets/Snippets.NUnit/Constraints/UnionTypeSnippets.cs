@@ -1,6 +1,8 @@
 using System.Runtime.CompilerServices;
 using NUnit.Framework;
 
+#pragma warning disable NUnit2023 // NUnit.Analyzers 4.16 does not know that a union value type can be null for Is.Null
+
 namespace Snippets.NUnit.Constraints;
 
 public class UnionTypeSnippets
@@ -9,15 +11,17 @@ public class UnionTypeSnippets
     public record Cat(string Name);
     public record Dog(string Name);
 
-    // In C# 15, `public union Pet(Cat, Dog);` generates a type like this one.
-    // NUnit recognizes a union type by the [Union] attribute, a public `object Value` property
-    // and one public single-parameter constructor for each member type.
+    public union Pet(Cat, Dog);
+    #endregion
+
+    #region CustomUnionTypeDeclaration
+    // NUnit recognizes a custom union type by the [Union] attribute, a public `object Value` property
+    // and one public single-parameter constructor for each member type
     [Union]
-    public sealed class Pet
+    public sealed class Shape
     {
-        public Pet(Cat cat) => Value = cat;
-        public Pet(Dog dog) => Value = dog;
-        public Pet() => Value = null;
+        public Shape(double radius) => Value = radius;
+        public Shape(string name) => Value = name;
 
         public object? Value { get; }
     }
@@ -27,7 +31,7 @@ public class UnionTypeSnippets
     [Test]
     public void TypeConstraintsTestTheValueInTheUnion()
     {
-        var pet = new Pet(new Cat("Tom"));
+        Pet pet = new Cat("Tom");
 
         // Is.InstanceOf, Is.TypeOf and Is.AssignableTo test the value the union holds
         Assert.That(pet, Is.InstanceOf<Cat>());
@@ -41,6 +45,9 @@ public class UnionTypeSnippets
         // Is.AssignableFrom tests the union type itself: it can be created from each member type
         Assert.That(pet, Is.AssignableFrom<Cat>());
         Assert.That(pet, Is.AssignableFrom<Dog>());
+
+        // Custom union types work the same way
+        Assert.That(new Shape(2.5), Is.TypeOf<double>());
     }
     #endregion
 
@@ -48,10 +55,10 @@ public class UnionTypeSnippets
     [Test]
     public void NullAndDefaultTestTheValueInTheUnion()
     {
-        var empty = new Pet();
-        var pet = new Pet(new Dog("Rex"));
+        Pet empty = default;
+        Pet pet = new Dog("Rex");
 
-        // A union that holds no value is null and default, even though the union object exists
+        // A union that holds no value is null and default, even though the union exists
         Assert.That(empty, Is.Null);
         Assert.That(empty, Is.Default);
 
