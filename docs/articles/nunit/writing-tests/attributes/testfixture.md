@@ -123,8 +123,9 @@ A parameterized method (`[TestCase]`, `[TestCaseSource]`, `[Theory]`, `[Values]`
 > `dotnet test --filter FullyQualifiedName=...`, nunit-console `--where "test == ..."` and `--test=...`, and tools that
 > read the `fullname` attribute of `test-suite type="ParameterizedMethod"` in the result XML. A filter that matches
 > nothing does not fail: `dotnet test` reports "No test matches the given testcase filter" and exits with code 0. To
-> fix a filter, add the fixture arguments, or use `~MyNamespace.MyFixture` to match all fixture instances. Fixtures
-> without arguments, plain `[Test]` methods, the full names of the test cases and filters on `Name` are not affected.
+> fix a filter, add the fixture arguments, or use `FullyQualifiedName~MyNamespace.MyFixture` to match all fixture
+> instances. Fixtures without arguments, plain `[Test]` methods, the full names of the test cases and filters on `Name`
+> are not affected.
 
 ## Generic Test Fixtures
 

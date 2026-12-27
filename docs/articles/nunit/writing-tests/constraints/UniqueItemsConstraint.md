@@ -33,8 +33,8 @@ Is.Unique
 ### Tuples, KeyValuePair and DictionaryEntry
 
 From NUnit 5.1, tuples, `KeyValuePair` and `DictionaryEntry` items are compared part by part with NUnit's equality
-rules, the same way `Is.EqualTo` compares them. `IgnoreCase`, `IgnoreWhiteSpace` and `IgnoreLineEndingFormat` apply to
-string and char parts, and parts that are collections are compared by content.
+rules, the same way `Is.EqualTo` compares them. `IgnoreCase` applies to string and char parts, `IgnoreWhiteSpace` and
+`IgnoreLineEndingFormat` to string parts, and parts that are collections are compared by content.
 
 [!code-csharp[UniqueItemsConstraintTupleExamples](~/snippets/Snippets.NUnit/Constraints/CollectionConstraintSnippets.cs#UniqueItemsConstraintTupleExamples)]
 
