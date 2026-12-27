@@ -20,6 +20,9 @@ Is.InstanceOf<T>()
 
 ## Union types
 
+> [!NOTE]
+> Union types need .NET 11 or later and C# 15.
+
 From NUnit 5.1, `Is.InstanceOf` tests the value a union type holds, not the union object. A failure message shows
 the type of that value.
 
