@@ -65,4 +65,26 @@ public class RetryAttributeExamples
         }
     }
     #endregion
+
+    #region RetryTryCount
+    [TestFixture]
+    public sealed class RetryTryCount
+    {
+        [Test, Retry(3)]
+        public void FlakyTest()
+        {
+            Assert.Pass();
+        }
+
+        [Test]
+        public void RunnerReadsTheTryCount()
+        {
+            // A runner that retries tests itself can read the try count of the attribute
+            var method = typeof(RetryTryCount).GetMethod(nameof(FlakyTest))!;
+            var retry = method.GetCustomAttributes(typeof(RetryAttribute), false).Cast<RetryAttribute>().Single();
+
+            Assert.That(retry.TryCount, Is.EqualTo(3));
+        }
+    }
+    #endregion
 }

@@ -98,6 +98,21 @@ public class CollectionConstraintSnippets
     }
     #endregion
 
+    #region UniqueItemsConstraintTupleExamples
+    [Test]
+    public void UniqueItemsConstraint_TupleExamples()
+    {
+        // Tuples are compared part by part, the same way Is.EqualTo compares them
+        var people = new[] { ("Alice", 30), ("ALICE", 30) };
+        Assert.That(people, Is.Unique);
+        Assert.That(people, Is.Not.Unique.IgnoreCase);
+
+        // Parts that are collections are compared by content
+        var lists = new[] { (new[] { 1, 2 }, "a"), (new[] { 1, 2 }, "a") };
+        Assert.That(lists, Is.Not.Unique);
+    }
+    #endregion
+
     #region CollectionOrderedConstraintExamples
     [Test]
     public void CollectionOrderedConstraint_Examples()

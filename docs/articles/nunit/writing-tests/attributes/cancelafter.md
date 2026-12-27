@@ -18,12 +18,13 @@ CancelAfterAttribute(int timeout)
 
 ## Applies To
 
-| Test Methods | Test Fixtures (Classes) | Assembly |
-| ------------ | ----------------------- | -------- |
-| ✅           | ✅                      | ❌       |
+| Test Methods | Test Fixtures (Classes) | Setup and Teardown Methods | Assembly |
+| ------------ | ----------------------- | -------------------------- | -------- |
+| ✅           | ✅                      | ✅ (_NUnit 5.1+_)          | ❌       |
 
 > [!NOTE]
 > Applying `CancelAfter` to a fixture sets the default timeout for tests in that fixture unless overridden at method level.
+> From NUnit 5.1, it also sets the timeout for the fixture's `OneTimeSetUp` and `OneTimeTearDown` methods.
 
 ## Background
 
@@ -59,6 +60,24 @@ When used on test methods, NUnit automatically adds an extra argument to your me
 `CancellationToken`. If you want to check for cancellation in `SetUp` methods, you can use
 `TestContext.CurrentContext.CancellationToken`
 
+### Setup and teardown methods
+
+From NUnit 5.1, `CancelAfter` can be placed on a `SetUp`, `TearDown`, `OneTimeSetUp` or `OneTimeTearDown` method.
+Earlier versions ignored it there. The timeout applies to that method only. The method gets its own token, as a
+`CancellationToken` parameter and as `TestContext.CurrentContext.CancellationToken`. That token is linked to the token
+of the test or fixture, so the shortest timeout wins.
+
+From NUnit 5.1, `CancelAfter` on a fixture or a `SetUpFixture` also covers its one-time phases. All `OneTimeSetUp`
+methods share one token, and the fixture constructor runs under it too. All `OneTimeTearDown` methods share a new
+token, so cleanup still runs after `OneTimeSetUp` or a test was cancelled.
+
+### Stopping a test run
+
+From NUnit 5.1, tests, setup and teardown methods get a cancellation token also without `CancelAfter`. It is
+cancelled when the runner stops the test run (`ITestAssemblyRunner.StopRun`). A test that observes this token
+stops at once; a test that doesn't runs to the end. `CancelAfter` tokens are linked to it, so stopping a run cancels
+them too. See [Time-Sensitive Tests](xref:time-sensitive-tests#stopping-a-test-run).
+
 ## Examples
 
 The `CancelAfterAttribute` supports cooperative cancellation in several test styles.
@@ -74,6 +93,18 @@ The `CancelAfterAttribute` supports cooperative cancellation in several test sty
 ### Parameterized test with `TestCaseSource`
 
 [!code-csharp[TestCaseSourceWithCancellationToken](~/snippets/Snippets.NUnit/Attributes/CancelAfterAttributeExamples.cs#TestCaseSourceWithCancellationToken)]
+
+### Setup and teardown methods with their own timeout (_NUnit 5.1+_)
+
+[!code-csharp[CancelAfterOnSetUpAndTearDownMethods](~/snippets/Snippets.NUnit/Attributes/CancelAfterAttributeExamples.cs#CancelAfterOnSetUpAndTearDownMethods)]
+
+### Fixture timeout covering the one-time methods (_NUnit 5.1+_)
+
+[!code-csharp[CancelAfterOnFixtureCoversOneTimeMethods](~/snippets/Snippets.NUnit/Attributes/CancelAfterAttributeExamples.cs#CancelAfterOnFixtureCoversOneTimeMethods)]
+
+### Cancellation token without `CancelAfter` (_NUnit 5.1+_)
+
+[!code-csharp[CancellationTokenWithoutCancelAfter](~/snippets/Snippets.NUnit/Attributes/CancelAfterAttributeExamples.cs#CancellationTokenWithoutCancelAfter)]
 
 ## Notes
 

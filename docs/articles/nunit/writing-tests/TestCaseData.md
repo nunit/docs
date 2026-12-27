@@ -79,4 +79,11 @@ The `SetArgDisplayNames` method has an overload that accepts `object[]` instead 
 this overload are automatically formatted using NUnit's value formatting logic, which is the same logic used for
 default test names.
 
+> [!IMPORTANT]
+> Before NUnit 5.1, this overload formatted some values differently from default test names. From NUnit 5.1, the names
+> are the same, so test names change where the two formats differed: for example `""` instead of `<string.Empty>`, `1L`
+> instead of `1`, `byte.MaxValue` instead of `255` and `[1, 2]` instead of `< 1, 2 >`. Update test filters and result
+> history that use the old names. `SetArgDisplayNames(params string[])` is not affected. This also applies to
+> `TestFixtureData`.
+
 [!code-csharp[SetArgDisplayNamesObjectExample](~/snippets/Snippets.NUnit/TestCaseDataExample.cs#SetArgDisplayNamesObjectExample)]

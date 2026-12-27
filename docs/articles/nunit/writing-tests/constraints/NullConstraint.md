@@ -18,6 +18,13 @@ Is.Not.Null
 
 [!code-csharp[NullConstraintExamples](~/snippets/Snippets.NUnit/Constraints/ComparisonConstraintSnippets.cs#NullConstraintExamples)]
 
+## Union types
+
+From NUnit 5.1, a union type that holds no value is null for `Is.Null`, even though the union object exists.
+See [InstanceOf Constraint](InstanceOfTypeConstraint.md#union-types) for the `Pet` union type the examples use.
+
+[!code-csharp[UnionNullDefaultExamples](~/snippets/Snippets.NUnit/Constraints/UnionTypeSnippets.cs#UnionNullDefaultExamples)]
+
 ## Notes
 
 1. For value types, consider using `Is.Default` instead, which tests for the default value of the type.

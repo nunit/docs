@@ -247,6 +247,17 @@ need it will run. It works the same way with every runner, for example `dotnet t
 
 [!code-csharp[ActiveTestsExample](~/snippets/Snippets.NUnit/ActiveTestsExample.cs#ActiveTestsExample)]
 
+### CancellationToken
+
+Gets the cancellation token of the current test, setup or teardown method. With
+[`CancelAfter`](xref:attribute-cancelafter), it is cancelled when the timeout expires. A test method can also receive
+the same token as a `CancellationToken` parameter.
+
+From NUnit 5.1, the token is cancelled when the test run is stopped, also without `CancelAfter`. Pass it on to the
+code under test, so a stopped run doesn't wait for tests to finish.
+
+[!code-csharp[CancellationTokenWithoutCancelAfter](~/snippets/Snippets.NUnit/Attributes/CancelAfterAttributeExamples.cs#CancellationTokenWithoutCancelAfter)]
+
 ### TestDirectory
 
 Gets the full path of the directory containing the current test assembly.
