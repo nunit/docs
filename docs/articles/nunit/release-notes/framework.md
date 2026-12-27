@@ -57,10 +57,23 @@ NUnit 5.0 discovery regressions with generic fixtures.
 * [5642](https://github.com/nunit/nunit/issues/5642) Assertion messages format some value types with the current culture. Thanks to NUnit Team member [Terje Sandstrom](https://github.com/OsirisTerje) for [PR 5668](https://github.com/nunit/nunit/pull/5668)
 * [5641](https://github.com/nunit/nunit/issues/5641) Assertion messages show 1E+20.0d for doubles and floats with an exponent. Thanks to [Josué Barros](https://github.com/joshbarros) for [PR 5653](https://github.com/nunit/nunit/pull/5653)
 * [5640](https://github.com/nunit/nunit/issues/5640) SetArgDisplayNames(params object[]) does not format values like default test names. Thanks to NUnit Team member [Terje Sandstrom](https://github.com/OsirisTerje) for [PR 5643](https://github.com/nunit/nunit/pull/5643)
+
+  > [!IMPORTANT]
+  > `SetArgDisplayNames(params object[])` now formats values the same way as default test names, as its documentation says. Test names change where the two formats differ, for example `""` instead of `<string.Empty>`, `1L` instead of `1`, `byte.MaxValue` instead of `255` and `[1, 2]` instead of `< 1, 2 >`. Update test filters and result history that use the old names. `SetArgDisplayNames(params string[])` is not affected.
+
 * [5624](https://github.com/nunit/nunit/issues/5624) Results of nested tests in a skipped fixture are added to the fixture, not their own suite. Thanks to NUnit Team member [Terje Sandstrom](https://github.com/OsirisTerje) for [PR 5623](https://github.com/nunit/nunit/pull/5623)
 * [5621](https://github.com/nunit/nunit/issues/5621) Dependency-blocked tests do not emit a TestFinished event when skipped. Thanks to NUnit Team member [Terje Sandstrom](https://github.com/OsirisTerje) for [PR 5623](https://github.com/nunit/nunit/pull/5623)
 * [5620](https://github.com/nunit/nunit/issues/5620) Is.Unique.IgnoreCase misses duplicates when the element type is char?. Thanks to [Maneet Arvind Mehta](https://github.com/Maneet7805) for [PR 5626](https://github.com/nunit/nunit/pull/5626)
 * [5615](https://github.com/nunit/nunit/issues/5615) Is.Unique ignores IgnoreCase and collection equality for tuple parts. Thanks to [Tomek](https://github.com/tomekpaszek) for [PR 5606](https://github.com/nunit/nunit/pull/5606)
+
+  > [!IMPORTANT]
+  > **Behavior change in `Is.Unique` for tuples, `KeyValuePair` and `DictionaryEntry`.** These items are now compared part by part with NUnit's equality rules, the same way `Is.EqualTo` compares them. Assertions that passed before can now fail:
+  >
+  > - `Is.Unique.IgnoreCase` (and `IgnoreWhiteSpace`, `IgnoreLineEndingFormat`) now applies to string and char parts. `new[] { ("A", 1), ("a", 1) }` is no longer unique with `IgnoreCase`.
+  > - Parts that are collections are compared by content. `new[] { (new[] { 1 }, 1), (new[] { 1 }, 1) }` is no longer unique.
+  >
+  > If such an assertion starts to fail after upgrading, the collection really does contain items that NUnit considers equal.
+
 * [5605](https://github.com/nunit/nunit/issues/5605) Is.Unique ignores DefaultFloatingPointTolerance for double[] but not object[]. Thanks to [Tomek](https://github.com/tomekpaszek) for [PR 5607](https://github.com/nunit/nunit/pull/5607)
 * [5577](https://github.com/nunit/nunit/issues/5577) `CancelAfter` can crash the test host with `ObjectDisposedException` when the timeout expires as the test ends. Thanks to [Rimaz Saththar](https://github.com/Rimaz17) for [PR 5581](https://github.com/nunit/nunit/pull/5581)
 * [5561](https://github.com/nunit/nunit/issues/5561) When SuccessException is thrown by Assert.Pass, the CurrentResult is set to Inconclusive. Thanks to NUnit Team member [Terje Sandstrom](https://github.com/OsirisTerje) for [PR 5519](https://github.com/nunit/nunit/pull/5519)
@@ -85,6 +98,26 @@ NUnit 5.0 discovery regressions with generic fixtures.
 * [4826](https://github.com/nunit/nunit/issues/4826) Invalid character in test name. Thanks to [Tiago Santos](https://github.com/22403423-TiagoSantos) for [PR 5672](https://github.com/nunit/nunit/pull/5672)
 * [3678](https://github.com/nunit/nunit/issues/3678) (Bug) Assertion Doesn't Handle Non-printable Characters Correctly in Message. Thanks to [Wojciech Szott](https://github.com/wojszott) for [PR 5633](https://github.com/nunit/nunit/pull/5633)
 * [2363](https://github.com/nunit/nunit/issues/2363) ParameterizedMethod fullname does not contain TestFixtureSource parameters. Thanks to [Tiago Santos](https://github.com/22403423-TiagoSantos) for [PR 5627](https://github.com/nunit/nunit/pull/5627)
+
+  > [!IMPORTANT]
+  > **Behaviour change.** A parameterized method (`[TestCase]`, `[TestCaseSource]`, `[Theory]`, `[Values]` etc.) in a parameterized fixture (`[TestFixture(args)]` or `[TestFixtureSource]`) becomes a suite node that groups its test cases. That node's `FullName` now includes the fixture arguments, the same way the fixture and its test cases already do:
+  >
+  > - Before: `MyNamespace.MyFixture.MyMethod`
+  > - After: `MyNamespace.MyFixture("arg").MyMethod`
+  >
+  > Anything that matches on the old suite name no longer finds it. This includes:
+  > - test filters: `dotnet test --filter FullyQualifiedName=...` or `~...`, nunit-console `--where "test == ..."` and `--test=...`, NUnitLite `--test=...`
+  > - tools that read the `fullname` attribute of `test-suite type="ParameterizedMethod"` in the result XML
+  >
+  > A filter that no longer matches anything does not fail. `dotnet test` reports "No test matches the given testcase filter" and exits with code 0. A CI filter that uses the old name can therefore run no tests without anyone noticing.
+  >
+  > Not affected:
+  > - fixtures without arguments
+  > - plain `[Test]` methods
+  > - full names of the individual test cases
+  > - filters on `Name`
+  >
+  > **To fix:** add the fixture arguments to the filter, or use `~MyNamespace.MyFixture` to match all fixture instances.
 
 ### Refactorings
 
