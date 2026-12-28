@@ -21,8 +21,9 @@ associated fluent syntax that allows them to be used with `Assert.That`.
 [Execution Hooks](Execution-Hooks.md) are a NUnit extensibility feature that lets custom code run
 at precise moments in the lifecycle of every test method.
 
-[Test Host Return Types](Test-Host-Return-Types.md) let a test host, such as the Unity Test Framework, tell NUnit which
-return types it runs itself, so NUnit accepts these test, setup and teardown methods. (_NUnit 5.1+_)
+[Test Host Return Types](Test-Host-Return-Types.md) let a test host, such as the
+[Unity Test Framework](https://docs.unity3d.com/Packages/com.unity.test-framework@latest/), tell NUnit which return
+types it runs itself, so NUnit accepts these test, setup and teardown methods. (_NUnit 5.1+_)
 
 ## Links to Blog Posts
 
