@@ -2,8 +2,9 @@
 
 Added in **NUnit 5.1**
 
-A test host builds tests with NUnit but may run some of them itself. The Unity Test Framework, for example, runs
-coroutine tests that return `IEnumerator` on the game engine's main loop. NUnit marks a test, setup or teardown method
+A test host builds tests with NUnit but may run some of them itself. The
+[Unity Test Framework](https://docs.unity3d.com/Packages/com.unity.test-framework@latest/), for example, runs coroutine
+tests that return `IEnumerator` on the game engine's main loop. NUnit marks a test, setup or teardown method
 with such a return type as not runnable. With `TestHost.ReturnTypes`, the host tells NUnit which return types it runs
 itself, and NUnit accepts these methods.
 
