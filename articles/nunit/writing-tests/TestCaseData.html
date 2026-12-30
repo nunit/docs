@@ -287,6 +287,14 @@ returned a plain <code>TestCaseData</code>, and <code>Returns</code> took an <co
 <p>The <code>SetArgDisplayNames</code> method has an overload that accepts <code>object[]</code> instead of <code>string[]</code>. Objects passed to
 this overload are automatically formatted using NUnit's value formatting logic, which is the same logic used for
 default test names.</p>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p>Before NUnit 5.1, this overload formatted some values differently from default test names. From NUnit 5.1, the names
+are the same, so test names change where the two formats differed: for example <code>&quot;&quot;</code> instead of <code>&lt;string.Empty&gt;</code>, <code>1L</code>
+instead of <code>1</code>, <code>byte.MaxValue</code> instead of <code>255</code> and <code>[1, 2]</code> instead of <code>&lt; 1, 2 &gt;</code>. Update test filters and result
+history that use the old names. <code>SetArgDisplayNames(params string[])</code> is not affected. This also applies to
+<code>TestFixtureData</code>.</p>
+</div>
 <pre><code class="lang-csharp" name="SetArgDisplayNamesObjectExample">[TestFixture]
 public class SetArgDisplayNamesObjectTests
 {

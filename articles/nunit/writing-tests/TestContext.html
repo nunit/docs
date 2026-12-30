@@ -339,6 +339,22 @@ public class CustomerTests
     [Test]
     public void CanFormatCustomerName() =&gt; Assert.Pass();
 }
+</code></pre><h3 id="cancellationtoken">CancellationToken</h3>
+<p>Gets the cancellation token of the current test, setup or teardown method. With
+<a class="xref" href="attributes/cancelafter.html"><code>CancelAfter</code></a>, it is cancelled when the timeout expires. A test method can also receive
+the same token as a <code>CancellationToken</code> parameter.</p>
+<p>From NUnit 5.1, the token is cancelled when the test run is stopped, also without <code>CancelAfter</code>. Pass it on to the
+code under test, so a stopped run doesn't wait for tests to finish.</p>
+<pre><code class="lang-csharp" name="CancellationTokenWithoutCancelAfter">public class StopRunTests
+{
+    // No CancelAfter: the token is cancelled only when the test run is stopped
+    [Test]
+    public async Task LongRunningTest(CancellationToken cancellationToken)
+    {
+        await Task.Delay(10, cancellationToken);
+        Assert.That(TestContext.CurrentContext.CancellationToken.IsCancellationRequested, Is.False);
+    }
+}
 </code></pre><h3 id="testdirectory">TestDirectory</h3>
 <p>Gets the full path of the directory containing the current test assembly.</p>
 <h3 id="workdirectory">WorkDirectory</h3>

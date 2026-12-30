@@ -135,6 +135,11 @@ expression.</p>
 <p><img src="../../../../images/nunit-classic-asserts-fails.png" alt="Classic-Assert-Fails"></p>
 <h2 id="what-appears-in-a-failure-message">What appears in a failure message</h2>
 <p>A failed assertion reports the constraint's message and the stack trace of the assertion.</p>
+<p>From NUnit 5.1, the stack trace shows only your own code. Earlier versions removed only the assert frames at the top
+and cut the trace at the reflection call. Now NUnit leaves out all its own frames and the .NET plumbing between them:
+reflection calls, the async state machine and awaiter frames, and thread start-up. Frames of .NET methods that your
+code calls are kept. On .NET Framework, an async method shows as <code>Fixture.Method()</code> instead of its state machine
+<code>Fixture.&lt;Method&gt;d__8.MoveNext()</code>. This applies to assertion failures, warnings and unexpected exceptions.</p>
 <p>If a test fails with an unexpected exception, NUnit reports the exception's type and message, the entries in its
 <code>Exception.Data</code>, its public properties, and the same for every inner exception. This is a handy way to attach context,
 such as the row being processed, without writing any logging code:</p>

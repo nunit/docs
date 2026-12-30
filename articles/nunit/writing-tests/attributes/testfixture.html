@@ -234,7 +234,45 @@ public class ParameterizedTestFixture
         }
     }
 }
-</code></pre><h2 id="generic-test-fixtures">Generic Test Fixtures</h2>
+</code></pre><h3 id="full-names-of-parameterized-methods">Full names of parameterized methods</h3>
+<p>A parameterized method (<code>[TestCase]</code>, <code>[TestCaseSource]</code>, <code>[Theory]</code>, <code>[Values]</code> and so on) in a parameterized fixture
+(<code>[TestFixture(args)]</code> or <code>[TestFixtureSource]</code>) becomes a suite that groups its test cases. From NUnit 5.1, the
+<code>FullName</code> of that suite includes the fixture arguments, the same way the fixture and its test cases already do.</p>
+<pre><code class="lang-csharp" name="ParameterizedMethodFullName">[TestFixture(&quot;en-US&quot;)]
+[TestFixture(&quot;nb-NO&quot;)]
+public class FormattingTests
+{
+    private readonly string _culture;
+
+    public FormattingTests(string culture)
+    {
+        _culture = culture;
+    }
+
+    // From NUnit 5.1, the full name of the node that groups these test cases includes the fixture arguments:
+    //   MyNamespace.FormattingTests(&quot;en-US&quot;).FormatsNumber
+    // Earlier versions used MyNamespace.FormattingTests.FormatsNumber for every fixture instance.
+    // The test cases themselves are named as before:
+    //   MyNamespace.FormattingTests(&quot;en-US&quot;).FormatsNumber(1)
+    [TestCase(1)]
+    [TestCase(2)]
+    public void FormatsNumber(int number)
+    {
+        Assert.That(number.ToString(new System.Globalization.CultureInfo(_culture)), Is.Not.Empty);
+    }
+}
+</code></pre>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p>Anything that matches on the old suite name no longer finds it. This includes test filters such as
+<code>dotnet test --filter FullyQualifiedName=...</code>, nunit-console <code>--where &quot;test == ...&quot;</code> and <code>--test=...</code>, and tools that
+read the <code>fullname</code> attribute of <code>test-suite type=&quot;ParameterizedMethod&quot;</code> in the result XML. A filter that matches
+nothing does not fail: <code>dotnet test</code> reports &quot;No test matches the given testcase filter&quot; and exits with code 0. To
+fix a filter, add the fixture arguments, or use <code>FullyQualifiedName~MyNamespace.MyFixture</code> to match all fixture
+instances. Fixtures without arguments, plain <code>[Test]</code> methods, the full names of the test cases and filters on <code>Name</code>
+are not affected.</p>
+</div>
+<h2 id="generic-test-fixtures">Generic Test Fixtures</h2>
 <p>You may also use a generic class as a test fixture. In order for NUnit to instantiate the fixture, you must either
 specify the types to be used as arguments to <code>TestFixtureAttribute</code> or use the named parameter <code>TypeArgs</code> to
 specify them. NUnit will construct a separate instance of the fixture for each <code>TestFixtureAttribute</code> you provide.</p>

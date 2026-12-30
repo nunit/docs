@@ -113,6 +113,52 @@ public void InstanceOfTypeConstraint_Examples()
     Assert.That(&quot;Hello&quot;, Is.Not.InstanceOf&lt;int&gt;());
     Assert.That((string?)null, Is.Not.InstanceOf&lt;string&gt;());        // null is not an instance of any type
 }
+</code></pre><h2 id="union-types">Union types</h2>
+<div class="NOTE">
+<h5>Note</h5>
+<p>Union types need .NET 11 or later and C# 15.</p>
+</div>
+<p>From NUnit 5.1, <code>Is.InstanceOf</code> tests the value a union type holds, not the union object. A failure message shows
+the type of that value.</p>
+<p>A union type is a C# 15 <code>union</code> declaration:</p>
+<pre><code class="lang-csharp" name="UnionTypeDeclaration">public record Cat(string Name);
+public record Dog(string Name);
+
+public union Pet(Cat, Dog);
+</code></pre>
+<p>NUnit also supports a custom union type: a type with the <code>[Union]</code> attribute, a public <code>object Value</code> property and a
+public constructor with one parameter for each member type.</p>
+<pre><code class="lang-csharp" name="CustomUnionTypeDeclaration">// NUnit recognizes a custom union type by the [Union] attribute, a public `object Value` property
+// and one public single-parameter constructor for each member type
+[Union]
+public sealed class Shape
+{
+    public Shape(double radius) =&gt; Value = radius;
+    public Shape(string name) =&gt; Value = name;
+
+    public object? Value { get; }
+}
+</code></pre><pre><code class="lang-csharp" name="UnionTypeConstraintExamples">[Test]
+public void TypeConstraintsTestTheValueInTheUnion()
+{
+    Pet pet = new Cat(&quot;Tom&quot;);
+
+    // Is.InstanceOf, Is.TypeOf and Is.AssignableTo test the value the union holds
+    Assert.That(pet, Is.InstanceOf&lt;Cat&gt;());
+    Assert.That(pet, Is.TypeOf&lt;Cat&gt;());
+    Assert.That(pet, Is.AssignableTo&lt;Cat&gt;());
+    Assert.That(pet, Is.Not.InstanceOf&lt;Dog&gt;());
+
+    // A member type is assignable to the union type
+    Assert.That(new Dog(&quot;Rex&quot;), Is.AssignableTo&lt;Pet&gt;());
+
+    // Is.AssignableFrom tests the union type itself: it can be created from each member type
+    Assert.That(pet, Is.AssignableFrom&lt;Cat&gt;());
+    Assert.That(pet, Is.AssignableFrom&lt;Dog&gt;());
+
+    // Custom union types work the same way
+    Assert.That(new Shape(2.5), Is.TypeOf&lt;double&gt;());
+}
 </code></pre><h2 id="notes">Notes</h2>
 <ol>
 <li><code>Is.InstanceOf&lt;T&gt;()</code> is equivalent to C#'s <code>value is T</code> expression.</li>

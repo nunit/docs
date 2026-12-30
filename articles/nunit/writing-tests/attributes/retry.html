@@ -123,11 +123,17 @@
 <td>An array of exception types that trigger a retry when thrown. These are in addition to the normal behavior of retrying only on an assertion failure.</td>
 <td><code>[]</code> (empty array)</td>
 </tr>
+<tr>
+<td><code>TryCount</code></td>
+<td><code>int</code></td>
+<td>Read-only. The <code>tryCount</code> passed to the constructor. For runners that retry tests NUnit doesn't run itself.</td>
+<td></td>
+</tr>
 </tbody>
 </table>
 <div class="NOTE">
 <h5>Note</h5>
-<p>The <code>RetryExceptions</code> property was added in <strong>NUnit 4.5.0</strong>.</p>
+<p>The <code>RetryExceptions</code> property was added in <strong>NUnit 4.5.0</strong>. The <code>TryCount</code> property was added in <strong>NUnit 5.1</strong>.</p>
 </div>
 <h2 id="applies-to">Applies To</h2>
 <table>
@@ -202,6 +208,28 @@ public sealed class Retry
 
         await Task.Delay(delayInMilliseconds, cancellationToken); // Simulate a delay that may exceed
         return &quot;Actual Result&quot;; // Simulate a response
+    }
+}
+</code></pre><h3 id="reading-the-try-count">Reading the try count</h3>
+<p>From NUnit 5.1, a runner that retries tests itself, for example coroutine tests in Unity, can read the try count from
+the <code>TryCount</code> property instead of from a private field:</p>
+<pre><code class="lang-csharp" name="RetryTryCount">[TestFixture]
+public sealed class RetryTryCount
+{
+    [Test, Retry(3)]
+    public void FlakyTest()
+    {
+        Assert.Pass();
+    }
+
+    [Test]
+    public void RunnerReadsTheTryCount()
+    {
+        // A runner that retries tests itself can read the try count of the attribute
+        var method = typeof(RetryTryCount).GetMethod(nameof(FlakyTest))!;
+        var retry = method.GetCustomAttributes(typeof(RetryAttribute), false).Cast&lt;RetryAttribute&gt;().Single();
+
+        Assert.That(retry.TryCount, Is.EqualTo(3));
     }
 }
 </code></pre><h2 id="notes">Notes</h2>

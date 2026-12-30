@@ -119,7 +119,29 @@ public void UniqueItemsConstraint_Examples()
     Assert.That(new[] { &quot;Alice&quot;, &quot;ALICE&quot; }, Is.Unique);               // Passes: different case
     Assert.That(new[] { &quot;Alice&quot;, &quot;ALICE&quot; }, Is.Not.Unique.IgnoreCase); // Passes: same when ignoring case
 }
-</code></pre><h2 id="notes">Notes</h2>
+</code></pre><h3 id="tuples-keyvaluepair-and-dictionaryentry">Tuples, KeyValuePair and DictionaryEntry</h3>
+<p>From NUnit 5.1, tuples, <code>KeyValuePair</code> and <code>DictionaryEntry</code> items are compared part by part with NUnit's equality
+rules, the same way <code>Is.EqualTo</code> compares them. <code>IgnoreCase</code> applies to string and char parts, <code>IgnoreWhiteSpace</code> and
+<code>IgnoreLineEndingFormat</code> to string parts, and parts that are collections are compared by content.</p>
+<pre><code class="lang-csharp" name="UniqueItemsConstraintTupleExamples">[Test]
+public void UniqueItemsConstraint_TupleExamples()
+{
+    // Tuples are compared part by part, the same way Is.EqualTo compares them
+    var people = new[] { (&quot;Alice&quot;, 30), (&quot;ALICE&quot;, 30) };
+    Assert.That(people, Is.Unique);
+    Assert.That(people, Is.Not.Unique.IgnoreCase);
+
+    // Parts that are collections are compared by content
+    var lists = new[] { (new[] { 1, 2 }, &quot;a&quot;), (new[] { 1, 2 }, &quot;a&quot;) };
+    Assert.That(lists, Is.Not.Unique);
+}
+</code></pre>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p>Assertions that passed before NUnit 5.1 can now fail. If such an assertion fails after upgrading, the collection
+really does contain items that NUnit considers equal.</p>
+</div>
+<h2 id="notes">Notes</h2>
 <ol>
 <li>An empty collection is considered unique (no duplicates possible).</li>
 <li>Duplicates are determined using the default equality comparer unless a custom comparer is specified.</li>

@@ -112,6 +112,7 @@
 <tr>
 <th>Test Methods</th>
 <th>Test Fixtures (Classes)</th>
+<th>Setup and Teardown Methods</th>
 <th>Assembly</th>
 </tr>
 </thead>
@@ -119,13 +120,15 @@
 <tr>
 <td>✅</td>
 <td>✅</td>
+<td>✅ (<em>NUnit 5.1+</em>)</td>
 <td>❌</td>
 </tr>
 </tbody>
 </table>
 <div class="NOTE">
 <h5>Note</h5>
-<p>Applying <code>CancelAfter</code> to a fixture sets the default timeout for tests in that fixture unless overridden at method level.</p>
+<p>Applying <code>CancelAfter</code> to a fixture sets the default timeout for tests in that fixture unless overridden at method level.
+From NUnit 5.1, it also sets the timeout for the fixture's <code>OneTimeSetUp</code> and <code>OneTimeTearDown</code> methods.</p>
 </div>
 <h2 id="background">Background</h2>
 <p>For .NET Core and later,
@@ -152,6 +155,19 @@ test cases. When using the console runner, it is also possible to specify a defa
 <p>When used on test methods, NUnit automatically adds an extra argument to your method containing the NUnit
 <code>CancellationToken</code>. If you want to check for cancellation in <code>SetUp</code> methods, you can use
 <code>TestContext.CurrentContext.CancellationToken</code></p>
+<h3 id="setup-and-teardown-methods">Setup and teardown methods</h3>
+<p>From NUnit 5.1, <code>CancelAfter</code> can be placed on a <code>SetUp</code>, <code>TearDown</code>, <code>OneTimeSetUp</code> or <code>OneTimeTearDown</code> method.
+Earlier versions ignored it there. The timeout applies to that method only. The method gets its own token, as a
+<code>CancellationToken</code> parameter and as <code>TestContext.CurrentContext.CancellationToken</code>. That token is linked to the token
+of the test or fixture, so the shortest timeout wins.</p>
+<p>From NUnit 5.1, <code>CancelAfter</code> on a fixture or a <code>SetUpFixture</code> also covers its one-time phases. All <code>OneTimeSetUp</code>
+methods share one token, and the fixture constructor runs under it too. All <code>OneTimeTearDown</code> methods share a new
+token, so cleanup still runs after <code>OneTimeSetUp</code> or a test was cancelled.</p>
+<h3 id="stopping-a-test-run">Stopping a test run</h3>
+<p>From NUnit 5.1, tests, setup and teardown methods get a cancellation token also without <code>CancelAfter</code>. It is
+cancelled when the runner stops the test run (<code>ITestAssemblyRunner.StopRun</code>). A test that observes this token
+stops at once; a test that doesn't runs to the end. <code>CancelAfter</code> tokens are linked to it, so stopping a run cancels
+them too. See <a class="xref" href="../../technical-notes/usage/Time-Sensitive-Tests.html#stopping-a-test-run">Time-Sensitive Tests</a>.</p>
 <h2 id="examples">Examples</h2>
 <p>The <code>CancelAfterAttribute</code> supports cooperative cancellation in several test styles.</p>
 <h3 id="simple-test">Simple test</h3>
@@ -183,6 +199,65 @@ public void TestCaseSourceWithCancellationToken(int a, CancellationToken cancell
     while (!cancellationToken.IsCancellationRequested)
     {
         /* */
+    }
+}
+</code></pre><h3 id="setup-and-teardown-methods-with-their-own-timeout-nunit-51">Setup and teardown methods with their own timeout (<em>NUnit 5.1+</em>)</h3>
+<pre><code class="lang-csharp" name="CancelAfterOnSetUpAndTearDownMethods">public class DatabaseTests
+{
+    // The limit applies to this method only; the method gets its own token
+    [OneTimeSetUp, CancelAfter(5_000)]
+    public async Task StartDatabase(CancellationToken cancellationToken)
+    {
+        await Task.Delay(10, cancellationToken); // Start the database
+    }
+
+    [SetUp, CancelAfter(1_000)]
+    public async Task ResetData(CancellationToken cancellationToken)
+    {
+        await Task.Delay(10, cancellationToken); // Reset the test data
+    }
+
+    [Test]
+    public void QueryReturnsRows()
+    {
+        Assert.Pass();
+    }
+}
+</code></pre><h3 id="fixture-timeout-covering-the-one-time-methods-nunit-51">Fixture timeout covering the one-time methods (<em>NUnit 5.1+</em>)</h3>
+<pre><code class="lang-csharp" name="CancelAfterOnFixtureCoversOneTimeMethods">// The limit applies to each test, to all OneTimeSetUp methods together
+// and to all OneTimeTearDown methods together
+[TestFixture, CancelAfter(2_000)]
+public class ServiceTests
+{
+    [OneTimeSetUp]
+    public async Task StartService()
+    {
+        await Task.Delay(10, TestContext.CurrentContext.CancellationToken);
+    }
+
+    [Test]
+    public async Task ServiceResponds(CancellationToken cancellationToken)
+    {
+        await Task.Delay(10, cancellationToken);
+        Assert.Pass();
+    }
+
+    [OneTimeTearDown]
+    public async Task StopService()
+    {
+        // A new token, so cleanup can still run after a cancelled OneTimeSetUp or test
+        await Task.Delay(10, TestContext.CurrentContext.CancellationToken);
+    }
+}
+</code></pre><h3 id="cancellation-token-without-cancelafter-nunit-51">Cancellation token without <code>CancelAfter</code> (<em>NUnit 5.1+</em>)</h3>
+<pre><code class="lang-csharp" name="CancellationTokenWithoutCancelAfter">public class StopRunTests
+{
+    // No CancelAfter: the token is cancelled only when the test run is stopped
+    [Test]
+    public async Task LongRunningTest(CancellationToken cancellationToken)
+    {
+        await Task.Delay(10, cancellationToken);
+        Assert.That(TestContext.CurrentContext.CancellationToken.IsCancellationRequested, Is.False);
     }
 }
 </code></pre><h2 id="notes">Notes</h2>

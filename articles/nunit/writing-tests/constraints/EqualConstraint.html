@@ -142,6 +142,22 @@ public void EqualConstraint_Numerics()
     Assert.That(5.5, Is.EqualTo(5).Within(0.5));
     Assert.That(5.5, Is.EqualTo(5).Within(10).Percent);
 }
+</code></pre>
+<p>From NUnit 5.1, <code>Int128</code>, <code>UInt128</code> and <code>Half</code> are compared like the other numeric types: with each other, with the
+other numeric types, with a tolerance and in the comparison constraints such as <code>Is.GreaterThan</code> and <code>Is.InRange</code>.</p>
+<pre><code class="lang-csharp" name="EqualConstraintNewNumerics">[Test]
+public void CompareNewNumericTypes()
+{
+    // Int128, UInt128 and Half compare with the other numeric types like int and double do
+    Assert.That((Int128)42, Is.EqualTo(42));
+    Assert.That((UInt128)42, Is.EqualTo(42L));
+    Assert.That((Half)1.5, Is.EqualTo(1.5));
+
+    // Tolerances and comparison constraints work too
+    Assert.That((Half)0.1, Is.EqualTo(0.1).Within(0.001));
+    Assert.That(Int128.MaxValue, Is.GreaterThan(long.MaxValue));
+    Assert.That((UInt128)10, Is.InRange(5, 15));
+}
 </code></pre><h2 id="comparing-floating-point-values">Comparing Floating Point Values</h2>
 <p>Values of type float and double are normally compared using a tolerance specified by the <code>Within</code> modifier. The
 special values PositiveInfinity, NegativeInfinity and NaN compare as equal to themselves.</p>
