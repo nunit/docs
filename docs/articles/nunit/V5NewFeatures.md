@@ -150,10 +150,10 @@ Added in **NUnit 5.1**. Issues [#5583](https://github.com/nunit/nunit/issues/558
 * **Why:** A C# 15 union type wraps the value it holds. A constraint that looks at the union object instead of that
   value gives an answer you don't expect: a `Pet` union that holds a `Cat` isn't an instance of `Cat`, and a union
   that holds nothing isn't `null`.
-* **What's new:** `Is.InstanceOf`, `Is.TypeOf`, `Is.AssignableTo`, `Is.Null` and `Is.Default` test the value a union
-  holds, and failure messages show the type of that value. `Is.AssignableFrom` is true for each member type of the
-  union. This works for `union` declarations and for custom union types marked with `[Union]`. Union types need
-  .NET 11 or later and C# 15.
+* **What's new:** `Is.InstanceOf`, `Is.TypeOf` and `Is.AssignableTo` test the value a union holds, and failure
+  messages show the type of that value. `Is.Null` and `Is.Default` pass only when the union holds no value.
+  `Is.AssignableFrom` is true for each member type of the union. This works for `union` declarations and for custom
+  union types marked with `[Union]`. Union types need .NET 11 or later and C# 15.
 
 ```csharp
 public record Cat(string Name);
