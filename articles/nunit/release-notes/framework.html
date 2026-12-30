@@ -89,26 +89,31 @@
 <!-- markdownlint-disable-file MD033 -->
 <!-- markdownlint-disable-file MD060 -->
 
-<h2 id="nunit-510-beta1---december-6-2026">NUnit 5.1.0-beta.1 - December 6, 2026</h2>
-<p>There are 53 issues fixed in this release.</p>
-<p>This is a beta of NUnit 5.1, a feature release. Please try it and report any problems before the final 5.1.0.</p>
-<p>Cancellation is the main theme. <code>CancelAfter</code> now also works on <code>SetUp</code>, <code>TearDown</code>, <code>OneTimeSetUp</code> and
-<code>OneTimeTearDown</code> methods. A new global cancellation token, available as <code>TestContext.CurrentContext.CancellationToken</code>
-or as a <code>CancellationToken</code> parameter, is cancelled when a test run is stopped, so tests that observe it stop at once.</p>
+<h2 id="nunit-510---december-31-2026">NUnit 5.1.0 - December 31, 2026</h2>
+<p>There are 75 issues fixed in this release.</p>
+<p>This is a feature release. Cancellation is the main theme. <code>CancelAfter</code> now also works on <code>SetUp</code>, <code>TearDown</code>,
+<code>OneTimeSetUp</code> and <code>OneTimeTearDown</code> methods. A new global cancellation token, available as
+<code>TestContext.CurrentContext.CancellationToken</code> or as a <code>CancellationToken</code> parameter, is cancelled when a test run is
+stopped, so tests that observe it stop at once.</p>
 <p>NUnit 5.1 supports C# 15 union types in <code>Is.Null</code>, <code>Is.Default</code>, <code>Is.InstanceOf</code>, <code>Is.TypeOf</code>, <code>Is.AssignableTo</code> and
 <code>Is.AssignableFrom</code>. Numeric assertions handle <code>Int128</code>, <code>UInt128</code> and <code>Half</code> like the other numeric types, and a series
-of fixes makes comparisons between mixed numeric types, and with tolerances, give the right result.</p>
+of fixes makes comparisons between mixed numeric types, and with tolerances, give the right result. NativeAOT support is
+better: async tests, <code>Is.EqualTo</code> and the collection constraints now work there.</p>
 <p>Tests can now be partitioned by fixture, <code>TestFixtureData</code> can set categories, descriptions and properties, stack traces
-of failures show only your own code, and <code>RetryAttribute</code> exposes its try count. Bug fixes include a hang in parallel
-runs, <code>DependsOnFixture</code> ordering, async tests under NativeAOT and a crash in <code>CancelAfter</code>.</p>
+of failures show only your own code, <code>RetryAttribute</code> exposes its try count, and a test host can accept methods with
+return types it runs itself. Assertion messages format values the same way in every culture and show non-printable
+characters. Bug fixes include a hang in parallel runs, <code>DependsOnFixture</code> ordering, a crash in <code>CancelAfter</code> and two
+NUnit 5.0 discovery regressions with generic fixtures.</p>
 <h3 id="enhancements">Enhancements</h3>
 <ul>
+<li><a href="https://github.com/nunit/nunit/issues/5630">5630</a> TestProgressReporter creates a new XmlWriter for every event. Thanks to <a href="https://github.com/lahma">Marko Lahma</a> for <a href="https://github.com/nunit/nunit/pull/5629">PR 5629</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5628">5628</a> Add union support to <code>AssignableTo</code> and <code>AssignableFrom</code>. Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5599">PR 5599</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5612">5612</a> Support CancelAfter on SetUp, TearDown, OneTimeSetUp and OneTimeTearDown methods. Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5613">PR 5613</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5598">5598</a> Add support for C#15 Unions in Is.Null and Is.Default. Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5599">PR 5599</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5597">5597</a> Remove &quot;ROTOR&quot; and &quot;SSCLI&quot; from list of explicitly targetable platforms. Thanks to NUnit Team member <a href="https://github.com/stevenaw">Steven Weerdenburg</a> for <a href="https://github.com/nunit/nunit/pull/5603">PR 5603</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5583">5583</a> Add support for C#15 Unions in Is.InstanceOf and Is.TypeOf. Thanks to NUnit Team member <a href="https://github.com/stevenaw">Steven Weerdenburg</a> for <a href="https://github.com/nunit/nunit/pull/5594">PR 5594</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5565">5565</a> Expose RetryAttribute's try count as a read-only property. Thanks to <a href="https://github.com/tomekpaszek">Tomek</a> for <a href="https://github.com/nunit/nunit/pull/5567">PR 5567</a></li>
+<li><a href="https://github.com/nunit/nunit/issues/5564">5564</a> Let a test host accept test and setup methods with custom return types. Thanks to <a href="https://github.com/tomekpaszek">Tomek</a> for <a href="https://github.com/nunit/nunit/pull/5604">PR 5604</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5452">5452</a> Skip creating a PartitionFilter when passing a partition count of 1. Thanks to <a href="https://github.com/nurullahturkoglu">Nurullah Türkoğlu</a> for <a href="https://github.com/nunit/nunit/pull/5455">PR 5455</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5433">5433</a> Support type coercion of new numerics for failed assertions. Thanks to NUnit Team member <a href="https://github.com/stevenaw">Steven Weerdenburg</a> for <a href="https://github.com/nunit/nunit/pull/5446">PR 5446</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5432">5432</a> Support type coercion of new numerics for greaterthan/lessthan. Thanks to NUnit Team member <a href="https://github.com/stevenaw">Steven Weerdenburg</a> for <a href="https://github.com/nunit/nunit/pull/5488">PR 5488</a></li>
@@ -121,29 +126,117 @@ runs, <code>DependsOnFixture</code> ordering, async tests under NativeAOT and a 
 </ul>
 <h3 id="bug-fixes">Bug fixes</h3>
 <ul>
-<li><a href="https://github.com/nunit/nunit/issues/5577">5577</a> <code>CancelAfter</code> can crash the test host with <code>ObjectDisposedException</code> when the timeout expires as the test ends. Thanks to <a href="https://github.com/Rimaz17">Rimaz Saththar</a> for <a href="https://github.com/nunit/nunit/pull/5581">PR 5581</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5561">5561</a> When SuccessException is thrown by Assert.Pass, the CurrentResult is set to Inconclusive. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5519">PR 5519</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5554">5554</a> Async tests are Invalid under NativeAOT. Thanks to <a href="https://github.com/tomekpaszek">Tomek</a> for <a href="https://github.com/nunit/nunit/pull/5555">PR 5555</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5539">5539</a> Numerics.AreEqual compares decimal with double/float/Half differently than Compare. Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5540">PR 5540</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5526">5526</a> GreaterThan/LessThan (OrEqualTo) assertions can fail when the tolerance range exceeds type bounds on integral types. Thanks to NUnit Team member <a href="https://github.com/stevenaw">Steven Weerdenburg</a> for <a href="https://github.com/nunit/nunit/pull/5488">PR 5488</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5523">5523</a> A warning in OneTimeTearDown hides a child test failure in the fixture result. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5527">PR 5527</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5521">5521</a> <code>Reflect.InvokeMethod</code> does not unwrap <code>TargetInvocationException</code> when stack traces lack method names. Thanks to <a href="https://github.com/tomekpaszek">Tomek</a> for <a href="https://github.com/nunit/nunit/pull/5524">PR 5524</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5520">5520</a> <code>Assert.Catch(Action, string, params object[])</code> fails for derived exceptions. Thanks to <a href="https://github.com/tomekpaszek">Tomek</a> for <a href="https://github.com/nunit/nunit/pull/5525">PR 5525</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5518">5518</a> Assert.Warn does not set TestContext.CurrentContext.Result.Message until the test ends. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5522">PR 5522</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5517">5517</a> Assert.Inconclusive with message does not set the TestContext.CurrentResult.Message property. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5519">PR 5519</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5507">5507</a> Numeric comparison with Tolerance can give wrong results. Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5541">PR 5541</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5494">5494</a> TestSuite.Copy() loses TypeInfo and fixture state, so copied fixtures skip OneTimeSetUp/OneTimeTearDown. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5495">PR 5495</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5479">5479</a> DependsOnFixture skips dependent fixture under ParallelWorkItemDispatcher (default). Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5483">PR 5483</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5478">5478</a> DependsOnFixture ignored when namespace suite's first child is not a fixture. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5483">PR 5483</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5472">5472</a> Mixed signed and unsigned comparison can throw OverflowException. Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5534">PR 5534</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5468">5468</a> StopOnError keeps running already dispatched WorkItems. Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5469">PR 5469</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5447">5447</a> Parallel run hangs: ParallelShift left active with no work while NonParallelQueue is paused (shift handover race). Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5451">PR 5451</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5434">5434</a> <code>[Repeat]</code> attribute loses exception message+stack when an exception is thrown manually. Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5439">PR 5439</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5420">5420</a> Numeric underflow when writing message for failed equals assertions of unsigned values with tolerance. Thanks to <a href="https://github.com/Nacl-HCl">Evan Li</a> for <a href="https://github.com/nunit/nunit/pull/5476">PR 5476</a></li>
-<li><a href="https://github.com/nunit/nunit/issues/5340">5340</a> The numeric type coercion should include all built-in numeric types. Thanks to NUnit Team member <a href="https://github.com/stevenaw">Steven Weerdenburg</a> for <a href="https://github.com/nunit/nunit/pull/5446">PR 5446</a></li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5673">5673</a> Discovery regression: NUnit accepts a top-level open generic fixture without type arguments. Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5680">PR 5680</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5660">5660</a> NUnit 5 discovers an unannotated nested generic helper as a fixture. Thanks to <a href="https://github.com/BrightLight">Markus Hastreiter</a> for <a href="https://github.com/nunit/nunit/pull/5661">PR 5661</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5658">5658</a> Collection constraints throw &quot;missing native code&quot; for value types under NativeAOT. Thanks to <a href="https://github.com/rolfbjarne">Rolf Bjarne Kvinge</a> for <a href="https://github.com/nunit/nunit/pull/5659">PR 5659</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5655">5655</a> <code>Is.EqualTo</code> throws <code>NullReferenceException</code> for <code>ArraySegment&lt;T&gt;</code> under NativeAOT. Thanks to <a href="https://github.com/rolfbjarne">Rolf Bjarne Kvinge</a> for <a href="https://github.com/nunit/nunit/pull/5656">PR 5656</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5646">5646</a> <code>Is.EqualTo</code> fails for <code>IEquatable&lt;T&gt;</code> types under NativeAOT. Thanks to <a href="https://github.com/rolfbjarne">Rolf Bjarne Kvinge</a> for <a href="https://github.com/nunit/nunit/pull/5645">PR 5645</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5642">5642</a> Assertion messages format some value types with the current culture. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5668">PR 5668</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5641">5641</a> Assertion messages show 1E+20.0d for doubles and floats with an exponent. Thanks to <a href="https://github.com/joshbarros">Josué Barros</a> for <a href="https://github.com/nunit/nunit/pull/5653">PR 5653</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5640">5640</a> SetArgDisplayNames(params object[]) does not format values like default test names. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5643">PR 5643</a></p>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p><code>SetArgDisplayNames(params object[])</code> now formats values the same way as default test names, as its documentation says. Test names change where the two formats differ, for example <code>&quot;&quot;</code> instead of <code>&lt;string.Empty&gt;</code>, <code>1L</code> instead of <code>1</code>, <code>byte.MaxValue</code> instead of <code>255</code> and <code>[1, 2]</code> instead of <code>&lt; 1, 2 &gt;</code>. Update test filters and result history that use the old names. <code>SetArgDisplayNames(params string[])</code> is not affected.</p>
+</div>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5624">5624</a> Results of nested tests in a skipped fixture are added to the fixture, not their own suite. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5623">PR 5623</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5621">5621</a> Dependency-blocked tests do not emit a TestFinished event when skipped. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5623">PR 5623</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5620">5620</a> Is.Unique.IgnoreCase misses duplicates when the element type is char?. Thanks to <a href="https://github.com/Maneet7805">Maneet Arvind Mehta</a> for <a href="https://github.com/nunit/nunit/pull/5626">PR 5626</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5615">5615</a> Is.Unique ignores IgnoreCase and collection equality for tuple parts. Thanks to <a href="https://github.com/tomekpaszek">Tomek</a> for <a href="https://github.com/nunit/nunit/pull/5606">PR 5606</a></p>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p><strong>Behavior change in <code>Is.Unique</code> for tuples, <code>KeyValuePair</code> and <code>DictionaryEntry</code>.</strong> These items are now compared part by part with NUnit's equality rules, the same way <code>Is.EqualTo</code> compares them. Assertions that passed before can now fail:</p>
+<ul>
+<li><code>Is.Unique.IgnoreCase</code> (and <code>IgnoreWhiteSpace</code>, <code>IgnoreLineEndingFormat</code>) now applies to string and char parts. <code>new[] { (&quot;A&quot;, 1), (&quot;a&quot;, 1) }</code> is no longer unique with <code>IgnoreCase</code>.</li>
+<li>Parts that are collections are compared by content. <code>new[] { (new[] { 1 }, 1), (new[] { 1 }, 1) }</code> is no longer unique.</li>
+</ul>
+<p>If such an assertion starts to fail after upgrading, the collection really does contain items that NUnit considers equal.</p>
+</div>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5605">5605</a> Is.Unique ignores DefaultFloatingPointTolerance for double[] but not object[]. Thanks to <a href="https://github.com/tomekpaszek">Tomek</a> for <a href="https://github.com/nunit/nunit/pull/5607">PR 5607</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5577">5577</a> <code>CancelAfter</code> can crash the test host with <code>ObjectDisposedException</code> when the timeout expires as the test ends. Thanks to <a href="https://github.com/Rimaz17">Rimaz Saththar</a> for <a href="https://github.com/nunit/nunit/pull/5581">PR 5581</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5561">5561</a> When SuccessException is thrown by Assert.Pass, the CurrentResult is set to Inconclusive. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5519">PR 5519</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5554">5554</a> Async tests are Invalid under NativeAOT. Thanks to <a href="https://github.com/tomekpaszek">Tomek</a> for <a href="https://github.com/nunit/nunit/pull/5555">PR 5555</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5539">5539</a> Numerics.AreEqual compares decimal with double/float/Half differently than Compare. Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5540">PR 5540</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5526">5526</a> GreaterThan/LessThan (OrEqualTo) assertions can fail when the tolerance range exceeds type bounds on integral types. Thanks to NUnit Team member <a href="https://github.com/stevenaw">Steven Weerdenburg</a> for <a href="https://github.com/nunit/nunit/pull/5488">PR 5488</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5523">5523</a> A warning in OneTimeTearDown hides a child test failure in the fixture result. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5527">PR 5527</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5521">5521</a> <code>Reflect.InvokeMethod</code> does not unwrap <code>TargetInvocationException</code> when stack traces lack method names. Thanks to <a href="https://github.com/tomekpaszek">Tomek</a> for <a href="https://github.com/nunit/nunit/pull/5524">PR 5524</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5520">5520</a> <code>Assert.Catch(Action, string, params object[])</code> fails for derived exceptions. Thanks to <a href="https://github.com/tomekpaszek">Tomek</a> for <a href="https://github.com/nunit/nunit/pull/5525">PR 5525</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5518">5518</a> Assert.Warn does not set TestContext.CurrentContext.Result.Message until the test ends. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5522">PR 5522</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5517">5517</a> Assert.Inconclusive with message does not set the TestContext.CurrentResult.Message property. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5519">PR 5519</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5507">5507</a> Numeric comparison with Tolerance can give wrong results. Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5541">PR 5541</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5494">5494</a> TestSuite.Copy() loses TypeInfo and fixture state, so copied fixtures skip OneTimeSetUp/OneTimeTearDown. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5495">PR 5495</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5479">5479</a> DependsOnFixture skips dependent fixture under ParallelWorkItemDispatcher (default). Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5483">PR 5483</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5478">5478</a> DependsOnFixture ignored when namespace suite's first child is not a fixture. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5483">PR 5483</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5472">5472</a> Mixed signed and unsigned comparison can throw OverflowException. Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5534">PR 5534</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5468">5468</a> StopOnError keeps running already dispatched WorkItems. Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5469">PR 5469</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5447">5447</a> Parallel run hangs: ParallelShift left active with no work while NonParallelQueue is paused (shift handover race). Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5451">PR 5451</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5434">5434</a> <code>[Repeat]</code> attribute loses exception message+stack when an exception is thrown manually. Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5439">PR 5439</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5420">5420</a> Numeric underflow when writing message for failed equals assertions of unsigned values with tolerance. Thanks to <a href="https://github.com/Nacl-HCl">Evan Li</a> for <a href="https://github.com/nunit/nunit/pull/5476">PR 5476</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/5340">5340</a> The numeric type coercion should include all built-in numeric types. Thanks to NUnit Team member <a href="https://github.com/stevenaw">Steven Weerdenburg</a> for <a href="https://github.com/nunit/nunit/pull/5446">PR 5446</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/4826">4826</a> Invalid character in test name. Thanks to <a href="https://github.com/22403423-TiagoSantos">Tiago Santos</a> for <a href="https://github.com/nunit/nunit/pull/5672">PR 5672</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/3678">3678</a> (Bug) Assertion Doesn't Handle Non-printable Characters Correctly in Message. Thanks to <a href="https://github.com/wojszott">Wojciech Szott</a> for <a href="https://github.com/nunit/nunit/pull/5633">PR 5633</a></p>
+</li>
+<li><p><a href="https://github.com/nunit/nunit/issues/2363">2363</a> ParameterizedMethod fullname does not contain TestFixtureSource parameters. Thanks to <a href="https://github.com/22403423-TiagoSantos">Tiago Santos</a> for <a href="https://github.com/nunit/nunit/pull/5627">PR 5627</a></p>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p><strong>Behaviour change.</strong> A parameterized method (<code>[TestCase]</code>, <code>[TestCaseSource]</code>, <code>[Theory]</code>, <code>[Values]</code> etc.) in a parameterized fixture (<code>[TestFixture(args)]</code> or <code>[TestFixtureSource]</code>) becomes a suite node that groups its test cases. That node's <code>FullName</code> now includes the fixture arguments, the same way the fixture and its test cases already do:</p>
+<ul>
+<li>Before: <code>MyNamespace.MyFixture.MyMethod</code></li>
+<li>After: <code>MyNamespace.MyFixture(&quot;arg&quot;).MyMethod</code></li>
+</ul>
+<p>Anything that matches on the old suite name no longer finds it. This includes:</p>
+<ul>
+<li>test filters: <code>dotnet test --filter FullyQualifiedName=...</code> or <code>~...</code>, nunit-console <code>--where &quot;test == ...&quot;</code> and <code>--test=...</code>, NUnitLite <code>--test=...</code></li>
+<li>tools that read the <code>fullname</code> attribute of <code>test-suite type=&quot;ParameterizedMethod&quot;</code> in the result XML</li>
+</ul>
+<p>A filter that no longer matches anything does not fail. <code>dotnet test</code> reports &quot;No test matches the given testcase filter&quot; and exits with code 0. A CI filter that uses the old name can therefore run no tests without anyone noticing.</p>
+<p>Not affected:</p>
+<ul>
+<li>fixtures without arguments</li>
+<li>plain <code>[Test]</code> methods</li>
+<li>full names of the individual test cases</li>
+<li>filters on <code>Name</code></li>
+</ul>
+<p><strong>To fix:</strong> add the fixture arguments to the filter, or use <code>~MyNamespace.MyFixture</code> to match all fixture instances.</p>
+</div>
+</li>
 </ul>
 <h3 id="refactorings">Refactorings</h3>
 <ul>
+<li><a href="https://github.com/nunit/nunit/issues/5678">5678</a> Avoid throw-away TestNameGenerator instantiations. Thanks to NUnit Team member <a href="https://github.com/stevenaw">Steven Weerdenburg</a> for <a href="https://github.com/nunit/nunit/pull/5679">PR 5679</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5544">5544</a> Add a generic EqualityAdapter&lt;T&gt;. Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5546">PR 5546</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5503">5503</a> Clarifying names of action targets. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5504">PR 5504</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5501">5501</a> Make loops in Compositeworkitem and Simpleworkitem more intention revealing by wrapping them. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5502">PR 5502</a></li>
@@ -153,10 +246,13 @@ runs, <code>DependsOnFixture</code> ordering, async tests under NativeAOT and a 
 </ul>
 <h3 id="internal-fixes">Internal fixes</h3>
 <ul>
+<li><a href="https://github.com/nunit/nunit/issues/5648">5648</a> Flaky StopRun_WhenTestIsRunning_StopsTest on Windows CI. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5649">PR 5649</a></li>
+<li><a href="https://github.com/nunit/nunit/issues/5636">5636</a> Flaky LargeStringCollection performance test times out on macOS CI. Thanks to NUnit Team member <a href="https://github.com/OsirisTerje">Terje Sandstrom</a> for <a href="https://github.com/nunit/nunit/pull/5637">PR 5637</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5609">5609</a> Flaky test: TestResultSchemaMatches fails with duplicate test ID. Thanks to <a href="https://github.com/Maneet7805">Maneet Arvind Mehta</a> for <a href="https://github.com/nunit/nunit/pull/5611">PR 5611</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5588">5588</a> There  no longer is a separate Fsharp install. Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5589">PR 5589</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5584">5584</a> Re-enable net462 build + tests on Mono under Mac. Thanks to <a href="https://github.com/oznetmaster">Neil Colvin</a> for <a href="https://github.com/nunit/nunit/pull/5585">PR 5585</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5558">5558</a> Remove dependency between build.cake and Directory.Build.props. Thanks to NUnit Team member <a href="https://github.com/manfred-brands">Manfred Brands</a> for <a href="https://github.com/nunit/nunit/pull/5559">PR 5559</a></li>
+<li><a href="https://github.com/nunit/nunit/issues/5556">5556</a> Create simple AOT test suite to validate behaviors. Thanks to <a href="https://github.com/rolfbjarne">Rolf Bjarne Kvinge</a> for <a href="https://github.com/nunit/nunit/pull/5592">PR 5592</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5551">5551</a> Re-enable net462 build + tests on Mono under Linux. Thanks to <a href="https://github.com/oznetmaster">Neil Colvin</a> for <a href="https://github.com/nunit/nunit/pull/5552">PR 5552</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5550">5550</a> Update build to use cake's SymbolPackageFormat flag directly. Thanks to <a href="https://github.com/Serpentina747">Sergiu-Daniel Petrache</a> for <a href="https://github.com/nunit/nunit/pull/5575">PR 5575</a></li>
 <li><a href="https://github.com/nunit/nunit/issues/5548">5548</a> Change assembly &quot;Product&quot; to NUnit 5. Thanks to NUnit Team member <a href="https://github.com/stevenaw">Steven Weerdenburg</a> for <a href="https://github.com/nunit/nunit/pull/5549">PR 5549</a></li>
@@ -181,26 +277,41 @@ runs, <code>DependsOnFixture</code> ordering, async tests under NativeAOT and a 
 <tbody>
 <tr>
 <td><a href="https://github.com/manfred-brands">Manfred Brands</a></td>
+<td>18</td>
 <td>17</td>
-<td>16</td>
-</tr>
-<tr>
-<td><a href="https://github.com/stevenaw">Steven Weerdenburg</a></td>
-<td>14</td>
-<td>11</td>
 </tr>
 <tr>
 <td><a href="https://github.com/OsirisTerje">Terje Sandstrom</a></td>
-<td>10</td>
-<td>8</td>
+<td>16</td>
+<td>13</td>
+</tr>
+<tr>
+<td><a href="https://github.com/stevenaw">Steven Weerdenburg</a></td>
+<td>15</td>
+<td>12</td>
 </tr>
 <tr>
 <td><a href="https://github.com/tomekpaszek">Tomek</a></td>
+<td>7</td>
+<td>7</td>
+</tr>
+<tr>
+<td><a href="https://github.com/rolfbjarne">Rolf Bjarne Kvinge</a></td>
 <td>4</td>
 <td>4</td>
 </tr>
 <tr>
+<td><a href="https://github.com/Maneet7805">Maneet Arvind Mehta</a></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
 <td><a href="https://github.com/oznetmaster">Neil Colvin</a></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td><a href="https://github.com/22403423-TiagoSantos">Tiago Santos</a></td>
 <td>2</td>
 <td>2</td>
 </tr>
@@ -210,7 +321,17 @@ runs, <code>DependsOnFixture</code> ordering, async tests under NativeAOT and a 
 <td>1</td>
 </tr>
 <tr>
-<td><a href="https://github.com/Maneet7805">Maneet Arvind Mehta</a></td>
+<td><a href="https://github.com/joshbarros">Josué Barros</a></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><a href="https://github.com/lahma">Marko Lahma</a></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><a href="https://github.com/BrightLight">Markus Hastreiter</a></td>
 <td>1</td>
 <td>1</td>
 </tr>
@@ -235,9 +356,14 @@ runs, <code>DependsOnFixture</code> ordering, async tests under NativeAOT and a 
 <td>1</td>
 </tr>
 <tr>
+<td><a href="https://github.com/wojszott">Wojciech Szott</a></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
 <td><strong>Total</strong></td>
-<td><strong>53</strong></td>
-<td><strong>47</strong></td>
+<td><strong>75</strong></td>
+<td><strong>68</strong></td>
 </tr>
 </tbody>
 </table>
@@ -248,25 +374,36 @@ Your efforts help make NUnit better for the entire community.</p>
 <p>A special thank you to the following reporters for identifying issues:</p>
 <table>
 <tr>
+<td><a href="https://github.com/CharliePoole">Charlie Poole</a></td>
 <td><a href="https://github.com/cpsnowden">Chris S</a></td>
 <td><a href="https://github.com/crnhrv">Ciaran H</a></td>
 <td><a href="https://github.com/JackUkleja">Jack Ukleja</a></td>
-<td><a href="https://github.com/varnk">Ken V</a></td>
 </tr>
 <tr>
+<td><a href="https://github.com/varnk">Ken V</a></td>
+<td><a href="https://github.com/kv-naveen">kv-naveen</a></td>
 <td><a href="https://github.com/manfred-brands">Manfred Brands</a></td>
+<td><a href="https://github.com/lahma">Marko Lahma</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/BrightLight">Markus Hastreiter</a></td>
 <td><a href="https://github.com/mcichonqa">Michał Cichoń</a></td>
 <td><a href="https://github.com/nyctef">nyctef</a></td>
 <td><a href="https://github.com/provegard">Per Rovegård</a></td>
 </tr>
 <tr>
+<td><a href="https://github.com/rulrok">Reuel Ramos Ribeiro</a></td>
 <td><a href="https://github.com/rprouse">Rob Prouse</a></td>
+<td><a href="https://github.com/rolfbjarne">Rolf Bjarne Kvinge</a></td>
 <td><a href="https://github.com/romanett">romanett</a></td>
-<td><a href="https://github.com/stevenaw">Steven Weerdenburg</a></td>
-<td><a href="https://github.com/tannergooding">Tanner Gooding</a></td>
 </tr>
 <tr>
+<td><a href="https://github.com/stefanrbk">Stefan Kewatt</a></td>
+<td><a href="https://github.com/stevenaw">Steven Weerdenburg</a></td>
+<td><a href="https://github.com/tannergooding">Tanner Gooding</a></td>
 <td><a href="https://github.com/OsirisTerje">Terje Sandstrom</a></td>
+</tr>
+<tr>
 <td><a href="https://github.com/tomekpaszek">Tomek</a></td>
 </tr>
 </table>
@@ -275,38 +412,50 @@ Your efforts help make NUnit better for the entire community.</p>
 <tr>
 <td><a href="https://github.com/adamvoss">Adam Voss</a></td>
 <td><a href="https://github.com/Iceeman76">Benny Antonsson</a></td>
-<td><a href="https://github.com/CharliePoole">CharliePoole</a></td>
+<td><a href="https://github.com/CharliePoole">Charlie Poole</a></td>
 <td><a href="https://github.com/cpsnowden">Chris S</a></td>
 </tr>
 <tr>
+<td><a href="https://github.com/DL444">David Lee</a></td>
 <td><a href="https://github.com/Nacl-HCl">Evan Li</a></td>
 <td><a href="https://github.com/uecasm">Gavin Lambert</a></td>
 <td><a href="https://github.com/JackUkleja">Jack Ukleja</a></td>
-<td><a href="https://github.com/jeffijoe">Jeff Hansen</a></td>
 </tr>
 <tr>
+<td><a href="https://github.com/jeffijoe">Jeff Hansen</a></td>
 <td><a href="https://github.com/sharpjs">Jeff Sharp</a></td>
 <td><a href="https://github.com/jihed-garaouch">jihed garaouch</a></td>
+<td><a href="https://github.com/jnm2">Joseph Musser</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/joshbarros">Josué Barros</a></td>
 <td><a href="https://github.com/varnk">Ken V</a></td>
 <td><a href="https://github.com/Maneet7805">Maneet Arvind Mehta</a></td>
+<td><a href="https://github.com/manfred-brands">Manfred Brands</a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/manfred-brands">Manfred Brands</a></td>
+<td><a href="https://github.com/lahma">Marko Lahma</a></td>
+<td><a href="https://github.com/BrightLight">Markus Hastreiter</a></td>
 <td><a href="https://github.com/mcichonqa">Michał Cichoń</a></td>
 <td><a href="https://github.com/oznetmaster">Neil Colvin</a></td>
-<td><a href="https://github.com/nurullahturkoglu">Nurullah Türkoğlu</a></td>
 </tr>
 <tr>
+<td><a href="https://github.com/nurullahturkoglu">Nurullah Türkoğlu</a></td>
 <td><a href="https://github.com/nyctef">nyctef</a></td>
 <td><a href="https://github.com/Code-Grump">Paul "Code Grump" Turner</a></td>
 <td><a href="https://github.com/provegard">Per Rovegård</a></td>
-<td><a href="https://github.com/plillevold">Peter</a></td>
 </tr>
 <tr>
+<td><a href="https://github.com/plillevold">Peter</a></td>
+<td><a href="https://github.com/rulrok">Reuel Ramos Ribeiro</a></td>
 <td><a href="https://github.com/ricardorodab">Ricardo Abreu</a></td>
 <td><a href="https://github.com/Rimaz17">Rimaz Saththar</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/rolfbjarne">Rolf Bjarne Kvinge</a></td>
 <td><a href="https://github.com/Serpentina747">Sergiu-Daniel Petrache</a></td>
 <td><a href="https://github.com/siddheshbhojane13">Siddhesh Bhojane</a></td>
+<td><a href="https://github.com/stefanrbk">Stefan Kewatt</a></td>
 </tr>
 <tr>
 <td><a href="https://github.com/stefantinger">stefantinger</a></td>
@@ -315,7 +464,10 @@ Your efforts help make NUnit better for the entire community.</p>
 <td><a href="https://github.com/OsirisTerje">Terje Sandstrom</a></td>
 </tr>
 <tr>
+<td><a href="https://github.com/22403423-TiagoSantos">Tiago Santos</a></td>
 <td><a href="https://github.com/tomekpaszek">Tomek</a></td>
+<td><a href="https://github.com/Inf1mum">Vadim Lazuk</a></td>
+<td><a href="https://github.com/wojszott">Wojciech Szott</a></td>
 </tr>
 </table>
 <h2 id="nunit-500---sept-27-2026">NUnit 5.0.0 - Sept 27, 2026</h2>
