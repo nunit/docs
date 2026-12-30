@@ -7,7 +7,7 @@ uid: frameworkreleasenotes
 
 # Framework Release
 
-## NUnit 5.1.0 - December 31, 2026
+## NUnit 5.1.0 - December 30, 2026
 
 There are 75 issues fixed in this release.
 
