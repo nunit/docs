@@ -359,8 +359,8 @@ For more information, see [Retry](xref:attribute-retry).
 
 ## Behavior changes in NUnit 5.1
 
-NUnit 5.1 has no breaking changes in its API, but three fixes change behavior that existing tests, filters or tools
-may rely on.
+The release notes for NUnit 5.1 list no breaking changes, but these changes can affect existing tests, filters or
+tools.
 
 * **Full names of parameterized methods** ([#2363](https://github.com/nunit/nunit/issues/2363)): A parameterized
   method in a parameterized fixture becomes a suite that groups its test cases. The `FullName` of that suite now
@@ -375,6 +375,10 @@ may rely on.
   This overload now formats values the same way as default test names, for example `""` instead of
   `<string.Empty>` and `1L` instead of `1`. Update test filters and result history that use the old names. See
   [TestCaseData](xref:testcasedata).
+* **`SSCLI` and `Rotor` platform names removed** ([#5597](https://github.com/nunit/nunit/issues/5597)): The Shared
+  Source CLI was last released in 2006. The constants `PlatformNames.SSCLI` and `PlatformNames.Rotor` and the enum
+  value `RuntimeType.SSCLI` are removed, so code that uses them no longer compiles. `[Platform]` no longer accepts
+  the names `"SSCLI"` and `"Rotor"`. Remove them from your `[Platform]` attributes.
 
 ## Under the hood
 
@@ -395,5 +399,3 @@ These changes don't affect how you write tests, but they make NUnit faster and e
   test cases allocates much less memory.
 * **No filter for a single partition** ([#5452](https://github.com/nunit/nunit/issues/5452), NUnit 5.1): A partition
   filter with a count of 1, such as `1/1`, selects every test, so NUnit no longer creates a filter for it.
-* **`ROTOR` and `SSCLI` platform names removed** ([#5597](https://github.com/nunit/nunit/issues/5597), NUnit 5.1):
-  The Shared Source CLI was last released in 2006, so `[Platform]` no longer has names for it.
