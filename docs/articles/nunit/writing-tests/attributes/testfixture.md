@@ -110,6 +110,23 @@ passing different numbers of arguments.
 
 [!code-csharp[MultipleParameterizedTestFixtures](~/snippets/Snippets.NUnit/Attributes/TestFixtureAttributeExamples.cs#MultipleParameterizedTestFixtures)]
 
+### Full names of parameterized methods
+
+A parameterized method (`[TestCase]`, `[TestCaseSource]`, `[Theory]`, `[Values]` and so on) in a parameterized fixture
+(`[TestFixture(args)]` or `[TestFixtureSource]`) becomes a suite that groups its test cases. From NUnit 5.1, the
+`FullName` of that suite includes the fixture arguments, the same way the fixture and its test cases already do.
+
+[!code-csharp[ParameterizedMethodFullName](~/snippets/Snippets.NUnit/Attributes/TestFixtureAttributeExamples.cs#ParameterizedMethodFullName)]
+
+> [!IMPORTANT]
+> Anything that matches on the old suite name no longer finds it. This includes test filters such as
+> `dotnet test --filter FullyQualifiedName=...`, nunit-console `--where "test == ..."` and `--test=...`, and tools that
+> read the `fullname` attribute of `test-suite type="ParameterizedMethod"` in the result XML. A filter that matches
+> nothing does not fail: `dotnet test` reports "No test matches the given testcase filter" and exits with code 0. To
+> fix a filter, add the fixture arguments, or use `FullyQualifiedName~MyNamespace.MyFixture` to match all fixture
+> instances. Fixtures without arguments, plain `[Test]` methods, the full names of the test cases and filters on `Name`
+> are not affected.
+
 ## Generic Test Fixtures
 
 You may also use a generic class as a test fixture. In order for NUnit to instantiate the fixture, you must either

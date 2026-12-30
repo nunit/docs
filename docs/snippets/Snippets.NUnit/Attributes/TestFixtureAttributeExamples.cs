@@ -174,4 +174,30 @@ public class TestFixtureAttributeExamples
         }
     }
     #endregion
+
+    #region ParameterizedMethodFullName
+    [TestFixture("en-US")]
+    [TestFixture("nb-NO")]
+    public class FormattingTests
+    {
+        private readonly string _culture;
+
+        public FormattingTests(string culture)
+        {
+            _culture = culture;
+        }
+
+        // From NUnit 5.1, the full name of the node that groups these test cases includes the fixture arguments:
+        //   MyNamespace.FormattingTests("en-US").FormatsNumber
+        // Earlier versions used MyNamespace.FormattingTests.FormatsNumber for every fixture instance.
+        // The test cases themselves are named as before:
+        //   MyNamespace.FormattingTests("en-US").FormatsNumber(1)
+        [TestCase(1)]
+        [TestCase(2)]
+        public void FormatsNumber(int number)
+        {
+            Assert.That(number.ToString(new System.Globalization.CultureInfo(_culture)), Is.Not.Empty);
+        }
+    }
+    #endregion
 }

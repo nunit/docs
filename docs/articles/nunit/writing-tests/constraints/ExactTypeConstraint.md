@@ -17,6 +17,16 @@ Is.TypeOf<T>()
 
 [!code-csharp[ExactTypeConstraintExamples](~/snippets/Snippets.NUnit/Constraints/TypeConstraintSnippets.cs#ExactTypeConstraintExamples)]
 
+## Union types
+
+> [!NOTE]
+> Union types need .NET 11 or later and C# 15.
+
+From NUnit 5.1, `Is.TypeOf` tests the value a union type holds, not the union object, so `Is.TypeOf<Pet>()` fails
+for a `Pet` union. A failure message shows the type of that value. See [InstanceOf Constraint](InstanceOfTypeConstraint.md#union-types) for the `Pet` union type the examples use.
+
+[!code-csharp[UnionTypeConstraintExamples](~/snippets/Snippets.NUnit/Constraints/UnionTypeSnippets.cs#UnionTypeConstraintExamples)]
+
 ## Notes
 
 1. `Is.TypeOf<T>()` checks that `actual.GetType() == typeof(T)`.

@@ -21,9 +21,10 @@ RetryAttribute(int tryCount)
 | Property          | Type     | Description                                                                                                                                          | Default            |
 | ----------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
 | `RetryExceptions` | `Type[]` | An array of exception types that trigger a retry when thrown. These are in addition to the normal behavior of retrying only on an assertion failure. | `[]` (empty array) |
+| `TryCount`        | `int`    | Read-only. The `tryCount` passed to the constructor. For runners that retry tests NUnit doesn't run itself.                                          |                    |
 
 > [!NOTE]
-> The `RetryExceptions` property was added in **NUnit 4.5.0**.
+> The `RetryExceptions` property was added in **NUnit 4.5.0**. The `TryCount` property was added in **NUnit 5.1**.
 
 ## Applies To
 
@@ -40,6 +41,13 @@ RetryAttribute(int tryCount)
 When you need to retry on specific exception types (such as `TimeoutException` or `OperationCanceledException`), you can set the `RetryExceptions` property:
 
 [!code-csharp[RetryWithRetryExceptions](~/snippets/Snippets.NUnit/Attributes/RetryAttributeExamples.cs#RetryWithRetryExceptions)]
+
+### Reading the try count
+
+From NUnit 5.1, a runner that retries tests itself, for example coroutine tests in Unity, can read the try count from
+the `TryCount` property instead of from a private field:
+
+[!code-csharp[RetryTryCount](~/snippets/Snippets.NUnit/Attributes/RetryAttributeExamples.cs#RetryTryCount)]
 
 ## Notes
 

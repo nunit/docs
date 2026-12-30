@@ -18,6 +18,16 @@ Is.AssignableTo<T>()
 
 [!code-csharp[AssignableToConstraintExamples](~/snippets/Snippets.NUnit/Constraints/TypeConstraintSnippets.cs#AssignableToConstraintExamples)]
 
+## Union types
+
+> [!NOTE]
+> Union types need .NET 11 or later and C# 15.
+
+From NUnit 5.1, `Is.AssignableTo` tests the value a union type holds, not the union object. A value of a member type
+is assignable to the union type. See [InstanceOf Constraint](InstanceOfTypeConstraint.md#union-types) for the `Pet` union type the examples use.
+
+[!code-csharp[UnionTypeConstraintExamples](~/snippets/Snippets.NUnit/Constraints/UnionTypeSnippets.cs#UnionTypeConstraintExamples)]
+
 ## Notes
 
 1. `Is.AssignableTo<T>()` is true when `typeof(T).IsAssignableFrom(actual.GetType())`.

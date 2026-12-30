@@ -99,4 +99,42 @@ public class TestFixtureDataExample
         }
     }
     #endregion
+
+    #region TestFixtureDataCategoryExample
+    [TestFixtureSource(typeof(BrowserFixtureData), nameof(BrowserFixtureData.Browsers))]
+    public class BrowserTests
+    {
+        private readonly string _browser;
+
+        public BrowserTests(string browser)
+        {
+            _browser = browser;
+        }
+
+        [Test]
+        public void PageLoads()
+        {
+            Assert.That(_browser, Is.Not.Empty);
+        }
+    }
+
+    public class BrowserFixtureData
+    {
+        public static IEnumerable Browsers
+        {
+            get
+            {
+                // Run only the fast fixtures with: dotnet test --filter TestCategory=Fast
+                yield return new TestFixtureData("Chrome")
+                    .SetCategory("Fast")
+                    .SetDescription("Tests in Chrome")
+                    .SetProperty("Engine", "Blink");
+                yield return new TestFixtureData("Firefox")
+                    .SetCategory("Slow")
+                    .SetProperty("Engine", "Gecko")
+                    .SetProperty("Priority", 2);
+            }
+        }
+    }
+    #endregion
 }

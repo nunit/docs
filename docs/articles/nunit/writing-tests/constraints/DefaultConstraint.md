@@ -31,6 +31,16 @@ All resolvable properties of `Has` can be used with the `Default` property.
 
 [!code-csharp[DefaultConstraintExample](~/snippets/Snippets.NUnit/DefaultConstraintExamples.cs#DefaultConstraintExample)]
 
+## Union types
+
+> [!NOTE]
+> Union types need .NET 11 or later and C# 15.
+
+From NUnit 5.1, a union type that holds no value is `Is.Default`, and a union that holds a value is not, whatever
+that value is. See [InstanceOf Constraint](InstanceOfTypeConstraint.md#union-types) for the `Pet` union type the examples use.
+
+[!code-csharp[UnionNullDefaultExamples](~/snippets/Snippets.NUnit/Constraints/UnionTypeSnippets.cs#UnionNullDefaultExamples)]
+
 ## Version
 
 From version 4.0.0

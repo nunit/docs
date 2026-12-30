@@ -18,6 +18,17 @@ Is.AssignableFrom<T>()
 
 [!code-csharp[AssignableFromConstraintExamples](~/snippets/Snippets.NUnit/Constraints/TypeConstraintSnippets.cs#AssignableFromConstraintExamples)]
 
+## Union types
+
+> [!NOTE]
+> Union types need .NET 11 or later and C# 15.
+
+From NUnit 5.1, `Is.AssignableFrom` is true for a union type and each of its member types, because the union can be
+created from a value of a member type. Unlike the other type constraints, it tests the union type itself, not the
+value it holds. See [InstanceOf Constraint](InstanceOfTypeConstraint.md#union-types) for the `Pet` union type the examples use.
+
+[!code-csharp[UnionTypeConstraintExamples](~/snippets/Snippets.NUnit/Constraints/UnionTypeSnippets.cs#UnionTypeConstraintExamples)]
+
 ## Notes
 
 1. `Is.AssignableFrom<T>()` is true when `actualType.IsAssignableFrom(typeof(T))`.

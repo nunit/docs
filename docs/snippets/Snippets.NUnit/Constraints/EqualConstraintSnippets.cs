@@ -102,6 +102,24 @@ public class EqualConstraintSnippets
     }
     #endregion
 
+#pragma warning disable NUnit2021, NUnit2041 // Pending https://github.com/nunit/nunit.analyzers/issues/1060
+    #region EqualConstraintNewNumerics
+    [Test]
+    public void CompareNewNumericTypes()
+    {
+        // Int128, UInt128 and Half compare with the other numeric types like int and double do
+        Assert.That((Int128)42, Is.EqualTo(42));
+        Assert.That((UInt128)42, Is.EqualTo(42L));
+        Assert.That((Half)1.5, Is.EqualTo(1.5));
+
+        // Tolerances and comparison constraints work too
+        Assert.That((Half)0.1, Is.EqualTo(0.1).Within(0.001));
+        Assert.That(Int128.MaxValue, Is.GreaterThan(long.MaxValue));
+        Assert.That((UInt128)10, Is.InRange(5, 15));
+    }
+    #endregion
+#pragma warning restore NUnit2021, NUnit2041
+
     #region EqualConstraintClasses
     private sealed class Person
     {

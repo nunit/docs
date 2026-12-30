@@ -65,6 +65,11 @@ for types that do not.
 
 [!code-csharp[EqualConstraintNumerics](~/snippets/Snippets.NUnit/ConstraintExamples.cs#EqualConstraintNumerics)]
 
+From NUnit 5.1, `Int128`, `UInt128` and `Half` are compared like the other numeric types: with each other, with the
+other numeric types, with a tolerance and in the comparison constraints such as `Is.GreaterThan` and `Is.InRange`.
+
+[!code-csharp[EqualConstraintNewNumerics](~/snippets/Snippets.NUnit/Constraints/EqualConstraintSnippets.cs#EqualConstraintNewNumerics)]
+
 ## Comparing Floating Point Values
 
 Values of type float and double are normally compared using a tolerance specified by the `Within` modifier. The

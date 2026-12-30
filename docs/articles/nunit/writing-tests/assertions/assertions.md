@@ -71,6 +71,12 @@ expression.
 
 A failed assertion reports the constraint's message and the stack trace of the assertion.
 
+From NUnit 5.1, the stack trace shows only your own code. Earlier versions removed only the assert frames at the top
+and cut the trace at the reflection call. Now NUnit leaves out all its own frames and the .NET plumbing between them:
+reflection calls, the async state machine and awaiter frames, and thread start-up. Frames of .NET methods that your
+code calls are kept. On .NET Framework, an async method shows as `Fixture.Method()` instead of its state machine
+`Fixture.<Method>d__8.MoveNext()`. This applies to assertion failures, warnings and unexpected exceptions.
+
 If a test fails with an unexpected exception, NUnit reports the exception's type and message, the entries in its
 `Exception.Data`, its public properties, and the same for every inner exception. This is a handy way to attach context,
 such as the row being processed, without writing any logging code:
