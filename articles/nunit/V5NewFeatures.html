@@ -90,6 +90,23 @@
 For changes that may require you to update existing code, see
 <a class="xref" href="V5BreakingChanges.html">NUnit 5 - A summary of the breaking changes</a>. For the full list of changes, see the
 <a class="xref" href="release-notes/framework.html">release notes</a>.</p>
+<p>The page covers NUnit 5.0 and the feature releases after it. An enhancement that came after 5.0 is marked with the
+version that added it.</p>
+<h2 id="new-in-nunit-51">New in NUnit 5.1</h2>
+<p>NUnit 5.1 is a feature release with cancellation as its main theme. It added:</p>
+<ul>
+<li><a href="#partitioning-tests-by-fixture">Partitioning tests by fixture</a></li>
+<li><a href="#c-15-union-types-in-constraints">C# 15 union types in constraints</a></li>
+<li><a href="#int128-uint128-and-half-in-numeric-assertions">Int128, UInt128 and Half in numeric assertions</a></li>
+<li><a href="#categories-descriptions-and-properties-on-fixtures-from-a-source">Categories, descriptions and properties on fixtures from a source</a></li>
+<li><a href="#stack-traces-that-show-only-your-own-code">Stack traces that show only your own code</a></li>
+<li><a href="#cancelafter-on-setup-and-teardown-methods">CancelAfter on setup and teardown methods</a></li>
+<li><a href="#a-cancellation-token-that-follows-the-test-run">A cancellation token that follows the test run</a></li>
+<li><a href="#better-nativeaot-support">Better NativeAOT support</a></li>
+<li><a href="#return-types-that-a-test-host-runs-itself">Return types that a test host runs itself</a></li>
+<li><a href="#the-try-count-of-the-retry-attribute">The try count of the Retry attribute</a></li>
+</ul>
+<p>It also changed some behavior. See <a href="#behavior-changes-in-nunit-51">Behavior changes in NUnit 5.1</a> before you upgrade.</p>
 <h2 id="test-ordering-and-selection">Test ordering and selection</h2>
 <h3 id="test-dependencies-with-dependsontest-and-dependsonfixture">Test dependencies with <code>[DependsOnTest]</code> and <code>[DependsOnFixture]</code></h3>
 <p>Issues <a href="https://github.com/nunit/nunit/issues/51">#51</a> and <a href="https://github.com/nunit/nunit/issues/5396">#5396</a></p>
@@ -128,6 +145,19 @@ attributes, and skip setup that no active test needs. The property works with ev
 those methods.</li>
 </ul>
 <p>For more information, see <a class="xref" href="writing-tests/TestContext.html">TestContext</a>.</p>
+<h3 id="partitioning-tests-by-fixture">Partitioning tests by fixture</h3>
+<p>Added in <strong>NUnit 5.1</strong>. Issue <a href="https://github.com/nunit/nunit/issues/5165">#5165</a></p>
+<ul>
+<li><strong>Why:</strong> A partition filter splits a large suite over several jobs, but it assigned each test case on its own. The
+tests of one fixture could end up in different jobs, so an expensive <code>[OneTimeSetUp]</code> ran in more than one job.
+Test names that differ from run to run, for example from random values, could also move a test to another
+partition.</li>
+<li><strong>What's new:</strong> Add <code>:fixture</code> to the partition value to assign each fixture as a unit. All tests of a fixture then
+run in the same job. <code>:test</code> selects the default mode, which partitions individual test cases.</li>
+</ul>
+<pre><code class="lang-shell">dotnet test -- NUnit.Where=&quot;partition == 2/5:fixture&quot;
+</code></pre>
+<p>For more information, see <a class="xref" href="running-tests/Partitioning-Tests.html">Partitioning Tests</a>.</p>
 <h2 id="assertions-and-test-data">Assertions and test data</h2>
 <h3 id="type-safe-testcasedata-expected-results">Type-safe <code>TestCaseData</code> expected results</h3>
 <p>Issue <a href="https://github.com/nunit/nunit/issues/4717">#4717</a></p>
@@ -169,6 +199,73 @@ awaited.</li>
 </ul>
 <p>Both are breaking changes, and are described in
 <a class="xref" href="V5BreakingChanges.html">NUnit 5 - A summary of the breaking changes</a>.</p>
+<h3 id="c-15-union-types-in-constraints">C# 15 union types in constraints</h3>
+<p>Added in <strong>NUnit 5.1</strong>. Issues <a href="https://github.com/nunit/nunit/issues/5583">#5583</a>,
+<a href="https://github.com/nunit/nunit/issues/5598">#5598</a> and <a href="https://github.com/nunit/nunit/issues/5628">#5628</a></p>
+<ul>
+<li><strong>Why:</strong> A C# 15 union type wraps the value it holds. A constraint that looks at the union object instead of that
+value gives an answer you don't expect: a <code>Pet</code> union that holds a <code>Cat</code> isn't an instance of <code>Cat</code>, and a union
+that holds nothing isn't <code>null</code>.</li>
+<li><strong>What's new:</strong> <code>Is.InstanceOf</code>, <code>Is.TypeOf</code> and <code>Is.AssignableTo</code> test the value a union holds, and failure
+messages show the type of that value. <code>Is.Null</code> and <code>Is.Default</code> pass only when the union holds no value.
+<code>Is.AssignableFrom</code> is true for each member type of the union. This works for <code>union</code> declarations and for custom
+union types marked with <code>[Union]</code>. Union types need .NET 11 or later and C# 15.</li>
+</ul>
+<pre><code class="lang-csharp">public record Cat(string Name);
+public record Dog(string Name);
+public union Pet(Cat, Dog);
+
+Pet pet = new Cat(&quot;Tom&quot;);
+Assert.That(pet, Is.InstanceOf&lt;Cat&gt;());
+Assert.That(pet, Is.Not.InstanceOf&lt;Dog&gt;());
+
+Pet empty = default;
+Assert.That(empty, Is.Null);
+</code></pre>
+<p>For more information, see <a class="xref" href="writing-tests/constraints/InstanceOfTypeConstraint.html#union-types">InstanceOf Constraint</a>,
+<a class="xref" href="writing-tests/constraints/ExactTypeConstraint.html#union-types">ExactType Constraint</a>,
+<a class="xref" href="writing-tests/constraints/AssignableToConstraint.html#union-types">AssignableTo Constraint</a>,
+<a class="xref" href="writing-tests/constraints/AssignableFromConstraint.html#union-types">AssignableFrom Constraint</a>,
+<a class="xref" href="writing-tests/constraints/NullConstraint.html#union-types">Null Constraint</a> and <a class="xref" href="writing-tests/constraints/DefaultConstraint.html#union-types">Default Constraint</a>.</p>
+<h3 id="int128-uint128-and-half-in-numeric-assertions"><code>Int128</code>, <code>UInt128</code> and <code>Half</code> in numeric assertions</h3>
+<p>Added in <strong>NUnit 5.1</strong>. Issues <a href="https://github.com/nunit/nunit/issues/5432">#5432</a>,
+<a href="https://github.com/nunit/nunit/issues/5433">#5433</a>, <a href="https://github.com/nunit/nunit/issues/5340">#5340</a> and
+<a href="https://github.com/nunit/nunit/issues/5394">#5394</a></p>
+<ul>
+<li><strong>Why:</strong> NUnit compares numbers of different types by value, so <code>Is.EqualTo(42)</code> passes for a <code>long</code> of 42. The
+newer numeric types <code>Int128</code>, <code>UInt128</code> and <code>Half</code> were not part of this.</li>
+<li><strong>What's new:</strong> These types are compared like the other numeric types: with each other, with the other numeric
+types, with a tolerance, and in the comparison constraints such as <code>Is.GreaterThan</code> and <code>Is.InRange</code>. Names of
+parameterized tests show their special values, such as the minimum and maximum, by name.</li>
+</ul>
+<pre><code class="lang-csharp">Assert.That((Int128)42, Is.EqualTo(42));
+Assert.That((Half)0.1, Is.EqualTo(0.1).Within(0.001));
+Assert.That(Int128.MaxValue, Is.GreaterThan(long.MaxValue));
+</code></pre>
+<p>For more information, see <a class="xref" href="writing-tests/constraints/EqualConstraint.html">Equal Constraint</a>.</p>
+<h3 id="categories-descriptions-and-properties-on-fixtures-from-a-source">Categories, descriptions and properties on fixtures from a source</h3>
+<p>Added in <strong>NUnit 5.1</strong>. Issue <a href="https://github.com/nunit/nunit/issues/3862">#3862</a></p>
+<ul>
+<li><strong>Why:</strong> <code>TestCaseData</code> can give each test case its own category, description and properties. <code>TestFixtureData</code>
+could not, so the fixtures from one <code>[TestFixtureSource]</code> could not be told apart in a filter.</li>
+<li><strong>What's new:</strong> <code>TestFixtureData</code> has <code>SetCategory</code>, <code>SetDescription</code> and <code>SetProperty</code> methods. They apply to the
+fixture, and a filter on a fixture's category selects all the tests of that fixture.</li>
+</ul>
+<pre><code class="lang-csharp">yield return new TestFixtureData(&quot;Chrome&quot;).SetCategory(&quot;Fast&quot;).SetProperty(&quot;Engine&quot;, &quot;Blink&quot;);
+yield return new TestFixtureData(&quot;Firefox&quot;).SetCategory(&quot;Slow&quot;).SetProperty(&quot;Engine&quot;, &quot;Gecko&quot;);
+</code></pre>
+<p>For more information, see <a class="xref" href="writing-tests/TestFixtureData.html">TestFixtureData</a>.</p>
+<h3 id="stack-traces-that-show-only-your-own-code">Stack traces that show only your own code</h3>
+<p>Added in <strong>NUnit 5.1</strong>. Issue <a href="https://github.com/nunit/nunit/issues/5043">#5043</a></p>
+<ul>
+<li><strong>Why:</strong> The stack trace of a failure still contained frames that say nothing about your test: NUnit's own
+methods, and the async state machine and awaiter frames between them. Only the assert frames at the top were
+removed.</li>
+<li><strong>What's new:</strong> NUnit leaves out all its own frames and the .NET plumbing between them: reflection calls, async
+state machine and awaiter frames, and thread start-up. Frames of .NET methods that your code calls are kept. This
+applies to assertion failures, warnings and unexpected exceptions.</li>
+</ul>
+<p>For more information, see <a class="xref" href="writing-tests/assertions/assertions.html">Assertions</a>.</p>
 <h2 id="timing-and-repetition">Timing and repetition</h2>
 <h3 id="warning-threshold-for-maxtime">Warning threshold for <code>[MaxTime]</code></h3>
 <p>Issue <a href="https://github.com/nunit/nunit/issues/5260">#5260</a></p>
@@ -197,6 +294,45 @@ no longer be reached.</li>
 public void ChatBotAnswersCorrectly() { ... }
 </code></pre>
 <p>For more information, see <a class="xref" href="writing-tests/attributes/repeat.html">Repeat</a>.</p>
+<h3 id="cancelafter-on-setup-and-teardown-methods"><code>CancelAfter</code> on setup and teardown methods</h3>
+<p>Added in <strong>NUnit 5.1</strong>. Issues <a href="https://github.com/nunit/nunit/issues/5612">#5612</a> and
+<a href="https://github.com/nunit/nunit/issues/3513">#3513</a></p>
+<ul>
+<li><strong>Why:</strong> <code>[CancelAfter]</code> only limited test methods. A <code>[OneTimeSetUp]</code> that starts a database or a container is
+often the slowest step and the one most likely to hang, and it had no time limit. NUnit ignored the attribute on
+setup and teardown methods.</li>
+<li><strong>What's new:</strong> <code>[CancelAfter]</code> works on <code>[SetUp]</code>, <code>[TearDown]</code>, <code>[OneTimeSetUp]</code> and <code>[OneTimeTearDown]</code>
+methods. The timeout applies to that method only, and the method gets its own token, as a <code>CancellationToken</code>
+parameter and as <code>TestContext.CurrentContext.CancellationToken</code>. <code>[CancelAfter]</code> on a fixture or a
+<code>[SetUpFixture]</code> now also covers its one-time methods. The <code>[OneTimeTearDown]</code> methods get a new token, so cleanup
+still runs after a setup method or a test was cancelled.</li>
+</ul>
+<pre><code class="lang-csharp">[OneTimeSetUp, CancelAfter(5_000)]
+public async Task StartDatabase(CancellationToken cancellationToken) { ... }
+
+[SetUp, CancelAfter(1_000)]
+public async Task ResetData(CancellationToken cancellationToken) { ... }
+</code></pre>
+<p>For more information, see <a class="xref" href="writing-tests/attributes/cancelafter.html#setup-and-teardown-methods">CancelAfter</a>.</p>
+<h3 id="a-cancellation-token-that-follows-the-test-run">A cancellation token that follows the test run</h3>
+<p>Added in <strong>NUnit 5.1</strong>. Issue <a href="https://github.com/nunit/nunit/issues/1821">#1821</a></p>
+<ul>
+<li><strong>Why:</strong> A test only got a cancellation token when it had <code>[CancelAfter]</code>. NUnit 5 doesn't abort threads, so when
+you stopped a run, for example from your IDE, every test that was already running went on to its end.</li>
+<li><strong>What's new:</strong> Every test, setup and teardown method has a cancellation token, also without <code>[CancelAfter]</code>. It
+is available as <code>TestContext.CurrentContext.CancellationToken</code> or as a <code>CancellationToken</code> parameter, and it is
+cancelled when the test run is stopped. A test that passes the token on to the code under test stops at once. The
+<code>[CancelAfter]</code> tokens are linked to it, so stopping a run cancels them too.</li>
+</ul>
+<pre><code class="lang-csharp">[Test]
+public async Task ImportLargeFile(CancellationToken cancellationToken)
+{
+    await importer.ImportAsync(file, cancellationToken);
+}
+</code></pre>
+<p>For more information, see <a class="xref" href="writing-tests/attributes/cancelafter.html#stopping-a-test-run">CancelAfter</a>,
+<a class="xref" href="writing-tests/TestContext.html#cancellationtoken">TestContext</a> and
+<a class="xref" href="technical-notes/usage/Time-Sensitive-Tests.html#stopping-a-test-run">Time-Sensitive Tests</a>.</p>
 <h2 id="platform-support">Platform support</h2>
 <h3 id="net-10-target">.NET 10 target</h3>
 <p>Issue <a href="https://github.com/nunit/nunit/issues/5316">#5316</a></p>
@@ -205,6 +341,60 @@ public void ChatBotAnswersCorrectly() { ... }
 runtime APIs.</li>
 <li><strong>What's new:</strong> NUnit now ships <code>net462</code>, <code>net8.0</code> and <code>net10.0</code> builds, and projects on .NET 10 or later get the
 <code>net10.0</code> build.</li>
+</ul>
+<h3 id="better-nativeaot-support">Better NativeAOT support</h3>
+<p>Added in <strong>NUnit 5.1</strong>. Issues <a href="https://github.com/nunit/nunit/issues/5554">#5554</a>,
+<a href="https://github.com/nunit/nunit/issues/5646">#5646</a>, <a href="https://github.com/nunit/nunit/issues/5655">#5655</a> and
+<a href="https://github.com/nunit/nunit/issues/5658">#5658</a></p>
+<ul>
+<li><strong>Why:</strong> Under NativeAOT, parts of NUnit that rely on reflection failed. Async tests were reported as invalid,
+<code>Is.EqualTo</code> failed for <code>IEquatable&lt;T&gt;</code> types and threw for <code>ArraySegment&lt;T&gt;</code>, and the collection constraints threw
+&quot;missing native code&quot; for value types.</li>
+<li><strong>What's new:</strong> Async tests, <code>Is.EqualTo</code> and the collection constraints now work under NativeAOT.</li>
+</ul>
+<h2 id="test-hosts-and-runners">Test hosts and runners</h2>
+<p>These enhancements are for test hosts and runners that build tests with NUnit but run some of them themselves, such
+as the <a href="https://docs.unity3d.com/Packages/com.unity.test-framework@latest/">Unity Test Framework</a>. They don't change
+how you write tests.</p>
+<h3 id="return-types-that-a-test-host-runs-itself">Return types that a test host runs itself</h3>
+<p>Added in <strong>NUnit 5.1</strong>. Issue <a href="https://github.com/nunit/nunit/issues/5564">#5564</a></p>
+<ul>
+<li><strong>Why:</strong> A host can run kinds of tests that NUnit doesn't know, for example coroutine tests that return
+<code>IEnumerator</code>. NUnit marked a test, setup or teardown method with such a return type as not runnable.</li>
+<li><strong>What's new:</strong> The host implements <code>IHostRunReturnTypes</code> and assigns it to <code>TestHost.ReturnTypes</code> before NUnit
+loads the tests. NUnit then accepts methods with the return types the host says it runs. NUnit doesn't run these
+methods any differently, so the host must run them itself.</li>
+</ul>
+<p>For more information, see <a href="extending-nunit/Test-Host-Return-Types.html">Test Host Return Types</a>.</p>
+<h3 id="the-try-count-of-the-retry-attribute">The try count of the <code>Retry</code> attribute</h3>
+<p>Added in <strong>NUnit 5.1</strong>. Issue <a href="https://github.com/nunit/nunit/issues/5565">#5565</a></p>
+<ul>
+<li><strong>Why:</strong> A runner that retries tests itself needs the number of tries from <code>[Retry]</code>. The value was only stored in
+a private field, so the runner had to read it with reflection.</li>
+<li><strong>What's new:</strong> <code>RetryAttribute</code> has a read-only <code>TryCount</code> property with the value passed to the constructor.</li>
+</ul>
+<p>For more information, see <a class="xref" href="writing-tests/attributes/retry.html">Retry</a>.</p>
+<h2 id="behavior-changes-in-nunit-51">Behavior changes in NUnit 5.1</h2>
+<p>The release notes for NUnit 5.1 list no breaking changes, but these changes can affect existing tests, filters or
+tools.</p>
+<ul>
+<li><strong>Full names of parameterized methods</strong> (<a href="https://github.com/nunit/nunit/issues/2363">#2363</a>): A parameterized
+method in a parameterized fixture becomes a suite that groups its test cases. The <code>FullName</code> of that suite now
+includes the fixture arguments, for example <code>MyNamespace.MyFixture(&quot;arg&quot;).MyMethod</code> instead of
+<code>MyNamespace.MyFixture.MyMethod</code>. A test filter on the old name matches nothing, and <code>dotnet test</code> doesn't fail
+when that happens. See <a class="xref" href="writing-tests/attributes/testfixture.html#full-names-of-parameterized-methods">TestFixture</a>.</li>
+<li><strong><code>Is.Unique</code> on tuples</strong> (<a href="https://github.com/nunit/nunit/issues/5615">#5615</a>): Tuples, <code>KeyValuePair</code> and
+<code>DictionaryEntry</code> items are now compared part by part, the same way <code>Is.EqualTo</code> compares them. <code>IgnoreCase</code> applies
+to string and char parts, and parts that are collections are compared by content. Assertions that passed before
+can now fail. See <a class="xref" href="writing-tests/constraints/UniqueItemsConstraint.html#tuples-keyvaluepair-and-dictionaryentry">UniqueItems Constraint</a>.</li>
+<li><strong>Test names from <code>SetArgDisplayNames(params object[])</code></strong> (<a href="https://github.com/nunit/nunit/issues/5640">#5640</a>):
+This overload now formats values the same way as default test names, for example <code>&quot;&quot;</code> instead of
+<code>&lt;string.Empty&gt;</code> and <code>1L</code> instead of <code>1</code>. Update test filters and result history that use the old names. See
+<a class="xref" href="writing-tests/TestCaseData.html">TestCaseData</a>.</li>
+<li><strong><code>SSCLI</code> and <code>Rotor</code> platform names removed</strong> (<a href="https://github.com/nunit/nunit/issues/5597">#5597</a>): The Shared
+Source CLI was last released in 2006. The constants <code>PlatformNames.SSCLI</code> and <code>PlatformNames.Rotor</code> and the enum
+value <code>RuntimeType.SSCLI</code> are removed, so code that uses them no longer compiles. <code>[Platform]</code> no longer accepts
+the names <code>&quot;SSCLI&quot;</code> and <code>&quot;Rotor&quot;</code>. Remove them from your <code>[Platform]</code> attributes.</li>
 </ul>
 <h2 id="under-the-hood">Under the hood</h2>
 <p>These changes don't affect how you write tests, but they make NUnit faster and easier to maintain.</p>
@@ -219,6 +409,11 @@ Framework. The CA1510 and CA1512 analyzer rules are now enforced in the build.</
 <li><strong>Simpler overload resolution</strong> (<a href="https://github.com/nunit/nunit/issues/5267">#5267</a>): The
 <code>OverloadResolutionPriority</code> attributes added in 4.6 to handle the switch from <code>TestDelegate</code> to <code>Action</code> are
 removed. They are no longer needed now that the old delegate overloads are gone.</li>
+<li><strong>Fewer allocations when reporting progress</strong> (<a href="https://github.com/nunit/nunit/issues/5630">#5630</a>, NUnit 5.1):
+<code>TestProgressReporter</code> now reuses one <code>XmlWriter</code> instead of creating a new one for every event. A run with many
+test cases allocates much less memory.</li>
+<li><strong>No filter for a single partition</strong> (<a href="https://github.com/nunit/nunit/issues/5452">#5452</a>, NUnit 5.1): A partition
+filter with a count of 1, such as <code>1/1</code>, selects every test, so NUnit no longer creates a filter for it.</li>
 </ul>
 
 </article>
