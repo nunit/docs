@@ -111,10 +111,16 @@ is of the exact type provided in the constructor</p>
       <a class="xref" href="NUnit.Framework.Constraints.TypeConstraint-1.html#NUnit_Framework_Constraints_TypeConstraint_1_ApplyTo__1___0_">TypeConstraint&lt;TExpected&gt;.ApplyTo&lt;TActual&gt;(TActual)</a>
     </div>
     <div>
+      <a class="xref" href="NUnit.Framework.Constraints.TypeConstraint-1.html#NUnit_Framework_Constraints_TypeConstraint_1_Matches__1___0_">TypeConstraint&lt;TExpected&gt;.Matches&lt;TActual&gt;(TActual)</a>
+    </div>
+    <div>
       <a class="xref" href="NUnit.Framework.Constraints.TypeConstraint-1.html#NUnit_Framework_Constraints_TypeConstraint_1_GetStringRepresentation">TypeConstraint&lt;TExpected&gt;.GetStringRepresentation()</a>
     </div>
     <div>
       <a class="xref" href="NUnit.Framework.Constraints.TypeConstraint-1.html#NUnit_Framework_Constraints_TypeConstraint_1_Description">TypeConstraint&lt;TExpected&gt;.Description</a>
+    </div>
+    <div>
+      <a class="xref" href="NUnit.Framework.Constraints.TypeConstraint-1.html#NUnit_Framework_Constraints_TypeConstraint_1_UseUnionMember">TypeConstraint&lt;TExpected&gt;.UseUnionMember</a>
     </div>
     <div>
       <a class="xref" href="NUnit.Framework.Constraints.Constraint.html#NUnit_Framework_Constraints_Constraint_ApplyTo__1_System_Func___0__">Constraint.ApplyTo&lt;TActual&gt;(Func&lt;TActual&gt;)</a>
@@ -250,13 +256,13 @@ this to another name in their constructors.</p>
     <a href="https://github.com/nunit/nunit/blob/master/src/NUnitFramework/framework/Constraints/ExactTypeConstraint.cs">View Source</a>
   </span>
   <a id="NUnit_Framework_Constraints_ExactTypeConstraint_1_Matches_" data-uid="NUnit.Framework.Constraints.ExactTypeConstraint`1.Matches*"></a>
-  <h4 id="NUnit_Framework_Constraints_ExactTypeConstraint_1_Matches__1___0_" data-uid="NUnit.Framework.Constraints.ExactTypeConstraint`1.Matches``1(``0)">Matches&lt;TActual&gt;(TActual)</h4>
+  <h4 id="NUnit_Framework_Constraints_ExactTypeConstraint_1_Matches__1_System_Type___0_" data-uid="NUnit.Framework.Constraints.ExactTypeConstraint`1.Matches``1(System.Type,``0)">Matches&lt;TActual&gt;(Type?, TActual)</h4>
   <div class="markdown level1 summary"><p>Apply the constraint to an actual value, returning true if it succeeds</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected override bool Matches&lt;TActual&gt;(TActual actual)</code></pre>
+    <pre><code class="lang-csharp hljs">protected override bool Matches&lt;TActual&gt;(Type? actualType, TActual actual)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -268,6 +274,12 @@ this to another name in their constructors.</p>
       </tr>
     </thead>
     <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></td>
+        <td><span class="parametername">actualType</span></td>
+        <td><p>The real type of <code class="paramref">actual</code>.</p>
+</td>
+      </tr>
       <tr>
         <td><span class="xref">TActual</span></td>
         <td><span class="parametername">actual</span></td>
@@ -308,7 +320,7 @@ this to another name in their constructors.</p>
     </tbody>
   </table>
   <h5 class="overrides">Overrides</h5>
-  <div><a class="xref" href="NUnit.Framework.Constraints.TypeConstraint-1.html#NUnit_Framework_Constraints_TypeConstraint_1_Matches__1___0_">TypeConstraint&lt;TExpected&gt;.Matches&lt;TActual&gt;(TActual)</a></div>
+  <div><a class="xref" href="NUnit.Framework.Constraints.TypeConstraint-1.html#NUnit_Framework_Constraints_TypeConstraint_1_Matches__1_System_Type___0_">TypeConstraint&lt;TExpected&gt;.Matches&lt;TActual&gt;(Type, TActual)</a></div>
   <h3 id="implements">Implements</h3>
   <div>
       <a class="xref" href="NUnit.Framework.Constraints.IConstraint.html">IConstraint</a>

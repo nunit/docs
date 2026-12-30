@@ -248,7 +248,19 @@ When applied to a method, the test's cancellation token is cancelled if the time
 public class CancelAfterAttribute : PropertyAttribute, IApplyToTest, IApplyToContext</code></pre>
   </div>
   <h5 id="NUnit_Framework_CancelAfterAttribute_remarks"><strong>Remarks</strong></h5>
-  <div class="markdown level0 remarks"><p>The user has to monitor this cancellation token.</p>
+  <div class="markdown level0 remarks"><p>
+The user has to monitor this cancellation token.
+</p>
+<p>
+When applied to a class, the timeout applies to each test in the fixture and also,
+separately, to all <a class="xref" href="NUnit.Framework.OneTimeSetUpAttribute.html">OneTimeSetUpAttribute</a> and all <a class="xref" href="NUnit.Framework.OneTimeTearDownAttribute.html">OneTimeTearDownAttribute</a>
+methods of the fixture. Each of these phases gets its own cancellation token.
+</p>
+<p>
+When applied to a <a class="xref" href="NUnit.Framework.SetUpAttribute.html">SetUpAttribute</a>, <a class="xref" href="NUnit.Framework.TearDownAttribute.html">TearDownAttribute</a>, <a class="xref" href="NUnit.Framework.OneTimeSetUpAttribute.html">OneTimeSetUpAttribute</a>
+or <a class="xref" href="NUnit.Framework.OneTimeTearDownAttribute.html">OneTimeTearDownAttribute</a> method, the timeout applies to that method only. The method gets its own
+cancellation token, which is also cancelled when the timeout of an enclosing test or fixture is exceeded.
+</p>
 </div>
   <h3 id="constructors">Constructors
 </h3>

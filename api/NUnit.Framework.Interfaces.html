@@ -179,6 +179,11 @@ use of a PreFilter, which is used to select methods as test cases.</p>
       <section><p>The IFixtureBuilderWithParameters interface extends IFixtureBuilderWithFilter by allowing
 retrieval of test fixture data for parameterized test fixtures.</p>
 </section>
+      <h4><a class="xref" href="NUnit.Framework.Interfaces.IHostRunReturnTypes.html">IHostRunReturnTypes</a></h4>
+      <section><p>Implemented by a test host that runs test, setup and teardown methods with some return types itself,
+for example a game engine that runs <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a> methods as coroutines.
+Register an implementation with <span class="xref">NUnit.Framework.Internal.TestHost.ReturnTypes</span>.</p>
+</section>
       <h4><a class="xref" href="NUnit.Framework.Interfaces.IImplyFixture.html">IImplyFixture</a></h4>
       <section><p>IImplyFixture is an empty marker interface used by attributes like
 TestAttribute that cause the class where they are used to be treated
