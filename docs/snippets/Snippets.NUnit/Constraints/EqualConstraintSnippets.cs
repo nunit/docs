@@ -86,6 +86,7 @@ public class EqualConstraintSnippets
     }
     #endregion
 
+    #pragma warning disable NUnit2021 // Incompatible types for EqualTo constraint
     #region EqualConstraintTuples
     [Test]
     public void CompareTuples()
@@ -101,8 +102,8 @@ public class EqualConstraintSnippets
         Assert.That(("Hello", 3), Is.Not.EqualTo(("Hello", 3, 1)));
     }
     #endregion
+    #pragma warning restore NUnit2021 // Incompatible types for EqualTo constraint
 
-#pragma warning disable NUnit2021, NUnit2041 // Pending https://github.com/nunit/nunit.analyzers/issues/1060
     #region EqualConstraintNewNumerics
     [Test]
     public void CompareNewNumericTypes()

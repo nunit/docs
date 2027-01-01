@@ -1,5 +1,4 @@
 ﻿using NUnit.Framework;
-#pragma warning disable NUnit1029  // Pending https://github.com/nunit/nunit.analyzers/issues/957
 
 namespace Snippets.NUnit.Attributes
 {
@@ -95,7 +94,6 @@ namespace Snippets.NUnit.Attributes
     }
     #endregion
 
-#pragma warning disable NUnit1027 // Pending https://github.com/nunit/nunit.analyzers/issues/1058
     #region CancellationTokenWithoutCancelAfter
     public class StopRunTests
     {
