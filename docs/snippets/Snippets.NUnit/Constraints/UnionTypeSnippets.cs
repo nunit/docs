@@ -1,8 +1,6 @@
 using System.Runtime.CompilerServices;
 using NUnit.Framework;
 
-#pragma warning disable NUnit2023 // Pending https://github.com/nunit/nunit.analyzers/issues/1036
-
 namespace Snippets.NUnit.Constraints;
 
 public class UnionTypeSnippets

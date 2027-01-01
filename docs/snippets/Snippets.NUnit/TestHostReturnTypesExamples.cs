@@ -3,12 +3,11 @@ using NUnit.Framework;
 using NUnit.Framework.Interfaces;
 using NUnit.Framework.Internal;
 
-#pragma warning disable NUnit1007 // Pending https://github.com/nunit/nunit.analyzers/issues/1059
-
 namespace Snippets.NUnit;
 
 public class TestHostReturnTypesExamples
 {
+    #pragma warning disable NUnit1007 // The method has non-void return type, but no result is expected in ExpectedResult
     #region HostRunReturnTypes
     // A host that runs IEnumerator methods as coroutines on its own main loop
     public sealed class CoroutineReturnTypes : IHostRunReturnTypes
@@ -25,6 +24,9 @@ public class TestHostReturnTypesExamples
 
     // With the host registered, NUnit accepts these methods instead of marking them not runnable.
     // The host must run them itself: NUnit's own runner would call them and ignore the returned value.
+    // Note that the NUnit.Analyzer diagnostic NUnit1007 will as default warn against a test returning a value
+    // when the test hasn't been configured with `ExpectedResult` - the diagnostic can be configured to
+    // permit this via `dotnet_diagnostic.NUnit1007.accepted_return_types`.
     public abstract class PlayerTests // abstract only so that this documentation project doesn't load it
     {
         [SetUp]
@@ -40,4 +42,5 @@ public class TestHostReturnTypesExamples
         }
     }
     #endregion
+    #pragma warning restore NUnit1007 // The method has non-void return type, but no result is expected in ExpectedResult
 }
