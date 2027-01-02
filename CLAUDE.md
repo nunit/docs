@@ -10,7 +10,7 @@ This is the NUnit documentation repository that serves content at <https://docs.
 
 - **docs/**: Main documentation content including articles, markdown files, and DocFX configuration
 - **docs/docfx.json**: Primary DocFX configuration file that defines build settings, metadata, and site structure
-- **docs/snippets/**: .NET solution (Snippets.sln) containing C# code snippets used in documentation
+- **docs/snippets/**: .NET solution (Snippets.slnx) containing C# code snippets used in documentation
 - **code-output/**: Directory where NUnit release assemblies are placed for API documentation generation
 - **legacy/**: Legacy documentation content served as static resources
 - **.devcontainer/**: Docker-based development environment with pre-configured tools
@@ -32,7 +32,7 @@ This is the NUnit documentation repository that serves content at <https://docs.
 - `docfx docs/docfx.json --serve` - Build and serve locally
 - `markdownlint-cli2 --config ".github/linters/.markdownlint.yml" "docs/**/*.md"` - Lint markdown
 - `cspell --config cSpell.json "docs/**/*.md" --no-progress` - Spell check
-- `dotnet test docs/snippets/Snippets.sln` - Test code snippets
+- `dotnet test docs/snippets/Snippets.slnx` - Test code snippets
 
 ## Key Configuration Files
 
@@ -52,7 +52,7 @@ This is the NUnit documentation repository that serves content at <https://docs.
 
 ## Code Snippets
 
-The repository includes a .NET solution at `docs/snippets/Snippets.sln` containing:
+The repository includes a .NET solution at `docs/snippets/Snippets.slnx` containing:
 
 - **Snippets.NUnit**: NUnit framework code examples
 - **Snippets.NUnitLite**: NUnit Lite framework examples
